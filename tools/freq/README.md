@@ -8,3 +8,5 @@
 - 회화 견주기: `cliff_analyze.py <작업 폴더>`(작업 폴더에 `nlpscripts/lemmatize_split.py`, `stanza_models/`, `corpus_hi/final_lemmas4.json`) → `cliff_hi.json`. 회화 66편을 같은 분석기로 기본형으로 바꿔 순위와 맞춘다.
 - 결과 아티팩트: https://claude.ai/artifact/MBsiFvHNyHg8RNvVvAEdsu
 - 앱의 `assets/data/freq/hi_words.csv` 순위는 1,407위부터 이 표보다 1 작다(뒤에 단어장에 따로 넣은 낱말 하나가 이번엔 순위에 들어감). 앱 구간(28·39·84·226)에는 영향 없음.
+- 한국어 확정안 방식(2026-12-01, `~/talkverse/ko/data/corpus/CLIFF_METHOD_20261201.md` — 상위 5,000개 합을 100%로, L3 = 나머지의 60%, L4 = 5,000위까지): 끝 순위 25·35·236·1,041·2,310, L4 2,311~5,000. 전체 누적 53.4/58.7/80.4/91.1/95.3/98.2%.
+- `data/freq/dialogue_token_ranks.json` — 회화 66편 672줄의 낱말별 순위([편 id, 턴, [순위…]], 0 = 표에 없음). 끝 순위를 바꿔 회화 비율을 다시 잴 때 분석기를 다시 깔지 않아도 된다(회화가 바뀌면 다시 만들 것).
