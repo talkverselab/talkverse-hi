@@ -5,7 +5,9 @@ import '../core/platform.dart';
 import '../data/account.dart';
 import '../data/purchase.dart';
 import '../core/theme.dart';
+import '../services/curriculum_service.dart';
 import '../widgets/legal_links.dart';
+import '../widgets/usage_notice.dart';
 import 'custom_script_screen.dart' show kCustomScriptLive;
 import 'login_screen.dart';
 
@@ -74,7 +76,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     // 혜택 = 잠긴 것 그대로(PAYWALL_SPEC §2·§3)
                     _row(Icons.check_circle, tr('커리큘럼 2단계 이상과 그 회화 편')),
                     _row(Icons.check_circle, tr('문법 3스텝부터')),
-                    _row(Icons.check_circle, tr('언어감각 익히기 2급부터')),
+                    _row(Icons.check_circle, trf('언어감각 익히기 S{0}부터', [CurriculumService.instance.freeSenseLevels + 1])),
                     if (kCustomScriptLive) _row(Icons.check_circle, tr('맞춤 회화 만들기')),
                     _row(Icons.check_circle, isIOS ? tr('로그인하면 아이폰·아이패드 어디서나') : tr('로그인하면 다른 안드로이드 기기에서도')),
                     const SizedBox(height: 10),
@@ -146,6 +148,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 11, color: AppColors.tintaLight, height: 1.4),
                     ),
+                    const PaywallUsageNotice(),
                     const LegalLinks(),
                   ]),
                 ),

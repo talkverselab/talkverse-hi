@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 import '../data/entitlement.dart';
 import '../services/script_sync.dart';
 
@@ -221,6 +222,7 @@ class _SenseLessonScreenState extends State<SenseLessonScreen> {
           _data2 = d;
           _all = SenseCourse.flat(d);
         });
+        UsagePages.view(UsagePages.sense('${_all![widget.index].$2['id']}'));
       }
     });
   }

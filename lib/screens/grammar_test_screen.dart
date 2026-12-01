@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 
 import '../core/theme.dart';
 import '../services/ko_reading.dart';
@@ -38,6 +39,7 @@ class _GrammarTestScreenState extends State<GrammarTestScreen> {
   @override
   void initState() {
     super.initState();
+    UsagePages.view(UsagePages.grammar(widget.lesson.number));
     _build();
   }
 

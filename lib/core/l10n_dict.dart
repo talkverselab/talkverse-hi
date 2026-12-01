@@ -4,6 +4,13 @@
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kDictEn = {
+  '환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.': 'Your usage records may be provided to the store when a refund is reviewed.',
+  '유료 화면 열람률': 'Paid screens viewed',
+  '{0} / {1}개 화면 · {2}%': '{0} / {1} screens · {2}%',
+  '아직 집계가 없습니다': 'No data yet',
+  '유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다.': 'No refund once {0}% or more of the paid screens have been viewed.',
+  '환불 규정': 'Refund policy',
+  '언어감각 익히기 S{0}부터': 'Language feel from S{0}',
   '커리큘럼 2단계 이상과 그 회화 편': 'Curriculum stage 2 and up, with their dialogues',
   '문법 3스텝부터': 'Grammar from step 3',
   '언어감각 익히기 2급부터': 'Language feel from level 2',
@@ -367,6 +374,13 @@ const Map<String, String> kDictEn = {
 };
 
 const Map<String, String> kDictJa = {
+  '환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.': '返金審査の際、利用記録がストアに提供される場合があります。',
+  '유료 화면 열람률': '有料画面の閲覧率',
+  '{0} / {1}개 화면 · {2}%': '{0} / {1}画面・{2}%',
+  '아직 집계가 없습니다': 'まだ集計がありません',
+  '유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다.': '有料画面の{0}%以上を閲覧すると返金されません。',
+  '환불 규정': '返金規定',
+  '언어감각 익히기 S{0}부터': '言語感覚 S{0}から',
   '커리큘럼 2단계 이상과 그 회화 편': 'カリキュラム ステージ2以上とその会話',
   '문법 3스텝부터': '文法 ステップ3から',
   '언어감각 익히기 2급부터': '言語感覚 2級から',
@@ -719,6 +733,13 @@ const Map<String, String> kDictJa = {
 };
 
 const Map<String, String> kDictZh = {
+  '환불 심사 때 이용 기록이 스토어에 제공될 수 있습니다.': '审核退款时，您的使用记录可能会提供给商店。',
+  '유료 화면 열람률': '付费页面浏览率',
+  '{0} / {1}개 화면 · {2}%': '{0} / {1} 个页面 · {2}%',
+  '아직 집계가 없습니다': '暂无统计',
+  '유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다.': '浏览付费页面达到 {0}% 以上将不予退款。',
+  '환불 규정': '退款规定',
+  '언어감각 익히기 S{0}부터': '语感 S{0} 起',
   '커리큘럼 2단계 이상과 그 회화 편': '课程第2阶段及以上和其中的对话',
   '문법 3스텝부터': '语法第3步起',
   '언어감각 익히기 2급부터': '语感第2级起',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 import '../data/entitlement.dart';
 
 import '../core/l10n.dart';
@@ -448,6 +449,12 @@ class _CurriculumPracticeScreenState extends State<CurriculumPracticeScreen> {
   bool _stop = false;
 
   Dialogue get d => widget.dialogue;
+
+  @override
+  void initState() {
+    super.initState();
+    UsagePages.view(UsagePages.dialogue(d.id));
+  }
 
   @override
   void dispose() {

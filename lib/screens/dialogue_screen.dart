@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 import '../data/entitlement.dart';
 import '../services/curriculum_service.dart';
 
@@ -215,6 +216,12 @@ class _DialogueScreenState extends State<DialogueScreen> {
   void initState() {
     super.initState();
     DialogueService.instance.setLastOpened(d.id);
+    _logView();
+  }
+
+  /// 열람 기록 — 잠긴 편은 자물쇠 화면만 보이므로 열렸을 때만. 맞춤 회화는 목록에 없어 세지 않는다.
+  void _logView() {
+    if (Entitlement.dialogueOpen(d) && DialogueService.instance.byId(d.id) != null) UsagePages.view(UsagePages.dialogue(d.id));
   }
 
   @override
@@ -243,7 +250,9 @@ class _DialogueScreenState extends State<DialogueScreen> {
               FilledButton(
                 onPressed: () async {
                   await Entitlement.showPaywall(context);
-                  if (mounted) setState(() {});
+                  if (!mounted) return;
+                  _logView();
+                  setState(() {});
                 },
                 child: Text(tr('이용권')),
               ),

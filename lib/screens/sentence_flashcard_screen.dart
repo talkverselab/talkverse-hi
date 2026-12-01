@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 import '../core/prefs.dart';
 
 import '../core/theme.dart';
@@ -50,6 +51,7 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
   @override
   void initState() {
     super.initState();
+    UsagePages.view(UsagePages.sentenceCards);
     _load();
   }
 

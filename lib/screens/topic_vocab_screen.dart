@@ -2,6 +2,7 @@ import 'dart:convert';
 import '../core/embed_env.dart';
 
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/theme.dart';
@@ -216,6 +217,7 @@ class _ThemeDetailScreenState extends State<_ThemeDetailScreen> {
   @override
   void initState() {
     super.initState();
+    UsagePages.view(UsagePages.vocab);
     MemorizedStore.load().then((_) {
       if (mounted) setState(() {});
     });

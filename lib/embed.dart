@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'core/embed_env.dart';
 import 'core/l10n.dart';
@@ -15,6 +16,7 @@ import 'services/content_sync.dart';
 import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
 import 'services/script_sync.dart';
+import 'usage_log.dart';
 
 export 'core/embed_env.dart' show embedded;
 
@@ -41,6 +43,13 @@ Future<void> embedInit({bool standalone = false}) async {
   await AppLangPrefs.load();
   await LearnerPrefs.load(); // 학습자 이름·성별 — 회화의 {name}·학습자 목소리
   await AchievementService.instance.load(); // 편 완주·그림 카드 기록(성과 데스크)
+  // 화면 열람 기록(환불 규정의 열람률, uk 11-28) — 실패해도 앱 동작에 영향 없음. 뒤로 갈 때 모아 둔 기록을 보낸다.
+  int? build;
+  try {
+    build = int.tryParse((await PackageInfo.fromPlatform().timeout(const Duration(seconds: 2))).buildNumber);
+  } catch (_) {}
+  UsageLog.init(lang: 'hi', token: Account.accessToken, appBuild: build);
+  WidgetsBinding.instance.addObserver(_UsageFlush());
   Account.load(); // 저장된 로그인 표시 + 뒤에서 토큰 갱신(기다리지 않음)
   // 통합 앱이면 결제 스트림은 공용 결제가 넘겨준다(Purchase.onPurchaseUpdates).
   Purchase.ownStream = standalone;
@@ -61,6 +70,13 @@ Future<void> embedInit({bool standalone = false}) async {
   final v = WidgetsBinding.instance.platformDispatcher.views.first;
   final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
   _syncFirst = await ContentSync.instance.init(large: wide);
+}
+
+class _UsageFlush with WidgetsBindingObserver {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) UsageLog.flush();
+  }
 }
 
 /// runApp 에 넘기는 위젯(통합 앱은 이 언어 화면으로). [onSwitchLanguage] 가 있으면 프로필 · 설정 맨 위에 「다른 언어 배우기」.

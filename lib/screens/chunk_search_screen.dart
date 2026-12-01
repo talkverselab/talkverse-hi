@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 
 import '../core/theme.dart';
 import '../services/chunk_index_service.dart';
@@ -26,6 +27,7 @@ class _ChunkSearchScreenState extends State<ChunkSearchScreen> {
   @override
   void initState() {
     super.initState();
+    UsagePages.view(UsagePages.chunks);
     ChunkIndexService.instance.ensureLoaded().then((_) {
       if (!mounted) return;
       setState(() {

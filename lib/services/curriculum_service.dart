@@ -377,12 +377,12 @@ class CurriculumService {
     _stages = st;
     stagesRev = _rev(j);
     freeSteps = (j!['freeSteps'] as num?)?.toInt() ?? 2;
-    freeSenseLevels = (j['freeSenseLevels'] as num?)?.toInt() ?? 1;
+    freeSenseLevels = (j['freeSenseLevels'] as num?)?.toInt() ?? 5;
   }
 
   // ── 무료 범위(PAYWALL_SPEC §2, 값은 커리큘럼 JSON — 없으면 기본) ──
   /// 문법 스텝 무료 한도·언어감각 무료 급 수.
-  int freeSteps = 2, freeSenseLevels = 1;
+  int freeSteps = 2, freeSenseLevels = 5; // 언어감각 S5 까지 무료(사용자 11-29, 전 언어 통일)
 
   /// 이 단계가 이용권 없이 열리나(JSON 이 없으면 옛 레벨: R0·R1 만).
   bool stageFree(String key) => _stage(key)?.free ?? (_stages == null ? const {'R0', 'R1', 'L1'}.contains(key) : false);

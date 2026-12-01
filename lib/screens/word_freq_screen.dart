@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
@@ -50,6 +51,7 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
   @override
   void initState() {
     super.initState();
+    UsagePages.view(UsagePages.words);
     KoReadingPrefs.show.addListener(_onRd);
     _load();
   }

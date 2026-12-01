@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/l10n.dart';
@@ -46,6 +47,7 @@ class _WordQuizScreenState extends State<WordQuizScreen> {
   @override
   void initState() {
     super.initState();
+    UsagePages.view(UsagePages.wordQuiz);
     _build();
   }
 

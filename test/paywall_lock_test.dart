@@ -38,15 +38,15 @@ void main() {
     Purchase.owned.value = const {};
   });
 
-  test('앱 안 커리큘럼 JSON rev 2 — 1단계만 free, 무료 한도 freeSteps 2·freeSenseLevels 1', () {
+  test('앱 안 커리큘럼 JSON rev 2 — 1단계만 free, 무료 한도 freeSteps 2·freeSenseLevels 5', () {
     final j = json.decode(File('assets/curriculum_hi.json').readAsStringSync()) as Map<String, dynamic>;
     expect(j['rev'], greaterThanOrEqualTo(2));
     expect([for (final s in j['stages'] as List) (s as Map)['free']], [true, false, false, false]);
     expect(j['freeSteps'], 2);
-    expect(j['freeSenseLevels'], 1);
+    expect(j['freeSenseLevels'], 5);
   });
 
-  test('이용권 없음: 1단계·그 편 열림, 2단계·그 편 잠김, 문법 3스텝·언어감각 2급 잠김', () {
+  test('이용권 없음: 1단계·그 편 열림, 2단계·그 편 잠김, 문법 3스텝·언어감각 S6 잠김', () {
     expect(Entitlement.premium, isFalse);
     expect(Entitlement.stageOpen('1'), isTrue);
     expect(Entitlement.stageOpen('2'), isFalse);
@@ -54,8 +54,8 @@ void main() {
     expect(Entitlement.dialogueOpen(DialogueService.instance.byId('b')!), isFalse);
     expect(Entitlement.grammarStepOpen(2), isTrue);
     expect(Entitlement.grammarStepOpen(3), isFalse);
-    expect(Entitlement.senseLevelOpen(1), isTrue);
-    expect(Entitlement.senseLevelOpen(2), isFalse);
+    expect(Entitlement.senseLevelOpen(5), isTrue);
+    expect(Entitlement.senseLevelOpen(6), isFalse);
   });
 
   test('이용권 있음(lang_hi_* 또는 all_*): 모두 열림, 기한 지난 구독은 닫힘', () {
@@ -64,7 +64,7 @@ void main() {
     expect(Entitlement.dialogueOpen(DialogueService.instance.byId('b')!), isTrue);
     expect(Entitlement.grammarStepOpen(9), isTrue);
     Purchase.owned.value = {'all_1y': DateTime.now().add(const Duration(days: 30)).millisecondsSinceEpoch};
-    expect(Entitlement.senseLevelOpen(5), isTrue);
+    expect(Entitlement.senseLevelOpen(6), isTrue);
     Purchase.owned.value = {'lang_hi_1m': DateTime.now().subtract(const Duration(days: 1)).millisecondsSinceEpoch};
     expect(Entitlement.stageOpen('2'), isFalse);
     Purchase.owned.value = {'lang_ja_life': 0}; // 다른 언어 이용권은 안 됨

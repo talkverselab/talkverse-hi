@@ -2,6 +2,7 @@ import 'dart:convert';
 import '../core/embed_env.dart';
 
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 import '../data/entitlement.dart';
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
 
@@ -126,6 +127,7 @@ class _GrammarHubScreenState extends State<GrammarHubScreen> {
                               return;
                             }
                             if (!context.mounted) return;
+                            UsagePages.view(UsagePages.grammar(l.number));
                             Navigator.push(context, MaterialPageRoute(builder: (_) => GrammarLessonScreen(lesson: l)));
                           },
                         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/usage_pages.dart';
 
 import '../core/l10n.dart';
 import '../core/platform.dart';
@@ -26,6 +27,12 @@ class _Group {
 class _DevanagariChartScreenState extends State<DevanagariChartScreen> {
   String _group = 'vowel';
   bool _roman = true;
+
+  @override
+  void initState() {
+    super.initState();
+    UsagePages.view(UsagePages.devanagari);
+  }
 
   static List<_Group> get _groups => [
         _Group('vowel', tr('모음'), AppColors.beni),

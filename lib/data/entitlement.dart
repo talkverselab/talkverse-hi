@@ -7,7 +7,7 @@ import '../services/curriculum_service.dart';
 import '../services/dialogue_service.dart';
 
 /// 이용권 — Talkverse 계정 이용권(lang 'hi', auth.talkverse.uk) OR 이 기기에서 산·복원한 스토어 구매(lang_hi_* · all_*).
-/// 무료/유료 범위 = ~/talkverse/PAYWALL_SPEC.md §2(uk 의 정함, 사용자 「1 2 모두 진행」 11-23): 무료 = 커리큘럼·회화 1단계, 문법 1~2스텝, 언어감각 1급.
+/// 무료/유료 범위 = ~/talkverse/PAYWALL_SPEC.md §2(uk 의 정함, 사용자 「1 2 모두 진행」 11-23): 무료 = 커리큘럼·회화 1단계, 문법 1~2스텝, 언어감각 S1~S5.
 /// 잠긴 곳은 숨기지 않고 자물쇠 → 결제 화면.
 class Entitlement {
   Entitlement._();
