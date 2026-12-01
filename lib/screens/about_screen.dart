@@ -4,7 +4,7 @@ import '../core/l10n.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
 import '../widgets/spanish_decor.dart';
-import 'word_freq_screen.dart' show kWordCap, kWordCliffs;
+import 'word_freq_screen.dart' show kWordCap, kWordCliffs, kCliffNames;
 
 /// 앱 소개 — 이 앱의 뼈대인 **절벽구간**을 설명한다(사용자 지시 2026-11-07: 왼쪽 레일 맨 아래 「앱 소개」).
 /// 1. 단어 기준  2. 산출 방식  3. 앱에서 쓰는 곳. 힌디어는 문자 기준 절벽이 없다(일본어·중국어만).
@@ -28,7 +28,7 @@ class AboutScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottomInset(context)),
         children: [
-          _Lead(text: tr('힌디어 영화·드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 28개 단어가 대사의 55%를 차지하고, 226개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(R1~R5)을 나눕니다.')),
+          _Lead(text: tr('힌디어 영화·드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 28개 단어가 대사의 55%를 차지하고, 226개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(L0A~L3)을 나눕니다.')),
           const SizedBox(height: 18),
           _H(tr('1. 단어 기준')),
           _CliffTable(
@@ -36,17 +36,17 @@ class AboutScreen extends StatelessWidget {
             cap: kWordCap,
             capPct: wordCapPct,
             unit: tr('어'),
-            note: trf('기본형 1개 = 단어 1개(후치사·조동사도 각각). R5 는 2,000위에서 끊습니다(누적 {0}%).', [wordCapPct]),
+            note: trf('기본형 1개 = 단어 1개(후치사·조동사도 각각). L3 은 2,000위에서 끊습니다(누적 {0}%).', [wordCapPct]),
           ),
           const SizedBox(height: 18),
           _H(tr('2. 산출 방식')),
           _Para(tr('말뭉치 — 힌디어 영화·드라마의 대사 자막 80편(작품당 1판, 65만 토큰). 소리 설명·기호·숫자는 뺐습니다.')),
           _Para(tr('빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.')),
-          _Para(tr('구간 — 빈도순으로 누적해 55%·60%·70%·80%에 처음 닿는 순위가 R1·R2·R3·R4 의 끝. 80% 밖은 R5. 이 네 비율은 Talkverse 19개 언어 공통 기준입니다(2026-11-03).')),
+          _Para(tr('구간 — 빈도순으로 누적해 55%·60%·70%·80%에 처음 닿는 순위가 L0A·L0B·L1·L2 의 끝. 80% 밖은 L3. 이 네 비율은 Talkverse 19개 언어 공통 기준입니다(2026-11-03).')),
           const SizedBox(height: 18),
           _H(tr('3. 앱에서 쓰는 곳')),
-          _Para(tr('절벽 단어 — R1→R5 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
-          _Para(tr('회화 문장 — 낱말을 누르면 단어창이 열리고, 그 단어의 구간(R1~R5)이 보입니다.')),
+          _Para(tr('절벽 단어 — L0A→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
+          _Para(tr('회화 문장 — 낱말을 누르면 단어창이 열리고, 그 단어의 구간(L0A~L3)이 보입니다.')),
           const SizedBox(height: 24),
           const BrushDivider(),
           const SizedBox(height: 10),
@@ -106,10 +106,10 @@ class _CliffTable extends StatelessWidget {
     var prev = 0;
     for (var i = 0; i < 4; i++) {
       final end = cliffs[i];
-      rows.add(('R${i + 1}', '${prev + 1}-$end', '${end - prev}$unit', '${_pct[i]}%'));
+      rows.add((kCliffNames[i], '${prev + 1}-$end', '${end - prev}$unit', '${_pct[i]}%'));
       prev = end;
     }
-    rows.add(('R5', '${prev + 1}-$cap', '${cap - prev}$unit', '$capPct%'));
+    rows.add((kCliffNames[4], '${prev + 1}-$cap', '${cap - prev}$unit', '$capPct%'));
     return Container(
       decoration: BoxDecoration(border: Border.all(color: AppColors.line), borderRadius: BorderRadius.circular(8)),
       child: Column(children: [
@@ -132,7 +132,7 @@ class _CliffTable extends StatelessWidget {
             decoration: BoxDecoration(border: Border(top: BorderSide(color: AppColors.line, width: i == 0 ? 0 : 0.6))),
             child: Row(children: [
               Container(
-                width: 30,
+                width: 36,
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: _colors[i], borderRadius: BorderRadius.circular(2)),

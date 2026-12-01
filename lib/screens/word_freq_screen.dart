@@ -24,6 +24,10 @@ const List<int> kWordCliffs = [28, 39, 84, 226];
 const int kWordCap = 2000;
 const int kUnit = 20;
 
+/// 화면 이름: 절벽 구간 R1~R5 → L0A·L0B·L1·L2·L3(사용자 12-01, uk 공지 — 「L0 자주 쓰는 문장」이 앞 두 구간을 덮는다). 내부 키는 R1~R5 그대로.
+const kCliffNames = ['L0A', 'L0B', 'L1', 'L2', 'L3'];
+String cliffLabel(String region) => RegExp(r'^R[1-5]$').hasMatch(region) ? kCliffNames[int.parse(region.substring(1)) - 1] : region;
+
 class _WordFreqScreenState extends State<WordFreqScreen> {
   List<WordRow> _words = const [];
   List<WordRow> _conv = const [];
@@ -33,11 +37,11 @@ class _WordFreqScreenState extends State<WordFreqScreen> {
 
   static Map<String, _Region> get _regions => {
     'ALL': _Region(tr('전체'), AppColors.sumi),
-    'R1': _Region('R1 · 1-${kWordCliffs[0]}', AppColors.beni),
-    'R2': _Region('R2 · ${kWordCliffs[0] + 1}-${kWordCliffs[1]}', AppColors.beniLight),
-    'R3': _Region('R3 · ${kWordCliffs[1] + 1}-${kWordCliffs[2]}', AppColors.kinDeep),
-    'R4': _Region('R4 · ${kWordCliffs[2] + 1}-${kWordCliffs[3]}', AppColors.matcha),
-    'R5': _Region('R5 · ${kWordCliffs[3] + 1}-$kWordCap', AppColors.muted),
+    'R1': _Region('${kCliffNames[0]} · 1-${kWordCliffs[0]}', AppColors.beni),
+    'R2': _Region('${kCliffNames[1]} · ${kWordCliffs[0] + 1}-${kWordCliffs[1]}', AppColors.beniLight),
+    'R3': _Region('${kCliffNames[2]} · ${kWordCliffs[1] + 1}-${kWordCliffs[2]}', AppColors.kinDeep),
+    'R4': _Region('${kCliffNames[3]} · ${kWordCliffs[2] + 1}-${kWordCliffs[3]}', AppColors.matcha),
+    'R5': _Region('${kCliffNames[4]} · ${kWordCliffs[3] + 1}-$kWordCap', AppColors.muted),
     'C': _Region(tr('회화'), AppColors.ai),
   };
 

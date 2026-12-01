@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../screens/word_freq_screen.dart' show cliffLabel;
+
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/db/app_database.dart';
@@ -100,7 +102,7 @@ Future<void> showWordSheet(BuildContext context, WordRow w) => showModalBottomSh
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(color: AppColors.beni.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(8)),
-                  child: Text(w.region!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.beni)),
+                  child: Text(cliffLabel(w.region!), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.beni)),
                 ),
             ]),
             const SizedBox(height: 6),

@@ -66,7 +66,7 @@ void main() {
 
     testWidgets('앱 소개 표 $size', (t) async {
       await show(t, const AboutScreen(), size);
-      expect(find.text('R5'), findsOneWidget);
+      expect(find.text('L3'), findsOneWidget);
       expect(find.text('227-2000'), findsOneWidget);
       expect(find.textContaining('94.6%'), findsWidgets);
       expect(t.takeException(), isNull);
