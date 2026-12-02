@@ -41,6 +41,9 @@ def main():
     steps = sorted((load(p) for p in glob.glob(str(DATA / 'grammar/lesson*.json'))), key=lambda d: d['lesson'])
     for i, d in enumerate(steps, 1):
         pages.append((f"grammar/{d['lesson']}", 'free' if i <= cur['freeSteps'] else 'pro', d['title']))
+    l0 = sum(len(s['sentences']) for s in load(DATA / 'sentences/hi_l0_sentences.json')['sets'])
+    for d in range(1, -(-l0 // 20) + 1):
+        pages.append((f'l0/day{d}', 'free', f'자주 쓰는 문장 {d}일차'))
     for pid, t in (('words/cliff', '절벽 단어 L0A~L3'), ('words/topic', '단어'), ('words/cards', '단어 카드'), ('words/quiz', '단어 퀴즈'),
                    ('sentences/cards', '문장 카드'), ('sentences/speaking', '문장 말하기'), ('devanagari', '데바나가리와 발음'), ('chunks', '청크 검색')):
         pages.append((pid, 'free', t))

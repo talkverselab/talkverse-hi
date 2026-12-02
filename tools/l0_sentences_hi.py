@@ -3,9 +3,9 @@
 
 원칙(사용자): 힌디어 화자가 정말 많이 쓰는 문장 · 글자 수에 얽매이지 않는다 · L0 낱말이 여러 문장에 겹쳐 나와도 된다.
 한 문장씩(회화 아님), 20문장 × 10묶음. 학습자 「나」는 남자 꼴로 쓰고, 말하는 사람 성별로 꼴이 갈리는 문장은 여성판(f)을 함께 둔다.
-지금은 Claude 초안 — Gemini·Grok 검수와 음성·앱 반영은 사용자가 풀 때까지 기다린다(앱 assets 에 넣지 않음).
+검수·리뷰 없이 바로 게시(사용자 2026-12-02 「L0는 리뷰없이 바로 게시, 음성도 바로 반영」) — 스스로 한 번 훑어 고친 판. 음성은 기기 TTS.
 
-  python3 tools/l0_sentences_hi.py   → data/review/l0/hi_l0_sentences.json + L0 낱말(1~38위) 커버 값
+  python3 tools/l0_sentences_hi.py   → assets/data/sentences/hi_l0_sentences.json + L0 낱말(1~38위) 커버 값
 줄 형식: (힌디어, 한국어[, 여성판 힌디어][, 메모])  — 여성판·메모는 dict 로: {'f': …, 'note': …}
 """
 import csv
@@ -76,9 +76,9 @@ SETS = [
         ('अच्छा, ऐसा है?', '아, 그래요?'),
         ('हो गया।', '됐어요. · 끝났어요.'),
         ('रहने दो।', '놔둬. · 됐어.'),
-        ('कोई नहीं।', '괜찮아. (신경 쓰지 마)'),
+        ('चलेगा।', '괜찮아. · 그 정도면 돼.'),
         ('चलो।', '가자. · 자.'),
-        ('एक मिनट।', '잠깐만요.'),
+        ('एक मिनट।', '잠깐만요.', {'rd': '에크 미니트.'}),
         ('रुको।', '기다려. · 멈춰.'),
         ('सुनो।', '저기, 들어 봐.'),
         ('देखो।', '봐 봐.'),
@@ -228,7 +228,7 @@ SETS = [
         ('यह किसका है?', '이거 누구 거예요?'),
         ('यह मेरा है।', '이건 내 거예요.'),
         ('यहाँ से कितना दूर है?', '여기서 얼마나 멀어요?'),
-        ('मुझे स्टेशन जाना है।', '역에 가야 해요.'),
+        ('मुझे स्टेशन जाना है।', '역에 가야 해요.', {'rd': '무제 스테션 자나 헤.'}),
         ('यहाँ रोक दीजिए।', '여기서 세워 주세요.'),
         ('वॉशरूम कहाँ है?', '화장실 어디예요?'),
         ('क्या यहाँ कोई है?', '여기 누구 있어요?'),
@@ -265,7 +265,7 @@ def main():
         for tl, ko, *rest in rows:
             n += 1
             extra = rest[0] if rest else {}
-            s = {'id': f's{n:03d}', 'tl': tl, 'rd': rd(tl), 'ko': ko}
+            s = {'id': f's{n:03d}', 'tl': tl, 'rd': extra.get('rd') or rd(tl), 'ko': ko}
             if 'f' in extra:
                 s['tl_f'], s['rd_f'] = extra['f'], rd(extra['f'])
             if 'note' in extra:
@@ -280,9 +280,9 @@ def main():
     assert set(l0) == set(FORMS), set(l0) ^ set(FORMS)
     hit = [w for w in l0 if toks & set(FORMS[w].split())]
     miss = [w for w in l0 if w not in hit]
-    meta = {'lang': 'hi', 'status': 'draft', 'date': '2026-12-02', 'sentences': n, 'l0_words': len(l0), 'l0_covered': len(hit), 'l0_missing': miss,
-            'note': '초안. 검수 전이라 앱에는 넣지 않았다. 말하는 사람이 여자면 tl_f·rd_f 를 쓴다.'}
-    p = ROOT / 'data/review/l0/hi_l0_sentences.json'
+    meta = {'lang': 'hi', 'status': 'published', 'date': '2026-12-02', 'sentences': n, 'l0_words': len(l0), 'l0_covered': len(hit), 'l0_missing': miss,
+            'note': '말하는 사람이 여자면 tl_f·rd_f 를 쓴다. 상대 성별로 꼴이 바뀌는 문장은 note.'}
+    p = ROOT / 'assets/data/sentences/hi_l0_sentences.json'  # 앱이 읽는 파일(2026-12-02 사용자 「L0는 리뷰없이 바로 게시」)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps({'_meta': meta, 'sets': sets}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     fem = sum(1 for st in sets for s in st['sentences'] if 'tl_f' in s)

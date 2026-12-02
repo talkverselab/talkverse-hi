@@ -15,6 +15,7 @@ import 'devanagari_chart_screen.dart';
 import 'dialogue_screen.dart';
 import 'episode_screen.dart';
 import 'grammar_lesson_screen.dart';
+import 'l0_course_screen.dart';
 import 'profile_screen.dart';
 import 'sentence_flashcard_screen.dart';
 import 'speaking_practice_screen.dart';
@@ -409,7 +410,10 @@ class _MenuGrid extends StatelessWidget {
         _MenuItem(label: tr('맞춤 회화 만들기'), sub: tr('주제·상황·레벨 → 나만의 1편 · 첫 편 무료'), badge: '✨', color: AppColors.kinDeep,
           builder: (_) => const CustomScriptScreen()),
     ];
-    final course = <_MenuItem>[ // 일본어앱 정규과정(빌드 96~112) — 헝가리어앱을 거쳐 옮김(2026-11-22)
+    final course = <_MenuItem>[
+      // L0 자주 쓰는 문장 200 — 하루 20문장·누적 복습(사용자 2026-12-02 「L0는 리뷰없이 바로 게시」, 무료)
+      _MenuItem(label: tr('자주 쓰는 문장'), sub: 'L0 · 200', badge: 'L0', color: AppColors.beni,
+        builder: (_) => const L0CourseScreen()), // 일본어앱 정규과정(빌드 96~112) — 헝가리어앱을 거쳐 옮김(2026-11-22)
       // 2026-11-22 사용자 지시 「언어감각 10급은 클로드로만」 — Claude 검토 끝(L1·L4 는 먼저 쓴 Grok 대사 그대로), 메뉴 보임
       _MenuItem(label: tr('언어감각 익히기'), sub: 'भाषा-बोध', badge: 'L', color: AppColors.ai,
         builder: (_) => const SenseCourseScreen()),

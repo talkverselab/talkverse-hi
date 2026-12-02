@@ -14,6 +14,7 @@ class UsagePages {
   static String dialogue(String id) => 'ep/$id'; // 회화 한 편(회화 화면·커리큘럼 연습 공용)
   static String story(String level, String id) => 'story/$level/$id'; // 옛 L1 이야기(무료)
   static String sense(String lessonId) => 'sense/$lessonId'; // 언어감각 회차(내부 id L<n>-…)
+  static String l0Day(int day) => 'l0/day$day'; // L0 자주 쓰는 문장 하루치(무료)
   static String grammar(int step) => 'grammar/$step'; // 문법 스텝(강의·테스트 같은 화면으로 셈)
   static const words = 'words/cliff', vocab = 'words/topic', wordCards = 'words/cards', wordQuiz = 'words/quiz';
   static const sentenceCards = 'sentences/cards', speaking = 'sentences/speaking', devanagari = 'devanagari', chunks = 'chunks';

@@ -29,7 +29,7 @@ PREFIX = 'script/hi'
 
 
 def current():
-    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json')) + glob.glob(str(DATA / 'grammar/lesson*.json')) + [str(DATA / 'grammar/sense_course.json')])
+    paths = sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json')) + glob.glob(str(DATA / 'grammar/lesson*.json')) + [str(DATA / 'grammar/sense_course.json'), str(DATA / 'sentences/hi_l0_sentences.json')])
     out = {}
     for p in paths:
         b = Path(p).read_bytes()
