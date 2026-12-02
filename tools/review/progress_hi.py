@@ -24,6 +24,7 @@ CONFIRMED = '--confirmed' in sys.argv
 OUT = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else ROOT / 'build/progress_hi.html'
 NAMES = ['L0A', 'L0B', 'L1', 'L2', 'L3']
 COL = ['c0', 'c1', 'c2', 'c3', 'c5']
+RV_URL = 'https://claude.ai/artifact/HkS2N6uFgkKk1d3vA2jBU8'  # L1 회화 리뷰 아티팩트
 PLAN = {'L1': (10, 8), 'L2': (40, 12)}  # 새로 쓰는 회화: 편 수 · 턴 수. 사용자 확정(hi 창 12-02 「L1회화를 줄이고 L2를 늘려야겠네」 → Claude 제안 10·40 에 「니제안」) — 소수언어 공통 20·30 과 다름
 LEVEL_OF = {}  # 옛 회화 중 L1·L2 에 남길 편 id → 'L1'|'L2'. 비어 있으면 66편 모두 L3.
 DOMAIN = [('여행', ['travel']), ('생활', ['life', 'survival']), ('연애', ['love']), ('친구·문화', ['friends', 'culture']), ('일·공부', ['work', 'study'])]
@@ -102,6 +103,26 @@ def main():
         rows.append(f'<tr><th><span class="dot {c}"></span>{k}</th><td class="tx">{mean}</td><td class="tx">{form}</td><td>{count[k]}편<span class="sub">옛 {count[k]} · 새 0</span></td>'
                     f'<td class="m"><div class="mt"><span class="{c}" style="width:0%"></span></div><span class="mv">0/{goal} · 0%</span></td><td class="tx">기기 TTS</td></tr>')
     rows.append(f'<tr><th><span class="dot c5"></span>L3</th><td class="tx">일상 회화 가능</td><td class="tx">도메인별 장면 회화(턴 수 제한 없음)</td><td>{count["L3"]}편<span class="sub">옛 {count["L3"]} · 새 0</span></td><td class="m">—</td><td class="tx">기기 TTS</td></tr>')
+    # ①-2 새 회화 리뷰 진행률 — 쓴 편(l1_m.json) · Claude 판정(l1_review_hi.NOTES) · 사용자 리뷰(리뷰 아티팩트 db 를 읽어 적어 둔 reviews.json)
+    import l1_review_hi as RV
+    def _load(p, key=None):
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+            return d[key] if key else d
+        except FileNotFoundError:
+            return [] if key else {}
+    LC = ROOT / 'data/review/l1chat'
+    written = {'L1': len(_load(LC / 'l1_m.json', 'episodes')), 'L2': len(_load(ROOT / 'data/review/l2chat/l2_m.json', 'episodes'))}
+    claude_ok = {'L1': sum(1 for v in RV.NOTES.values() if v[0] == 'ok'), 'L2': 0}
+    urev = _load(LC / 'reviews.json')  # {"e01": {"verdict": "ok|fix|redo", "note": …}, …}
+    udone = {'L1': sum(1 for v in urev.values() if v.get('verdict')), 'L2': 0}
+    uok = {'L1': sum(1 for v in urev.values() if v.get('verdict') == 'ok'), 'L2': 0}
+    rv_rows = ''.join(f'<tr><th><span class="dot {c}"></span>{k}</th><td>{PLAN[k][0]}편</td>{meter(c, written[k], PLAN[k][0])}{meter(c, claude_ok[k], PLAN[k][0])}{meter(c, udone[k], PLAN[k][0])}{meter(c, uok[k], PLAN[k][0])}{meter(c, 0, PLAN[k][0])}</tr>'
+                      for k, c in (('L1', 'c2'), ('L2', 'c3')))
+    REVIEW_SEC = ('<section><h2>새 회화 리뷰 진행률</h2>\n<div class="tw"><table><thead><tr><th>레벨</th><th>목표</th><th style="text-align:left">Gemini 가 쓴 편</th><th style="text-align:left">Claude 가 쓸 만하다고 본 편</th>'
+                  '<th style="text-align:left">사용자 리뷰한 편</th><th style="text-align:left">「넣어」 받은 편</th><th style="text-align:left">앱에 넣은 편</th></tr></thead><tbody>' + rv_rows + '</tbody></table></div>\n'
+                  f'<p style="margin-top:10px"><a href="{RV_URL}">L1 회화 리뷰 페이지 열기</a> — 편마다 「내 리뷰」 칸에 판정(넣어·고쳐·다시 써)과 메모를 남기면 여기 숫자에 반영됩니다.</p>'
+                  '<p class="mut">순서는 Gemini 가 한 편씩 씀 → Claude 가 읽고 판정 → 사용자 리뷰 → 「넣어」 받은 편만 앱에 넣음 → 그 뒤 장면 그림입니다. L2 는 L1 리뷰가 끝난 뒤 쓰기 시작합니다. 이 페이지는 다시 만들 때의 숫자이며 저절로 바뀌지 않습니다.</p></section>')
     dom = []
     for name, isl in DOMAIN:
         ids = [i for i, d in meta.items() if d['island'] in isl and ep_level[i] == 'L3']
@@ -113,6 +134,7 @@ def main():
              '<h2 style="margin-top:22px">L3 도메인별 편 수(임시)</h2><div class="tw"><table><thead><tr><th>도메인</th><th>편 수</th><th style="text-align:left">지금 앱의 주제</th></tr></thead><tbody>'
              + ''.join(dom) + '</tbody></table></div>\n<p class="mut" style="margin-top:10px">도메인 묶음의 이름과 개수는 아직 정해지지 않아 다른 언어의 다섯 주제를 임시로 썼습니다.</p></section>')
 
+    H.append(REVIEW_SEC)
     # ② 레벨별 낱말 목표
     rows = []
     for i, k in enumerate(lv_name):
