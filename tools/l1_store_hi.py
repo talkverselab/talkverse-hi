@@ -29,7 +29,9 @@ FEMALE = {
     (9, 6): ('तुम अभी कौन-सा गाना सुन रही हो?', None), (9, 7): ('मैं भी यही गाना सुन रही हूँ!', None),
     (10, 7): ('सच में? मैं तो ख़ुशी से मर जाऊँगी!', None),
 }
-TWIST = {10: '주말에 뭐 하냐고 물었는데, 알고 보니 B 가 이미 A 가 사는 도시에 와서 바로 근처에 있었다.'}  # 원고의 나라 이름을 뺌(글로벌 앱)
+# 제목·반전 글의 「랜덤 챗방」을 「언어교류 앱」으로(사용자 2026-12-02) — 대사에는 그 말이 없다
+TITLE = {1: '언어교류 앱에서 만난 같은 날 생일'}
+TWIST = {4: '언어교류 앱에서 만난 상대가 같은 카페 건너편에 앉아 있었다.', 10: '주말에 뭐 하냐고 물었는데, 알고 보니 B 가 이미 A 가 사는 도시에 와서 바로 근처에 있었다.'}  # 원고의 나라 이름을 뺌(글로벌 앱)
 
 
 def parse(p):
@@ -54,6 +56,7 @@ def main():
             continue
         title, twist, lines = parse(p)
         twist = TWIST.get(k, twist)
+        title = TITLE.get(k, title)
         base = {'id': f'l1_chat_{k:02d}', 'title': title, 'format': plan[k]['format'], 'situation': plan[k]['situation'], 'b': plan[k]['b']}
         M.append({**base, 'a': 'एलेक्स', 'twist': twist, 'lines': [{'n': i, 'sp': sp, 'tl': tl, 'rd': rd(tl), 'ko': ko} for i, (sp, tl, ko) in enumerate(lines, 1)]})
         fl = []
