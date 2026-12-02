@@ -2,7 +2,7 @@
 """새 회화를 Gemini 가 처음부터 쓰게 하는 프롬프트 만들기(사용자 2026-12-02 「힌디어는 처음부터 제미나이가 쓰자」·「쉽게 하자 L1이잖아」).
 
   python3 tools/gemini_write_hi.py l1        → data/review/l1chat/b1~b4_prompt.md (5편씩 20편, 8턴) + plan.json
-  보내기: GEMINI_CDP_PORT=9266 /usr/bin/python3 tools/gemini_send.py data/review/l1chat/b1_prompt.md data/review/l1chat/b1_gemini.md
+  보내기: GEMINI_ANY=1 GEMINI_CDP_PORT=9266 /usr/bin/python3 tools/gemini_send.py data/review/l1chat/b1_prompt.md data/review/l1chat/b1_gemini.md
 프롬프트는 짧게(vi 방식): 누가 어디서 주고받는 글 · 줄 수 · 반전이나 심쿵 포인트 · 넣을 낱말 한 줄.
 넣을 낱말 = L1 학습 낱말(표 길이 2,000 안 31~168위) 가운데 L0 문장에서 아직 못 만난 것부터, 편당 3~4개꼴.
 """
