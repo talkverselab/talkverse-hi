@@ -24,7 +24,7 @@ CONFIRMED = '--confirmed' in sys.argv
 OUT = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else ROOT / 'build/progress_hi.html'
 NAMES = ['L0A', 'L0B', 'L1', 'L2', 'L3']
 COL = ['c0', 'c1', 'c2', 'c3', 'c5']
-PLAN = {'L1': (20, 8), 'L2': (30, 12)}  # 새로 쓰는 회화(소수언어 공통, 사용자 12-02): 편 수 · 턴 수
+PLAN = {'L1': (10, 8), 'L2': (40, 12)}  # 새로 쓰는 회화: 편 수 · 턴 수. 소수언어 공통은 20·30 인데 힌디어는 L1 낱말이 적어 사용자가 hi 창에서 「L1회화를 줄이고 L2를 늘려야겠네」(12-02) — 10·40 은 Claude 제안, 사용자 확인 전
 LEVEL_OF = {}  # 옛 회화 중 L1·L2 에 남길 편 id → 'L1'|'L2'. 비어 있으면 66편 모두 L3.
 DOMAIN = [('여행', ['travel']), ('생활', ['life', 'survival']), ('연애', ['love']), ('친구·문화', ['friends', 'culture']), ('일·공부', ['work', 'study'])]
 ISLAND_KO = {'travel': '여행', 'life': '생활', 'survival': '서바이벌', 'love': '사랑', 'friends': '친구', 'culture': '문화', 'work': '일', 'study': '학업'}
@@ -109,7 +109,7 @@ def main():
         dom.append(f'<tr><th>{name}</th><td>{len(ids)}편</td><td class="tx">{parts}</td></tr>')
     H.append('<section><h2>레벨의 뜻과 회화 목표</h2>\n<div class="tw"><table><thead><tr><th>레벨</th><th style="text-align:left">뜻</th><th style="text-align:left">형식</th><th>지금 있는 것</th><th style="text-align:left">새로 쓰는 회화 / 목표</th><th style="text-align:left">음성</th></tr></thead><tbody>'
              + ''.join(rows) + '</tbody></table></div>\n'
-             '<p class="mut" style="margin-top:10px">옛 회화 66편은 장면을 먼저 정하고 쓴 것이라 지금은 모두 L3 에 두었습니다. L1·L2 에 남길 만한 편은 구간이 정해진 뒤에 고릅니다. L1(20편 × 8턴)과 L2(30편 × 12턴)는 절벽구간 낱말에 맞춰 새로 씁니다. 새 회화는 아직 쓰기 시작하지 않았습니다. 힌디어는 녹음이 없어 모든 대사와 문장을 기기 TTS 로 읽습니다.</p>\n'
+             '<p class="mut" style="margin-top:10px">옛 회화 66편은 장면을 먼저 정하고 쓴 것이라 지금은 모두 L3 에 두었습니다. L1·L2 에 남길 만한 편은 구간이 정해진 뒤에 고릅니다. L1(10편 × 8턴)과 L2(40편 × 12턴)는 절벽구간 낱말에 맞춰 새로 씁니다. 새 회화는 아직 쓰기 시작하지 않았습니다. 힌디어는 녹음이 없어 모든 대사와 문장을 기기 TTS 로 읽습니다.</p>\n'
              '<h2 style="margin-top:22px">L3 도메인별 편 수(임시)</h2><div class="tw"><table><thead><tr><th>도메인</th><th>편 수</th><th style="text-align:left">지금 앱의 주제</th></tr></thead><tbody>'
              + ''.join(dom) + '</tbody></table></div>\n<p class="mut" style="margin-top:10px">도메인 묶음의 이름과 개수는 아직 정해지지 않아 다른 언어의 다섯 주제를 임시로 썼습니다.</p></section>')
 
