@@ -5,10 +5,8 @@
   "date": "2026-12-02",
   "sentences": 200,
   "l0_words": 38,
-  "l0_covered": 37,
-  "l0_missing": [
-   "था"
-  ],
+  "l0_covered": 38,
+  "l0_missing": [],
   "note": "초안. 검수 전이라 앱에는 넣지 않았다. 말하는 사람이 여자면 tl_f·rd_f 를 쓴다."
  },
  "sets": [

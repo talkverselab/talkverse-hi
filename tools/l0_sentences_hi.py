@@ -275,7 +275,7 @@ def main():
         sets.append({'id': f'l0_{i}', 'title': f'자주 쓰는 문장 {i} — {title}', 'sentences': out})
     all_tl = [t for t in text]
     assert len(set(all_tl)) == len(all_tl), [t for t in all_tl if all_tl.count(t) > 1]
-    toks = set(re.findall(r'[ऀ-ॿ]+', ' '.join(text)))
+    toks = set(re.findall('[\u0900-\u0963\u0966-\u097F]+', ' '.join(text)))  # 단다는 낱말에 붙이지 않는다
     l0 = [r['word'] for r in csv.DictReader(open(ROOT / 'assets/data/freq/hi_words.csv', encoding='utf-8-sig')) if int(r['rank']) <= 38]
     assert set(l0) == set(FORMS), set(l0) ^ set(FORMS)
     hit = [w for w in l0 if toks & set(FORMS[w].split())]
