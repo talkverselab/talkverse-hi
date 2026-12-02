@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 jobs = [l.rstrip('\n').split('\t') for l in open(sys.argv[1], encoding='utf-8') if l.strip()]
 n = int(sys.argv[sys.argv.index('-j') + 1]) if '-j' in sys.argv else 1
 gap = int(sys.argv[sys.argv.index('--gap') + 1]) if '--gap' in sys.argv else 60  # 건 사이 쉬는 초(Google 로봇 확인이 뜨지 않게 천천히)
+if not os.environ.get('GEMINI_CDP_PORT'): sys.exit('GEMINI_CDP_PORT 없음 — 자기 크롬 포트를 줄 것(9226 은 베트남어 전용)')
 stop = threading.Event()
 
 
@@ -14,16 +15,16 @@ def _gem_tabs(port):
     return {t['id'] for t in ts if t.get('type') == 'page' and 'gemini.google.com' in t.get('url', '')}
 
 
-# 시작할 때 이미 열려 있던 Gemini 탭은 남의 작업으로 보지 않는다(11-23: 9226 은 로그인을 지키려고 Gemini 창 하나를 켜 둔 채로 둔다)
+# 시작할 때 이미 열려 있던 Gemini 탭은 남의 작업으로 보지 않는다(로그인을 지키려고 Gemini 창 하나를 켜 둔 채로 둘 수 있다)
 try:
-    _KEEP = _gem_tabs(os.environ.get('GEMINI_CDP_PORT', '9226'))
+    _KEEP = _gem_tabs(os.environ['GEMINI_CDP_PORT'])
 except Exception:
     _KEEP = set()
 
 
 def wait_free():
-    # 9226 은 베트남어 세션과 같이 쓴다(2026-11-10 vi 합의) — 다른 세션의 Gemini 탭이 열려 있으면 닫힐 때까지 기다린다
-    port = os.environ.get('GEMINI_CDP_PORT', '9226')
+    # 자기 크롬·자기 포트만 쓴다(uk 12-02: M4 9226 은 베트남어 전용) — 시작 뒤 열린 다른 Gemini 탭이 있으면 닫힐 때까지 기다린다
+    port = os.environ['GEMINI_CDP_PORT']
     for _ in range(120):
         try:
             ts = json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json/list', timeout=5))

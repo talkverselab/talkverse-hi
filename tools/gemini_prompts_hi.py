@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Grok 재작성본(data/review/grok/out/<id>.md)마다 Gemini 검수 프롬프트를 만들고 목록(<프롬프트>\t<저장>)을 쓴다. 이미 검수한 편은 뺀다.
   python3 tools/gemini_prompts_hi.py <프롬프트 폴더> <목록.tsv> [편id ...]
-그다음 /usr/bin/python3 tools/gemini_batch.py <목록.tsv> (M4 Gemini 크롬 9226 — ssh -L 터널, vi·hu 와 같이 씀)."""
+그다음 /usr/bin/python3 tools/gemini_batch.py <목록.tsv> (자기 Gemini 크롬 — GEMINI_CDP_PORT 를 준다. M4 9226 은 베트남어 전용이라 쓰지 않는다)."""
 import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = open(os.path.join(ROOT, 'tools/prompts/review_gemini_hi.md'), encoding='utf-8').read().split('```')[1].strip('\n')
