@@ -30,7 +30,7 @@ class L0Data {
   static List<L0Item> parse(String raw, {bool female = false}) => [
         for (final s in ((jsonDecode(raw) as Map<String, dynamic>)['sets'] as List? ?? const []))
           for (final x in ((s as Map)['sentences'] as List? ?? const []).cast<Map>())
-            L0Item('${x['id']}', '${(female ? x['tl_f'] : null) ?? x['tl']}', '${(female ? x['rd_f'] : null) ?? x['rd'] ?? ''}', '${x['ko'] ?? ''}', '${x['note'] ?? ''}'),
+            L0Item('${x['id']}', '${(female ? x['tl_f'] : null) ?? x['tl']}', '${(female ? x['rd_f'] : null) ?? x['rd'] ?? ''}', '${(female ? x['ko_f'] : null) ?? x['ko'] ?? ''}', '${x['note'] ?? ''}'),
       ];
 
   static Future<List<L0Item>> load() async => parse(await ScriptSync.instance.load(path), female: LearnerPrefs.isFemale);
