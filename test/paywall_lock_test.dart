@@ -46,6 +46,31 @@ void main() {
     expect(j['freeSenseLevels'], 5);
   });
 
+  test('편 파일의 free 표시가 단계보다 먼저 — 무료 단계라도 표시가 false 면 잠기고, 잠긴 단계라도 true 면 열림', () {
+    Dialogue f(String id, bool free) => Dialogue.fromJson({'id': id, 'region': 'R1', 'free': free, 'turns': const []});
+    DialogueService.instance.setForTest([f('a', false), f('b', true)]);
+    expect(Entitlement.dialogueOpen(DialogueService.instance.byId('a')!), isFalse);
+    expect(Entitlement.dialogueOpen(DialogueService.instance.byId('b')!), isTrue);
+    Purchase.owned.value = {'lang_hi_life': 0};
+    expect(Entitlement.dialogueOpen(DialogueService.instance.byId('a')!), isTrue);
+  });
+
+  test('앱 회화 자료의 무료 편 수 — L0(R0) 전부 · L1(R1) 절반 · L2 이상 다섯 편까지', () {
+    final n = <String, List<int>>{};
+    for (final f in Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'/R[0-4]/').hasMatch(f.path) && f.path.endsWith('.json'))) {
+      final j = json.decode(f.readAsStringSync()) as Map;
+      final c = n.putIfAbsent('${j['region']}', () => [0, 0]);
+      c[1]++;
+      if (j['free'] == true) c[0]++;
+      expect(j['free'], isA<bool>(), reason: f.path);
+    }
+    expect(n['R0']![0], n['R0']![1]);
+    expect(n['R1']![0], (n['R1']![1] / 2).ceil());
+    for (final r in ['R2', 'R3', 'R4']) {
+      expect(n[r]![0], n[r]![1] < 5 ? n[r]![1] : 5, reason: r);
+    }
+  });
+
   test('이용권 없음: 1단계·그 편 열림, 2단계·그 편 잠김, 문법 3스텝·언어감각 S6 잠김', () {
     expect(Entitlement.premium, isFalse);
     expect(Entitlement.stageOpen('1'), isTrue);

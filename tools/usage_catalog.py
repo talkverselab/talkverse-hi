@@ -26,7 +26,7 @@ def main():
     pages = []
     for p in sorted(glob.glob(str(DATA / 'dialogues/R[0-4]/*/*.json'))):
         d = load(p)
-        pages.append((f"ep/{d['id']}", 'free' if d['id'] in free_ids else 'pro', d['title']))
+        pages.append((f"ep/{d['id']}", 'free' if d.get('free', d['id'] in free_ids) else 'pro', d['title']))  # 편 파일의 free 가 먼저(2026-12-03)
     old = load(DATA / 'dialogues/L1.json')
     for e in old['episodes']:
         pages.append((f"story/{old['level']}/{e['id']}", 'free', e['title']))

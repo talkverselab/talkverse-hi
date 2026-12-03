@@ -387,8 +387,10 @@ class CurriculumService {
   /// 이 단계가 이용권 없이 열리나(JSON 이 없으면 옛 레벨: R0·R1 만).
   bool stageFree(String key) => _stage(key)?.free ?? (_stages == null ? const {'R0', 'R1', 'L1'}.contains(key) : false);
 
-  /// 이 회화 편이 이용권 없이 열리나 — 무료 단계에 든 편(JSON 이 없으면 R0·R1·옛 L1).
+  /// 이 회화 편이 이용권 없이 열리나 — 편 파일의 free 표시(2026-12-03: L0 전부·L1 절반·L2 이상 다섯 편씩, 단계가 무료여도 표시가 없는 편은 잠김).
+  /// 표시가 없는 옛 자료만 예전처럼 무료 단계에 든 편(JSON 이 없으면 R0·R1·옛 L1).
   bool dialogueFree(Dialogue d) {
+    if (d.free != null) return d.free!;
     final st = _stages?.where((s) => s.ids.contains(d.id)).firstOrNull;
     if (st != null) return st.free;
     return const {'R0', 'R1', 'L1'}.contains(d.region);

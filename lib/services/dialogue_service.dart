@@ -92,6 +92,9 @@ class Dialogue {
   final List<String> expressions;
   final List<DialogueTurn> turns;
   final String? art;
+
+  /// 이용권 없이 열리는 편인가 — 편 파일의 `free`(tools/free_range_hi.py 가 적음: L0 전부·L1 절반·L2 이상 다섯 편씩). 값이 없으면 null(옛 자료 → 단계·레벨로 판단).
+  final bool? free;
   const Dialogue({
     required this.id,
     required this.region,
@@ -104,6 +107,7 @@ class Dialogue {
     required this.expressions,
     required this.turns,
     this.art,
+    this.free,
   });
 
   /// 새 회화 파일 한 편. 학습자 여성판이면 `speakers_f`(사랑 편 상대 = 아르준)로 바꾸고 그 화자의 성별도 뒤집는다.
@@ -128,6 +132,7 @@ class Dialogue {
       expressions: (j['expressions'] as List?)?.cast<String>() ?? const [],
       turns: ((j['turns'] as List?) ?? const []).map((t) => DialogueTurn.fromJson(t as Map<String, dynamic>, female: female)).toList(),
       art: j['art'] as String?,
+      free: j['free'] as bool?,
     );
   }
 

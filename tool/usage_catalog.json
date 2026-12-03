@@ -78,12 +78,12 @@
   },
   {
    "page": "ep/r1_culture_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "축하드려요, 웨이터님"
   },
   {
    "page": "ep/r1_culture_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "엄마가 봤어"
   },
   {
@@ -98,12 +98,12 @@
   },
   {
    "page": "ep/r1_friends_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "배트 한 번도 안 잡아본 광팬"
   },
   {
    "page": "ep/r1_friends_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "수업 중 심심해서 답장"
   },
   {
@@ -118,12 +118,12 @@
   },
   {
    "page": "ep/r1_life_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "집세 얘긴 나중에"
   },
   {
    "page": "ep/r1_life_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "달걀 아니고 몽둥이?"
   },
   {
@@ -138,12 +138,12 @@
   },
   {
    "page": "ep/r1_love_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "바로 तू? 너무 빨라"
   },
   {
    "page": "ep/r1_love_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "발 사진까지"
   },
   {
@@ -168,12 +168,12 @@
   },
   {
    "page": "ep/r1_travel_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "벽 뷰 룸"
   },
   {
    "page": "ep/r1_travel_c1",
-   "tier": "free",
+   "tier": "pro",
    "title": "뒤쪽 테이블"
   },
   {
@@ -188,7 +188,7 @@
   },
   {
    "page": "ep/r2_friends_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "30루피요!"
   },
   {
@@ -203,7 +203,7 @@
   },
   {
    "page": "ep/r2_life_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "아줌마한테 '너'라고"
   },
   {
@@ -218,7 +218,7 @@
   },
   {
    "page": "ep/r2_love_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "읽씹한 이유, 이모 사진 넷"
   },
   {
@@ -233,7 +233,7 @@
   },
   {
    "page": "ep/r2_study_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "교수님을 가르칠 거야"
   },
   {
@@ -253,7 +253,7 @@
   },
   {
    "page": "ep/r2_work_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "'읽씹'이 답이다"
   },
   {
@@ -268,7 +268,7 @@
   },
   {
    "page": "ep/r3_friends_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "6개월이라고, 들었어?"
   },
   {
@@ -278,7 +278,7 @@
   },
   {
    "page": "ep/r3_life_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "'나 뜨거워' 사건"
   },
   {
@@ -288,7 +288,7 @@
   },
   {
    "page": "ep/r3_love_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "6초 뒤에"
   },
   {
@@ -298,7 +298,7 @@
   },
   {
    "page": "ep/r3_study_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "창가 자리의 범인"
   },
   {
@@ -318,7 +318,7 @@
   },
   {
    "page": "ep/r3_work_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "최종-최종-2"
   },
   {
@@ -328,7 +328,7 @@
   },
   {
    "page": "ep/r4_love_b1",
-   "tier": "pro",
+   "tier": "free",
    "title": "식탁 위 중매와 메일"
   },
   {
