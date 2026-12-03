@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hindi_universe/data/purchase.dart';
 import 'package:hindi_universe/screens/curriculum_screen.dart';
 import 'package:hindi_universe/services/curriculum_service.dart';
 import 'package:hindi_universe/services/dialogue_service.dart';
@@ -157,8 +158,23 @@ void main() {
           ],
           'prep': [],
         };
-    setUp(() => DialogueService.instance.setForTest([_d('a', 'life', 3), _d('b', 'love', 3), _d('c', 'travel', 3)]));
-    tearDown(() => svc.setStages(null));
+    // 이용권이 있는 상태로 본다 — 이용권이 없으면 잠긴 단계의 편은 levelList 에서 빠진다(2026-12-03, 아래 따로 시험).
+    setUp(() {
+      Purchase.owned.value = {'lang_hi_life': 0};
+      DialogueService.instance.setForTest([_d('a', 'life', 3), _d('b', 'love', 3), _d('c', 'travel', 3)]);
+    });
+    tearDown(() {
+      svc.setStages(null);
+      Purchase.owned.value = const {};
+    });
+
+    test('이용권 없음 — 잠긴 단계는 보이되 그 편은 건너뜀', () {
+      Purchase.owned.value = const {};
+      svc.setStages(CurriculumService.parseStages(j(1))!, rev: 1);
+      expect(svc.levelKeys, ['1', '2']);
+      expect(svc.levelList('1').map((d) => d.id), ['a', 'b']);
+      expect(svc.levelList('2'), isEmpty);
+    });
 
     test('단계 순서는 n, 앱에 없는 편은 건너뜀, 편 0개 단계는 숨김', () {
       final st = CurriculumService.parseStages(j(1))!;

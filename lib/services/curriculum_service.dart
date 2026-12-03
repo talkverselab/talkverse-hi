@@ -1,3 +1,4 @@
+import '../data/entitlement.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -66,7 +67,16 @@ class Course {
         passedAt: j['passedAt'] as String?,
       );
   Map<String, dynamic> toJson() => {'id': id, 'dialogueIds': dialogueIds, 'practiced': practiced, 'examScores': examScores, 'passedAt': passedAt};
-  bool get allPracticed => dialogueIds.every(practiced.contains);
+  /// 시험 열림 — 코스에 든 편 가운데 **지금 열 수 있는 편**을 모두 연습했을 때(무료 사용자는 잠긴 편을 세지 않는다, 2026-12-03). 열 수 있는 편이 하나도 없으면 닫힘.
+  bool get allPracticed {
+    final open = [for (final id in dialogueIds) if (_openId(id)) id];
+    return open.isNotEmpty && open.every(practiced.contains);
+  }
+
+  static bool _openId(String id) {
+    final d = DialogueService.instance.byId(id);
+    return d == null || Entitlement.dialogueOpen(d);
+  }
   bool get passed => passedAt != null;
 }
 
@@ -442,7 +452,7 @@ class CurriculumService {
 
   /// 고를 수 있는 단계(또는 옛 레벨) — 편이 있는 것만, 순서대로.
   List<String> get levelKeys => _stages != null
-      ? [for (final s in _stages!) if (levelList(s.key).isNotEmpty) s.key]
+      ? [for (final s in _stages!) if (_levelList(s.key, all: true).isNotEmpty) s.key]
       : [for (final l in DialogueService.levels) if (DialogueService.instance.count(l) > 0) l];
 
   /// 화면 이름: 단계면 데이터의 제목(「1단계」), 옛 레벨이면 「R1 초보」.
@@ -456,13 +466,14 @@ class CurriculumService {
 
   List<int> pickOptions([String? key]) => _stage(key ?? state.level)?.pick ?? const [3, 5, 10];
 
-  List<Dialogue> levelList([String? level]) {
+  /// 단계의 편 — 이용권이 없으면 잠긴 편은 건너뛴다(all: true 는 잠긴 편까지 — 단계를 보일지 정할 때. 코스 고르기·추천·연습·시험 모두 열 수 있는 편만, 2026-12-03). 이용권을 사면 전편.
+  List<Dialogue> levelList([String? level]) => _levelList(level);
+
+  List<Dialogue> _levelList(String? level, {bool all = false}) {
     final key = level ?? state.level;
     final st = _stage(key);
-    if (_stages != null && st != null) {
-      return [for (final id in st.ids) ?DialogueService.instance.byId(id)];
-    }
-    return DialogueService.instance.list(region: key);
+    final list = _stages != null && st != null ? [for (final id in st.ids) ?DialogueService.instance.byId(id)] : DialogueService.instance.list(region: key);
+    return all ? list : [for (final d in list) if (Entitlement.dialogueOpen(d)) d];
   }
 
   /// 오답 보기를 뽑을 같은 단계(레벨)의 편들.
