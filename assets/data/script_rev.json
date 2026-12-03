@@ -70,7 +70,7 @@
 "grammar/sense_course.json": "9b6387c057ba",
 "i18n/de.json": "59b6c5dd9f76",
 "i18n/en.json": "fc9729dc7d23",
-"i18n/es.json": "8b2375d671d8",
+"i18n/es.json": "ea8f786be7ad",
 "i18n/fil.json": "f205cae5a685",
 "i18n/fr.json": "76c1013be1e5",
 "i18n/id.json": "d69b2cc4eeab",
@@ -87,8 +87,8 @@
 "i18n/th.json": "8103ebfbd300",
 "i18n/uz.json": "dd3015485e11",
 "i18n/vi.json": "82dcfe36a524",
-"i18n/zh-Hant.json": "e32b0e62ea74",
+"i18n/zh-Hant.json": "6cc3cfb7d55d",
 "sentences/hi_l0_sentences.json": "b4a88a9fb33e"
 },
-"rev": 10
+"rev": 11
 }
