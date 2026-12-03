@@ -30,11 +30,20 @@ LEVEL_OF = {}  # 옛 회화 중 L1·L2 에 남길 편 id → 'L1'|'L2'. 비어 �
 DOMAIN = [('여행', ['travel']), ('생활', ['life', 'survival']), ('연애', ['love']), ('친구·문화', ['friends', 'culture']), ('일·공부', ['work', 'study'])]
 ISLAND_KO = {'travel': '여행', 'life': '생활', 'survival': '서바이벌', 'love': '사랑', 'friends': '친구', 'culture': '문화', 'work': '일', 'study': '학업'}
 
-STATUS = {  # 2026-12-03 — 손으로 적는 상태(공개 페이지 규칙: 도구·자료 이름은 쓰지 않는다)
-    'l0': '검수 모델 검수 중(끝나면 녹음 대기 줄로)',
+def TOP_CONV():  # 맨 위 한 줄(사용자 12-03 uk 전달) — 새 회화 목표 L1 10 + L2 40
+    l1 = len(_json(ROOT / 'data/review/l1gemma/l1_m.json').get('episodes', []))
+    l2 = len(_json(ROOT / 'data/review/l2gemma/l2_m.json').get('episodes', []))
+    tot = PLAN['L1'][0] + PLAN['L2'][0]
+    return f'다 씀 {l1 + l2}편' if l1 + l2 >= tot else f'쓰는 중 {l1 + l2}/{tot}편(L1 {l1}/{PLAN["L1"][0]} · L2 {l2}/{PLAN["L2"][0]} — L2 는 밑글 40편을 다 쓰고 바꿔쓰기·검토 중)'
+
+
+STATUS = {
+    'top_build': '36 끝(https://apps.talkverse.uk/Bt9EU/939) — 새 회화가 든 빌드는 아직',
+  # 2026-12-03 — 손으로 적는 상태(공개 페이지 규칙: 도구·자료 이름은 쓰지 않는다)
+    'l0': '검수 모델 검수 끝 · 녹음은 며칠 뒤 한꺼번에(그때까지 기기 음성)',
     'audio': '녹음 있는 줄 0 · 전부 기기 음성 · 녹음 대기: L0 문장 200줄 + 여성판 31줄(검수가 끝나는 대로), 시험 녹음 3편은 사용자 청취 대기',
     'art': '서버 낱말 그림 표 1,557줄(11월 확인, 앱이 내려받아 씀 — 지금 수는 다시 세지 않음) · L0 그림은 사용자가 말할 때까지 그리지 않음 · 장면 그림은 새 회화가 앱에 들어간 뒤',
-    'build': '안드로이드 빌드 35(12월 3일, 화면 언어 21개) · iOS 는 멈춤',
+    'build': '안드로이드 빌드 36(12월 3일, 화면 언어 21개 · 뜻풀이 없는 언어는 영어로) · iOS 는 멈춤',
     'todo': '① 새 L1 10편을 리뷰 페이지에 올릴지 ② iOS 빌드 다시 시작 ③ L2 이상 무료 다섯 편을 정규과정 안에서도 열지 ④ 발음 설명의 한글 자모 견줌을 언어별로 다시 쓸지',
 }
 
@@ -111,7 +120,8 @@ def main():
     status = '사용자 확정' if CONFIRMED else '아직 확정 전(임시)'
     H = []
     H.append(f'''<header><h1>힌디어 절벽구간과 진행률</h1>
-<p class="mut">{now.year}년 {now.month}월 {now.day}일 {now:%H:%M} 기준입니다. 힌디어는 소수언어라 L3 까지 가르칩니다. 구간은 {status}입니다 — 이 페이지는 표 길이 상위 {n(POP)}개 안(L0 1~{E[1]}위 · L1 ~{n(E[2])} · L2 ~{n(E[3])} · L3 ~{n(E[4])}위, 낱말 기본형 단위)으로 그렸고, 다른 안은 아래 「고를 안」 표에 있습니다. 회화는 {len(meta)}편, 「자주 쓰는 문장」은 {len(l0s)}개입니다.</p></header>''')
+<p class="mut">{now.year}년 {now.month}월 {now.day}일 {now:%H:%M} 기준입니다. 힌디어는 소수언어라 L3 까지 가르칩니다. 구간은 {status}입니다 — 이 페이지는 표 길이 상위 {n(POP)}개 안(L0 1~{E[1]}위 · L1 ~{n(E[2])} · L2 ~{n(E[3])} · L3 ~{n(E[4])}위, 낱말 기본형 단위)으로 그렸고, 다른 안은 아래 「고를 안」 표에 있습니다. 회화는 {len(meta)}편, 「자주 쓰는 문장」은 {len(l0s)}개입니다.</p>
+<p><b>회화:</b> {TOP_CONV()}</p><p><b>빌드:</b> {STATUS['top_build']}</p></header>''')
 
     # ⓪ 지금 상태 — 손으로 적는 값은 STATUS 에(바뀌면 여기만 고친다)
     cat = _json(ROOT / 'tool/usage_catalog.json').get('pages', [])
