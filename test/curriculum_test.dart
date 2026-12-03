@@ -206,7 +206,7 @@ void main() {
       final raw = File('assets/curriculum_hi.json').readAsStringSync();
       final st = CurriculumService.parseStages(json.decode(raw) as Map)!;
       expect(st.map((s) => s.key), ['1', '2', '3', '4']);
-      expect(st.expand((s) => s.ids).length, 66);
+      expect(st.expand((s) => s.ids).length, 76); // 옛 66 + 새 L1 채팅 10
     });
   });
 

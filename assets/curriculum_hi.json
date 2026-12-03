@@ -1,12 +1,22 @@
 {
  "lang": "hi",
- "rev": 4,
+ "rev": 5,
  "stages": [
   {
    "n": 1,
    "title": "1단계",
    "desc": "인사·자기소개·아주 쉬운 일상",
    "dialogueIds": [
+    "l1_chat_01",
+    "l1_chat_02",
+    "l1_chat_03",
+    "l1_chat_04",
+    "l1_chat_05",
+    "l1_chat_06",
+    "l1_chat_07",
+    "l1_chat_08",
+    "l1_chat_09",
+    "l1_chat_10",
     "r0_culture_a3",
     "r0_culture_a4",
     "r0_culture_c2",

@@ -1,5 +1,5 @@
 {
- "build": 32,
+ "build": 37,
  "pages": [
   {
    "page": "ep/r0_culture_a3",
@@ -73,7 +73,7 @@
   },
   {
    "page": "ep/r1_culture_a1",
-   "tier": "free",
+   "tier": "pro",
    "title": "한 색만, 진짜로"
   },
   {
@@ -87,13 +87,63 @@
    "title": "엄마가 봤어"
   },
   {
+   "page": "ep/l1_chat_01",
+   "tier": "free",
+   "title": "생일이 같은 날"
+  },
+  {
+   "page": "ep/l1_chat_02",
+   "tier": "free",
+   "title": "한밤의 라면"
+  },
+  {
+   "page": "ep/l1_chat_03",
+   "tier": "free",
+   "title": "우리 집 막내"
+  },
+  {
+   "page": "ep/l1_chat_04",
+   "tier": "free",
+   "title": "비 오는 날"
+  },
+  {
+   "page": "ep/l1_chat_05",
+   "tier": "free",
+   "title": "깨워 줄게"
+  },
+  {
+   "page": "ep/l1_chat_06",
+   "tier": "free",
+   "title": "같은 걸 배우네"
+  },
+  {
+   "page": "ep/l1_chat_07",
+   "tier": "free",
+   "title": "고마워 배우기"
+  },
+  {
+   "page": "ep/l1_chat_08",
+   "tier": "free",
+   "title": "오늘 뭐 했어"
+  },
+  {
+   "page": "ep/l1_chat_09",
+   "tier": "free",
+   "title": "좋아하는 영화"
+  },
+  {
+   "page": "ep/l1_chat_10",
+   "tier": "free",
+   "title": "주말에 뭐 해"
+  },
+  {
    "page": "ep/r1_friends_a1",
    "tier": "free",
    "title": "20분 동안 마주보고"
   },
   {
    "page": "ep/r1_friends_a4",
-   "tier": "free",
+   "tier": "pro",
    "title": "아프 말고 툼"
   },
   {
@@ -113,7 +163,7 @@
   },
   {
    "page": "ep/r1_life_a3",
-   "tier": "free",
+   "tier": "pro",
    "title": "모터? 콩?"
   },
   {
@@ -133,7 +183,7 @@
   },
   {
    "page": "ep/r1_love_a2",
-   "tier": "free",
+   "tier": "pro",
    "title": "작은 우산, 더 가까이"
   },
   {
@@ -163,7 +213,7 @@
   },
   {
    "page": "ep/r1_travel_a5",
-   "tier": "free",
+   "tier": "pro",
    "title": "심 하나에 이렇게나"
   },
   {
