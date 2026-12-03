@@ -258,4 +258,5 @@
 - 다시 만들기: `python3 tools/l2_gemma_hi.py pick && python3 tools/l2_gemma_hi.py store && python3 tools/l2_to_app_hi.py && python3 tools/free_range_hi.py && python3 tools/usage_catalog.py --build <N>` (free_range 를 빼면 무료 표시가 지워져 테스트가 실패한다).
 - 누가 썼는지: M6 `~/talkverse/train/written_by/hi.tsv`(1~31편 cg, 32~40편 c). 앱 파일·서버 원고에는 넣지 않는다.
 - 음성: 만들지 않음. `~/talkverse/train/moss_pending/hi.tsv` 에 새 L1·L2 줄 올림(기기 음성으로 나옴).
-- 남은 것: 새 L1·L2 줄의 다른 언어 뜻풀이, 메뉴 다시 옮김 18개 언어(멈춤), iOS(멈춤). 기기에서 새 회화를 직접 열어 보지는 못함.
+- iOS: 사용자 지시(12-03 「IOS빌드해」)로 TestFlight 2612032211 올림(aa935f9, 빌드 38 과 같은 내용, IPA PC 백업). pod install 은 `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8` 를 줘야 돈다(안 주면 Unicode Normalization 오류).
+- 남은 것: 새 L1·L2 줄의 다른 언어 뜻풀이, 메뉴 다시 옮김 18개 언어(멈춤). 기기에서 새 회화를 직접 열어 보지는 못함.
