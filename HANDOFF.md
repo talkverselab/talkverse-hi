@@ -262,3 +262,5 @@
 - 남은 것: 새 L1·L2 줄의 다른 언어 뜻풀이, 메뉴 다시 옮김 18개 언어(멈춤). 기기에서 새 회화를 직접 열어 보지는 못함.
 - 12-03 빌드 39(c717a64) Zealot https://apps.talkverse.uk/Bt9EU/967 — 빌드 38 에서 빠졌던 옛 L2 5편 무료 해제를 넣음. **free_range 를 돌린 뒤에는 `git status` 로 바뀐 회화 파일을 모두 커밋할 것.**
 - 12-03 비공개 사본 저장소 `talkverselab/talkverse-hindi` 는 사용자 지시(「hi만 나둬」)로 쓰지 않음 — 원격 `hindi` 뺌. 저장소 삭제는 gh 권한(delete_repo)이 없어 사용자가 웹에서 해야 함. 저장소는 `origin`(talkverse-hi) 하나.
+- **2026-12-04 번역표 반영 + 뜻풀이 번역 중간 멈춤(uk 전달 사용자 「지금 에이전트만 마무리하고 추가 작업은 중지.... 토큰 없음」)**: 화면 문구 = 전 언어앱 공용 표(`~/talkverse/_shared/menu/`) 반영 끝(`tools/i18n/apply_menu.py`, `check_out.py --merge` 끝에서도 돈다; 요일 짧은 표기·「수」「일」·「한」·「학습자 본인」은 `override.json` 유지, 서버 원고 rev 19). 뜻풀이 = 원문 다시 뽑아 `content_chunks/c1~c11`(3,157문장, 새 L1·L2 포함), 검사 `tools/i18n/check_content.py <코드>`, 올리기 `pack_content.py --upload <코드>`. **끝(서버 올림): en · ja · zh-Hant · th · id (5/20)**. 남은 15: ms fil my km lo uz kk mn es pt de fr it nl vi — Sonnet 하위 에이전트 동시 2개, 언어당 약 31~34만 토큰. **다시 시작은 사용자가 말할 때.** 20개가 끝나면 빌드·Zealot → `~/talkverse/TR_DONE.tsv` 한 줄 + uk 알림. 원본 오타 하나: `r1_friends_c1` 의 뜻풀이 「프리या...?」(→ 「프리야」, 고치면 chunk 와 content_tr 의 키도 함께). 번역은 원어민 검수 없음, 기기에서 눈으로 확인 안 함.
+
