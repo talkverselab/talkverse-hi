@@ -22,8 +22,8 @@ from rd_hi import convert as rd  # noqa: E402
 POP = int(sys.argv[sys.argv.index('--pop') + 1]) if '--pop' in sys.argv else 2000
 CONFIRMED = '--confirmed' in sys.argv
 OUT = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else ROOT / 'build/progress_hi.html'
-NAMES = ['L0A', 'L0B', 'L1', 'L2', 'L3']
-COL = ['c0', 'c1', 'c2', 'c3', 'c5']
+NAMES = ['L0', 'L1', 'L2', 'L3']  # L0A·L0B 는 L0 하나로 보인다(사용자 12-03, uk 전달) — 끊는 셈(55·60%)은 그대로
+COL = ['c0', 'c2', 'c3', 'c5']
 RV_URL = 'https://claude.ai/artifact/HkS2N6uFgkKk1d3vA2jBU8'  # L1 회화 리뷰 아티팩트
 PLAN = {'L1': (10, 8), 'L2': (40, 12)}  # 새로 쓰는 회화: 편 수 · 턴 수. 사용자 확정(hi 창 12-02 「L1회화를 줄이고 L2를 늘려야겠네」 → Claude 제안 10·40 에 「니제안」) — 소수언어 공통 20·30 과 다름
 LEVEL_OF = {}  # 옛 회화 중 L1·L2 에 남길 편 id → 'L1'|'L2'. 비어 있으면 66편 모두 L3.
@@ -81,7 +81,8 @@ def main():
     seen_ep = {k: {r for i, _, rs in dlg if ep_level[i] == k for r in rs if r} for k in ('L1', 'L2', 'L3')}
     seen_any = {r for _, _, rs in dlg for r in rs if r}
     toks = [r for _, _, rs in dlg for r in rs]
-    known = [round(sum(1 for r in toks if 0 < r <= x) / len(toks) * 100, 1) for x in E]
+    E4, S4 = E[1:], [0] + E[1:4]  # 보이는 구간 넷(L0 = 1~E[1])
+    known = [round(sum(1 for r in toks if 0 < r <= x) / len(toks) * 100, 1) for x in E4]
 
     # 레벨별 낱말(L0 = L0A+L0B)
     lv_rng = [(1, E[1]), (E[1] + 1, E[2]), (E[2] + 1, E[3]), (E[3] + 1, E[4])]
@@ -104,25 +105,30 @@ def main():
                     f'<td class="m"><div class="mt"><span class="{c}" style="width:0%"></span></div><span class="mv">0/{goal} · 0%</span></td><td class="tx">기기 TTS</td></tr>')
     rows.append(f'<tr><th><span class="dot c5"></span>L3</th><td class="tx">일상 회화 가능</td><td class="tx">도메인별 장면 회화(턴 수 제한 없음)</td><td>{count["L3"]}편<span class="sub">옛 {count["L3"]} · 새 0</span></td><td class="m">—</td><td class="tx">기기 TTS</td></tr>')
     # ①-2 새 회화 리뷰 진행률 — 쓴 편(l1_m.json) · Claude 판정(l1_review_hi.NOTES) · 사용자 리뷰(리뷰 아티팩트 db 를 읽어 적어 둔 reviews.json)
-    import l1_review_hi as RV
     def _load(p, key=None):
         try:
             d = json.load(open(p, encoding='utf-8'))
             return d[key] if key else d
         except FileNotFoundError:
             return [] if key else {}
-    LC = ROOT / 'data/review/l1chat'
-    written = {'L1': len(_load(LC / 'l1_m.json', 'episodes')), 'L2': len(_load(ROOT / 'data/review/l2chat/l2_m.json', 'episodes'))}
-    claude_ok = {'L1': sum(1 for v in RV.NOTES.values() if v[0] == 'ok'), 'L2': 0}
-    urev = _load(LC / 'reviews.json')  # {"e01": {"verdict": "ok|fix|redo", "note": …}, …}
+    LC = ROOT / 'data/review/l1gemma'  # 12-03 부터: Claude 밑글 → 젬마 바꿔 말하기 → Claude 검토 → Gemini 검수
+    written = {'L1': len(_load(LC / 'l1_m.json', 'episodes')), 'L2': len(_load(ROOT / 'data/review/l2gemma/l2_m.json', 'episodes'))}
+    claude_ok = {'L1': len(list(LC.glob('e??_gcheck.md'))), 'L2': 0}  # Gemini 검수까지 끝난 편
+    urev = _load(LC / 'reviews.json')  # 새 10편에 대한 사용자 리뷰(리뷰 페이지에 다시 올린 뒤부터 쌓임)
     udone = {'L1': sum(1 for v in urev.values() if v.get('verdict')), 'L2': 0}
     uok = {'L1': sum(1 for v in urev.values() if v.get('verdict') == 'ok'), 'L2': 0}
+    cov = _load(LC / 'coverage.json').get('bands', {})
+    cv_rows = ''.join(f'<tr><th><span class="dot {c}"></span>{k}</th><td>{n(v["words"])}</td>{meter(c, v["in_l1chat"], v["words"])}{meter(c, v["with_l0"], v["words"])}</tr>'
+                      for (k, c) in (('L0', 'c0'), ('L1', 'c2'), ('L2', 'c3'), ('L3', 'c5')) for v in [cov.get(k)] if v)
+    COVER = ('<h2 style="margin-top:22px">새 L1 회화 10편이 덮는 낱말(어림셈)</h2><div class="tw"><table><thead><tr><th>구간</th><th>낱말 수</th>'
+             '<th style="text-align:left">새 L1 회화에 나온 낱말</th><th style="text-align:left">L0 문장까지 합쳐 만난 낱말</th></tr></thead><tbody>' + cv_rows + '</tbody></table></div>'
+             '<p class="mut" style="margin-top:10px">기본형 분석 없이 낱말 앞부분을 맞춰 센 어림값입니다. 자연스러움을 낱말 폭보다 먼저 두어, L1 회화에 L2·L3 낱말도 섞여 있습니다.</p>') if cv_rows else ''
     rv_rows = ''.join(f'<tr><th><span class="dot {c}"></span>{k}</th><td>{PLAN[k][0]}편</td>{meter(c, written[k], PLAN[k][0])}{meter(c, claude_ok[k], PLAN[k][0])}{meter(c, udone[k], PLAN[k][0])}{meter(c, uok[k], PLAN[k][0])}{meter(c, 0, PLAN[k][0])}</tr>'
                       for k, c in (('L1', 'c2'), ('L2', 'c3')))
-    REVIEW_SEC = ('<section><h2>새 회화 리뷰 진행률</h2>\n<div class="tw"><table><thead><tr><th>레벨</th><th>목표</th><th style="text-align:left">Gemini 가 쓴 편</th><th style="text-align:left">Claude 가 쓸 만하다고 본 편</th>'
+    REVIEW_SEC = ('<section><h2>새 회화 리뷰 진행률</h2>\n<div class="tw"><table><thead><tr><th>레벨</th><th>목표</th><th style="text-align:left">쓴 편(밑글 → 젬마)</th><th style="text-align:left">Gemini 검수 끝난 편</th>'
                   '<th style="text-align:left">사용자 리뷰한 편</th><th style="text-align:left">「넣어」 받은 편</th><th style="text-align:left">앱에 넣은 편</th></tr></thead><tbody>' + rv_rows + '</tbody></table></div>\n'
-                  f'<p style="margin-top:10px"><a href="{RV_URL}">L1 회화 리뷰 페이지 열기</a> — 편마다 「내 리뷰」 칸에 판정(넣어·고쳐·다시 써)과 메모를 남기면 여기 숫자에 반영됩니다.</p>'
-                  '<p class="mut">순서는 Gemini 가 한 편씩 씀 → Claude 가 읽고 판정 → 사용자 리뷰 → 「넣어」 받은 편만 앱에 넣음 → 그 뒤 장면 그림입니다. L2 는 L1 리뷰가 끝난 뒤 쓰기 시작합니다. 이 페이지는 다시 만들 때의 숫자이며 저절로 바뀌지 않습니다.</p></section>')
+                  f'<p style="margin-top:10px"><a href="{RV_URL}">L1 회화 리뷰 페이지 열기</a> — 지금 리뷰 페이지에는 옛 원고가 올라 있습니다. 새 10편은 아직 올리지 않았고, 올리면 편마다 「내 리뷰」 칸의 판정(넣어·고쳐·다시 써)이 여기 숫자에 반영됩니다.</p>'
+                  '<p class="mut">순서는 Claude 가 밑글을 씀 → 젬마가 줄마다 바꿔 말함 → Claude 가 고름 → Gemini 검수 → 사용자 리뷰 → 「넣어」 받은 편만 앱에 넣음 → 그 뒤 장면 그림입니다. L2 는 L1 리뷰가 끝난 뒤 쓰기 시작합니다. 이 페이지는 다시 만들 때의 숫자이며 저절로 바뀌지 않습니다.</p>' + COVER + '</section>')
     dom = []
     for name, isl in DOMAIN:
         ids = [i for i, d in meta.items() if d['island'] in isl and ep_level[i] == 'L3']
@@ -154,39 +160,38 @@ def main():
              '<p class="mut" style="margin-top:10px">「그 레벨까지 배우면서 만나는 낱말」은, 예를 들어 L1 줄이면 L0 문장과 L1 회화를 모두 공부한 사람이 L1 학습 낱말 가운데 한 번이라도 본 낱말 수입니다. 지금은 L1·L2 회화가 없어 L0 문장에서 만난 낱말만 셉니다. 소수언어에 95% 목표를 둘지는 아직 정해지지 않아 목표 칸은 비워 두었습니다. 「제외」는 단어장에 뜻이 없는 말(사람 이름, 분석기가 잘못 만든 조각)입니다. 낱말은 빈도표를 만든 것과 같은 분석기로 기본형으로 바꿔 셌고, 분석기가 틀린 기본형을 내는 낱말은 못 만난 것으로 세어져 실제보다 조금 낮게 나옵니다.</p></section>')
 
     # ③ 구간
-    share = [sum(f0[S[i]:E[i]]) / tot * 100 for i in range(5)]
-    cum = [sum(f0[:x]) / tot * 100 for x in E]
+    share = [sum(f0[S4[i]:E4[i]]) / tot * 100 for i in range(4)]
+    cum = [sum(f0[:x]) / tot * 100 for x in E4]
     bars = ('<div class="bars" style="margin-top:6px"><span class="lab">낱말 수</span><div class="bar">'
-            + ''.join(f'<span class="{COL[i]}" style="flex:{E[i] - S[i]}" title="{NAMES[i]}"></span>' for i in range(5))
+            + ''.join(f'<span class="{COL[i]}" style="flex:{E4[i] - S4[i]}" title="{NAMES[i]}"></span>' for i in range(4))
             + '</div><span class="lab">덮는 몫</span><div class="bar">'
-            + ''.join(f'<span class="{COL[i]}" style="flex:{share[i]:.1f}" title="{NAMES[i]}"><b>{NAMES[i]}</b></span>' for i in range(5))
-            + f'<span class="rest" style="flex:{100 - cum[4]:.1f}"></span></div></div>')
-    rows = ''.join(f'<tr><th><span class="dot {COL[i]}"></span>{NAMES[i]}</th><td>{n(S[i] + 1)}~{n(E[i])}위</td><td>{n(E[i] - S[i])}</td><td>{share[i]:.1f}%p</td><td>{cum[i]:.1f}%</td>'
-                   f'<td>{share[i] / (E[i] - S[i]) * 100:.1f}</td><td class="grp">{known[i]}%</td></tr>' for i in range(5))
+            + ''.join(f'<span class="{COL[i]}" style="flex:{share[i]:.1f}" title="{NAMES[i]}"><b>{NAMES[i]}</b></span>' for i in range(4))
+            + f'<span class="rest" style="flex:{100 - cum[3]:.1f}"></span></div></div>')
+    rows = ''.join(f'<tr><th><span class="dot {COL[i]}"></span>{NAMES[i]}</th><td>{n(S4[i] + 1)}~{n(E4[i])}위</td><td>{n(E4[i] - S4[i])}</td><td>{share[i]:.1f}%p</td><td>{cum[i]:.1f}%</td>'
+                   f'<td>{share[i] / (E4[i] - S4[i]) * 100:.1f}</td><td class="grp">{known[i]}%</td></tr>' for i in range(4))
 
     def sample(i, k=8):
-        ws = [r for r in range(S[i] + 1, E[i] + 1) if not excluded(r)]
+        ws = [r for r in range(S4[i] + 1, E4[i] + 1) if not excluded(r)]
         step = max(1, len(ws) // k)
         return ' · '.join(L[r - 1][0] for r in ws[::step][:k])
-    feat = [('말의 뼈대', '후치사·대명사와 「이다·있다」, 하다·가다 같은 기본 동사. 문장마다 나오는 말입니다.'),
-            ('뼈대 마무리', '주다·오다·보다 같은 동사와 「~도」「그러면」 같은 말. 여기까지가 「자주 쓰는 문장」으로 배우는 범위입니다.'),
+    feat = [('말의 뼈대', '후치사·대명사와 「이다·있다」, 하다·가다·주다·오다·보다 같은 기본 동사, 「~도」「그러면」 같은 말. 문장마다 나오며 「자주 쓰는 문장」으로 배우는 범위입니다.'),
             ('기본 동사·형용사', '몸으로 하는 동작, 가족·시간·수, 묻는 말과 기분을 말하는 낱말입니다.'),
             ('생활 낱말', '집·음식·일·사람 사이를 말하는 낱말과 자주 쓰는 영어 차용어입니다.'),
             ('장면 낱말', '직업·감정·생각을 말하는 낱말과 장면마다 다른 물건 이름. 한 편에 한두 번만 나옵니다.')]
     frows = ''.join(f'<tr><th><span class="dot {COL[i]}"></span>{NAMES[i]}</th><td class="tx"><b>{feat[i][0]}</b></td>'
-                    f'<td class="tx">{feat[i][1]} 낱말 하나가 {n(f0[S[i]])}~{n(f0[E[i] - 1])}번 나옵니다.</td><td class="tx hi" lang="hi">{e(sample(i))}</td></tr>' for i in range(5))
+                    f'<td class="tx">{feat[i][1]} 낱말 하나가 {n(f0[S4[i]])}~{n(f0[E4[i] - 1])}번 나옵니다.</td><td class="tx hi" lang="hi">{e(sample(i))}</td></tr>' for i in range(4))
     opts = ''
     for p in (2000, 3000, 5000):
         x = cut(f0, p)
-        opts += (f'<tr><th>상위 {n(p)}개{" ← 이 페이지" if p == POP else ""}</th><td>{x[0]}</td><td>{x[1]}</td><td>{n(x[2])}</td><td>{n(x[3])}</td><td><b>{n(x[4])}</b></td>'
+        opts += (f'<tr><th>상위 {n(p)}개{" ← 이 페이지" if p == POP else ""}</th><td>{x[1]}</td><td>{n(x[2])}</td><td>{n(x[3])}</td><td><b>{n(x[4])}</b></td>'
                  f'<td>{n(x[2] - x[1])} · {n(x[3] - x[2])} · {n(x[4] - x[3])}</td><td>{sum(f0[:x[4]]) / tot * 100:.1f}%</td></tr>')
     H.append(f'''<h1 style="margin-top:14px">절벽구간</h1>
 <section><h2>구간 — L0 · L1 · L2 · L3</h2>
 {bars}
 <div class="tw" style="margin-top:14px"><table><thead><tr><th>구간</th><th>빈도 순위</th><th>낱말 수</th><th>덮는 몫</th><th>전체 누적</th><th>낱말 100개당 %p</th><th class="grp">지금 회화 {len(meta)}편에서 아는 낱말(누적)</th></tr></thead><tbody>{rows}</tbody></table></div><h2 style="margin-top:22px">구간별 특징</h2><div class="tw"><table><thead><tr><th>구간</th><th style="text-align:left">성격</th><th style="text-align:left">어떤 낱말인가</th><th style="text-align:left">보기</th></tr></thead><tbody>{frows}</tbody></table></div>
-<p class="mut" style="margin-top:10px">L0는 L0A와 L0B 둘로 나뉩니다. 학습 범위는 1~{n(E[4])}위이고, 그 뒤는 학습범위 밖입니다. 바탕은 대사 80편, {n(tot)} 토큰, 기본형 {n(len(L))}개입니다.</p>
-<p class="mut" style="margin-top:6px">끊는 법: 표 길이(상위 {n(POP)}개)의 합을 100%로 놓고 L0A · L0B는 55 · 60% 직전. L1은 L0를 뺀 나머지의 55%. L2는 그 나머지의 60%. L3는 또 그 나머지의 60%. 끝 순위는 문턱을 넘기 직전 순위입니다.</p>
-<h2 style="margin-top:22px">고를 안 — 표 길이에 따른 L3 끝</h2><div class="tw"><table><thead><tr><th>표 길이</th><th>L0A 끝</th><th>L0B 끝</th><th>L1 끝</th><th>L2 끝</th><th>L3 끝 = 학습 범위</th><th>L1 · L2 · L3 낱말 수</th><th>L3 까지 전체 누적</th></tr></thead><tbody>{opts}</tbody></table></div>
+<p class="mut" style="margin-top:10px">학습 범위는 1~{n(E[4])}위이고, 그 뒤는 학습범위 밖입니다. 바탕은 대사 80편, {n(tot)} 토큰, 기본형 {n(len(L))}개입니다.</p>
+<p class="mut" style="margin-top:6px">끊는 법: 표 길이(상위 {n(POP)}개)의 합을 100%로 놓고 L0는 60% 직전. L1은 L0를 뺀 나머지의 55%. L2는 그 나머지의 60%. L3는 또 그 나머지의 60%. 끝 순위는 문턱을 넘기 직전 순위입니다.</p>
+<h2 style="margin-top:22px">고를 안 — 표 길이에 따른 L3 끝</h2><div class="tw"><table><thead><tr><th>표 길이</th><th>L0 끝</th><th>L1 끝</th><th>L2 끝</th><th>L3 끝 = 학습 범위</th><th>L1 · L2 · L3 낱말 수</th><th>L3 까지 전체 누적</th></tr></thead><tbody>{opts}</tbody></table></div>
 <p class="mut" style="margin-top:10px">구간은 {status}입니다. 견줄 값: 카자흐어 상위 2,000개 → 915, 미얀마어 909, 몽골어 상위 5,000개 → 2,130. 지금 앱 단어장은 2,000위까지 뜻과 독음이 있습니다.</p></section>''')
 
     # ④ 그래프(가로축 3,000 낱말까지)
@@ -213,7 +218,7 @@ def main():
             lab = f'{n(start + r)}위' if start else f'{n(r)}위'
             s += f'<text x="{X(r):.1f}" y="288" class="ax" text-anchor="middle">{lab}</text>'
         return s + '</svg><div class="leg">' + ''.join(f'<span><span class="dot {c}"></span>{t}</span>' for c, t in legend) + '</div></div></section>'
-    H.append(graph('그래프 1 — L0 포함, 전체 낱말로', 'L0 포함', 0, {E[0], E[1]}, [('c0', 'L0A'), ('c1', 'L0B'), ('c4', '그 뒤')]))
+    H.append(graph('그래프 1 — L0 포함, 전체 낱말로', 'L0 포함', 0, {E[1]}, [('c0', 'L0'), ('c4', '그 뒤')]))
     H.append(graph(f'그래프 2 — L0 제외, {n(E[1] + 1)}위부터 남은 낱말로', 'L0 제외', E[1], {E[2]}, [('c2', 'L1'), ('c4', '그 뒤')]))
     H.append(graph(f'그래프 3 — L0 · L1 제외, {n(E[2] + 1)}위부터 남은 낱말로', 'L0·L1 제외', E[2], {E[3], E[4]}, [('c3', 'L2'), ('c5', 'L3'), ('c4', '그 뒤')]))
 
@@ -229,10 +234,10 @@ def main():
                 out.append(f'<li class="x"><span class="rk">{r}</span><span class="vi" lang="hi">{e(w)}</span><span class="rd">{e(rd(w))}</span><span class="ko">단어장에 없는 말로 제외</span></li>')
         return ''.join(out)
     lists = ''
-    for i in range(5):
-        a, b = S[i] + 1, E[i]
+    for i in range(4):
+        a, b = S4[i] + 1, E4[i]
         ex = sum(1 for r in range(a, b + 1) if excluded(r))
-        lists += (f'<details class="lv"{" open" if i < 2 else ""}><summary><span class="dot {COL[i]}"></span><b>{NAMES[i]}</b><span class="sm">{n(a)}~{n(b)}위 · 학습 {n(b - a + 1 - ex)}개'
+        lists += (f'<details class="lv"{" open" if i < 1 else ""}><summary><span class="dot {COL[i]}"></span><b>{NAMES[i]}</b><span class="sm">{n(a)}~{n(b)}위 · 학습 {n(b - a + 1 - ex)}개'
                   + (f' · 제외 {ex}개' if ex else '') + f'</span></summary><ul class="tiles">{tiles(a, b)}</ul></details>')
     last = min(3000, len(L))
     lists += f'<details class="lv"><summary><span class="dot c4"></span><b>학습범위 밖</b><span class="sm">{n(E[4] + 1)}~{n(last)}위</span></summary><ul class="tiles">{tiles(E[4] + 1, last)}</ul></details>'
