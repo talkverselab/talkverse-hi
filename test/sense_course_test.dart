@@ -32,8 +32,8 @@ void main() {
     expect((a.last as TextSpan).style!.color, (b.last as TextSpan).style!.color);
   });
 
-  test('화면 이름: 절벽 구간 R1~R5 → L0A·L0B·L1·L2·L3, 언어감각 급 L<n> → S<n>(내부 키 그대로)', () {
-    expect(['R1', 'R2', 'R3', 'R4', 'R5'].map(cliffLabel), ['L0A', 'L0B', 'L1', 'L2', 'L3']);
+  test('화면 이름: 절벽 구간 R1~R5 → L0·L0·L1·L2·L3, 언어감각 급 L<n> → S<n>(내부 키 그대로)', () {
+    expect(['R1', 'R2', 'R3', 'R4', 'R5'].map(cliffLabel), ['L0', 'L0', 'L1', 'L2', 'L3']);
     expect(cliffLabel('C'), 'C');
     expect(SenseCourse.label('L1'), 'S1');
     expect(SenseCourse.label('L10'), 'S10');

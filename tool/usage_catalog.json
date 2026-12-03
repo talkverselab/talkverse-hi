@@ -1,5 +1,5 @@
 {
- "build": 31,
+ "build": 32,
  "pages": [
   {
    "page": "ep/r0_culture_a3",
@@ -514,7 +514,7 @@
   {
    "page": "words/cliff",
    "tier": "free",
-   "title": "절벽 단어 L0A~L3"
+   "title": "절벽 단어 L0~L3"
   },
   {
    "page": "words/topic",

@@ -28,7 +28,7 @@ class AboutScreen extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottomInset(context)),
         children: [
-          _Lead(text: tr('힌디어 영화·드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 28개 단어가 대사의 55%를 차지하고, 226개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(L0A~L3)을 나눕니다.')),
+          _Lead(text: tr('힌디어 영화·드라마 대사에서 자주 나오는 말은 아주 적습니다. 처음 28개 단어가 대사의 55%를 차지하고, 226개면 80%입니다. 그 뒤로는 단어를 아무리 더 외워도 들리는 비율이 조금씩만 오릅니다 — 이 급한 경사를 「절벽」이라 부르고, 절벽이 끝나는 자리마다 구간(L0~L3)을 나눕니다.')),
           const SizedBox(height: 18),
           _H(tr('1. 단어 기준')),
           _CliffTable(
@@ -42,11 +42,11 @@ class AboutScreen extends StatelessWidget {
           _H(tr('2. 산출 방식')),
           _Para(tr('말뭉치 — 힌디어 영화·드라마의 대사 자막 80편(작품당 1판, 65만 토큰). 소리 설명·기호·숫자는 뺐습니다.')),
           _Para(tr('빈도 — 각 단어의 등장 횟수 ÷ 전체 등장 횟수. 가중치 없음.')),
-          _Para(tr('구간 — 빈도순으로 누적해 55%·60%·70%·80%에 처음 닿는 순위가 L0A·L0B·L1·L2 의 끝. 80% 밖은 L3. 이 네 비율은 Talkverse 19개 언어 공통 기준입니다(2026-11-03).')),
+          _Para(tr('구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 19개 언어 공통 기준입니다(2026-11-03).')),
           const SizedBox(height: 18),
           _H(tr('3. 앱에서 쓰는 곳')),
-          _Para(tr('절벽 단어 — L0A→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
-          _Para(tr('회화 문장 — 낱말을 누르면 단어창이 열리고, 그 단어의 구간(L0A~L3)이 보입니다.')),
+          _Para(tr('절벽 단어 — L0→L3 순서로 20어씩 한 단원. 「회화 단어 포함」을 누르면 이 앱의 회화에 나오는 단어가 「회화」 구간으로 뒤에 붙습니다.')),
+          _Para(tr('회화 문장 — 낱말을 누르면 단어창이 열리고, 그 단어의 구간(L0~L3)이 보입니다.')),
           const SizedBox(height: 24),
           const BrushDivider(),
           const SizedBox(height: 10),
@@ -98,13 +98,13 @@ class _CliffTable extends StatelessWidget {
   const _CliffTable({required this.cliffs, required this.cap, required this.capPct, required this.unit, required this.note});
 
   static const _pct = [55, 60, 70, 80];
-  static const _colors = [AppColors.beni, AppColors.beniLight, AppColors.kinDeep, AppColors.matcha, AppColors.muted];
+  static const _colors = [AppColors.beni, AppColors.kinDeep, AppColors.matcha, AppColors.muted];  // L0·L1·L2·L3
 
   @override
   Widget build(BuildContext context) {
     final rows = <(String, String, String, String)>[];
     var prev = 0;
-    for (var i = 0; i < 4; i++) {
+    for (var i = 1; i < 4; i++) {  // L0 = 옛 L0A + L0B 를 한 줄로(1~cliffs[1]위)
       final end = cliffs[i];
       rows.add((kCliffNames[i], '${prev + 1}-$end', '${end - prev}$unit', '${_pct[i]}%'));
       prev = end;
@@ -116,11 +116,11 @@ class _CliffTable extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
           child: Row(children: [
-            for (var i = 0; i < 5; i++)
+            for (var i = 0; i < 4; i++)
               Expanded(
                 child: Container(
                   height: 10,
-                  margin: EdgeInsets.only(right: i < 4 ? 2 : 0),
+                  margin: EdgeInsets.only(right: i < 3 ? 2 : 0),
                   decoration: BoxDecoration(color: _colors[i], borderRadius: BorderRadius.circular(2)),
                 ),
               ),
