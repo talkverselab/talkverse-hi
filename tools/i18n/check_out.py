@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+import apply_menu
+
 ROOT = Path(__file__).resolve().parents[2]
 HAN = re.compile('[가-힣]')
 PH = re.compile(r'\{\d+\}')
@@ -88,6 +90,7 @@ def main():
             s.update(OVR.get(code, {}))
             (ROOT / f'data/i18n/tr/{code}.json').write_text(json.dumps({'s': s, 't': seed['t']}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
             print(code, '합침', len(s))
+        apply_menu.main()  # 전 언어앱 공용 번역표가 마지막에 덮는다
         return
     got, errs = check(sys.argv[1])
     for e in errs[:40]: print(e)
