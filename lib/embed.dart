@@ -11,6 +11,7 @@ import 'data/db/seed_loader.dart';
 import 'data/purchase.dart';
 import 'screens/main_screen.dart';
 import 'screens/sync_screen.dart';
+import 'screens/ui_lang_select_screen.dart';
 import 'services/achievement_service.dart';
 import 'services/content_sync.dart';
 import 'services/ko_reading.dart';
@@ -40,7 +41,7 @@ Future<void> embedInit({bool standalone = false}) async {
   appDb = AppDatabase();
   await SeedLoader(appDb).seedIfNeeded();
   await KoReadingPrefs.load();
-  await AppLangPrefs.load();
+  await UiLang.init(); // 화면 언어(설명 언어) — 번역 묶음은 서버 원고로도 받는다(원고를 받은 뒤 아래에서 한 번 더 읽는다)
   await LearnerPrefs.load(); // 학습자 이름·성별 — 회화의 {name}·학습자 목소리
   await AchievementService.instance.load(); // 편 완주·그림 카드 기록(성과 데스크)
   // 화면 열람 기록(환불 규정의 열람률, uk 11-28) — 실패해도 앱 동작에 영향 없음. 뒤로 갈 때 모아 둔 기록을 보낸다.
@@ -66,6 +67,7 @@ Future<void> embedInit({bool standalone = false}) async {
   try {
     await ScriptSync.instance.refresh().timeout(ScriptSync.startupWait);
   } catch (_) {}
+  await UiLang.reload(); // 방금 받은 번역 묶음으로
   // 그림(장면 컷·단어 그림) 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(일본어앱 2026-11-04)
   final v = WidgetsBinding.instance.platformDispatcher.views.first;
   final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
@@ -94,10 +96,10 @@ class HindiUniverseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 표시 언어가 바뀌면 key 가 바뀌어 앱 전체가 새로 그려진다 (홈으로 돌아감).
-    return ValueListenableBuilder<AppLang>(
-      valueListenable: AppLangPrefs.lang,
+    return ValueListenableBuilder<String>(
+      valueListenable: UiLang.notifier,
       builder: (context, lang, _) => MaterialApp(
-        key: ValueKey(lang),
+        key: ValueKey('app-$lang'),
         title: tr('힌디어유니버스'),
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
@@ -112,10 +114,26 @@ class HindiUniverseApp extends StatelessWidget {
             child: child ?? const SizedBox.shrink(),
           );
         },
-        home: syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen(),
+        // 처음이면 화면 언어부터 고른다(43개국 출시, 2026-12-03)
+        home: !UiLang.chosen
+            ? _FirstLang(syncFirst)
+            : syncFirst
+                ? const SyncScreen(next: MainScreen())
+                : const MainScreen(),
       ),
     );
   }
+}
+
+/// 첫 실행 — 화면 언어를 고르면 홈으로.
+class _FirstLang extends StatelessWidget {
+  final bool syncFirst;
+  const _FirstLang(this.syncFirst);
+  @override
+  Widget build(BuildContext context) => UiLangSelectScreen(
+        // 한국어를 그대로 고르면 앱이 다시 그려지지 않으므로 여기서 홈으로 넘긴다
+        onDone: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen())),
+      );
 }
 
 /// 단독 앱 화면 방향: 짧은 변 600 이상(아이패드·태블릿·폴드 펼침)이면 회전 허용, 아니면 세로 고정.

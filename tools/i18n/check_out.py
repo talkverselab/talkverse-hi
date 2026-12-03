@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""번역 담당이 낸 data/i18n/out/<코드>.json(번역 목록)을 검사한다 — 지침 data/i18n/TRANSLATE_BRIEF.md.
+  python3 tools/i18n/check_out.py <코드>          # 검사만
+  python3 tools/i18n/check_out.py --merge         # 통과한 언어를 씨앗(data/i18n/seed/)과 합쳐 data/i18n/tr/<코드>.json 으로
+"""
+import glob
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+HAN = re.compile('[가-힣]')
+PH = re.compile(r'\{\d+\}')
+
+
+def check(code):
+    todo = json.loads((ROOT / f'data/i18n/todo/{code}.json').read_text(encoding='utf-8'))['s']
+    p = ROOT / f'data/i18n/out/{code}.json'
+    if not p.exists(): return None, ['출력 파일 없음']
+    try:
+        out = json.loads(p.read_text(encoding='utf-8'))
+    except Exception as e:
+        return None, [f'JSON 이 안 열림: {e}']
+    errs = []
+    if not isinstance(out, list) or len(out) != len(todo):
+        return None, [f'길이가 다름: 원문 {len(todo)} · 번역 {len(out) if isinstance(out, list) else "목록 아님"}']
+    for i, (k, v) in enumerate(zip(todo, out)):
+        if not isinstance(v, str): errs.append(f'{i}: 문자열 아님'); continue
+        if not v: continue
+        if sorted(PH.findall(k)) != sorted(PH.findall(v)): errs.append(f'{i}: 자리표 다름 — {k!r} → {v!r}')
+        if HAN.search(v): errs.append(f'{i}: 한글 남음 — {v!r}')
+        if k.count('\n') != v.count('\n'): errs.append(f'{i}: 줄바꿈 수 다름 — {k!r}')
+    empty = sum(1 for v in out if v == '')
+    if empty > len(out) * 0.08: errs.append(f'빈 값이 너무 많음: {empty}/{len(out)}')
+    return dict(zip(todo, out)), errs
+
+
+def main():
+    if sys.argv[1:] == ['--merge']:
+        for p in sorted(glob.glob(str(ROOT / 'data/i18n/todo/*.json'))):
+            code = Path(p).stem
+            got, errs = check(code)
+            if got is None or errs:
+                print(code, '건너뜀:', (errs or ['?'])[0]); continue
+            seed = json.loads((ROOT / f'data/i18n/seed/{code}.json').read_text(encoding='utf-8'))
+            s = {**seed['s'], **{k: v for k, v in got.items() if v}}
+            (ROOT / f'data/i18n/tr/{code}.json').write_text(json.dumps({'s': s, 't': seed['t']}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
+            print(code, '합침', len(s))
+        return
+    got, errs = check(sys.argv[1])
+    for e in errs[:40]: print(e)
+    print('통과' if got is not None and not errs else f'고칠 것 {len(errs)}건')
+
+
+if __name__ == '__main__':
+    main()
