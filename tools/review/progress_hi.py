@@ -30,6 +30,22 @@ LEVEL_OF = {}  # 옛 회화 중 L1·L2 에 남길 편 id → 'L1'|'L2'. 비어 �
 DOMAIN = [('여행', ['travel']), ('생활', ['life', 'survival']), ('연애', ['love']), ('친구·문화', ['friends', 'culture']), ('일·공부', ['work', 'study'])]
 ISLAND_KO = {'travel': '여행', 'life': '생활', 'survival': '서바이벌', 'love': '사랑', 'friends': '친구', 'culture': '문화', 'work': '일', 'study': '학업'}
 
+STATUS = {  # 2026-12-03 — 손으로 적는 상태(공개 페이지 규칙: 도구·자료 이름은 쓰지 않는다)
+    'l0': '검수 모델 검수 중(끝나면 녹음 대기 줄로)',
+    'audio': '녹음 있는 줄 0 · 전부 기기 음성 · 녹음 대기: L0 문장 200줄 + 여성판 31줄(검수가 끝나는 대로), 시험 녹음 3편은 사용자 청취 대기',
+    'art': '서버 낱말 그림 표 1,557줄(11월 확인, 앱이 내려받아 씀 — 지금 수는 다시 세지 않음) · L0 그림은 사용자가 말할 때까지 그리지 않음 · 장면 그림은 새 회화가 앱에 들어간 뒤',
+    'build': '안드로이드 빌드 35(12월 3일, 화면 언어 21개) · iOS 는 멈춤',
+    'todo': '① 새 L1 10편을 리뷰 페이지에 올릴지 ② iOS 빌드 다시 시작 ③ L2 이상 무료 다섯 편을 정규과정 안에서도 열지 ④ 발음 설명의 한글 자모 견줌을 언어별로 다시 쓸지',
+}
+
+
+def _json(p):
+    try:
+        return json.load(open(p, encoding='utf-8'))
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
 n = lambda x: f'{x:,}'  # noqa: E731
 e = html.escape
 
@@ -97,6 +113,20 @@ def main():
     H.append(f'''<header><h1>힌디어 절벽구간과 진행률</h1>
 <p class="mut">{now.year}년 {now.month}월 {now.day}일 {now:%H:%M} 기준입니다. 힌디어는 소수언어라 L3 까지 가르칩니다. 구간은 {status}입니다 — 이 페이지는 표 길이 상위 {n(POP)}개 안(L0 1~{E[1]}위 · L1 ~{n(E[2])} · L2 ~{n(E[3])} · L3 ~{n(E[4])}위, 낱말 기본형 단위)으로 그렸고, 다른 안은 아래 「고를 안」 표에 있습니다. 회화는 {len(meta)}편, 「자주 쓰는 문장」은 {len(l0s)}개입니다.</p></header>''')
 
+    # ⓪ 지금 상태 — 손으로 적는 값은 STATUS 에(바뀌면 여기만 고친다)
+    cat = _json(ROOT / 'tool/usage_catalog.json').get('pages', [])
+    free_ep = sum(1 for d in meta.values() if d.get('free'))
+    ui_n = len(_json(ROOT / 'assets/data/i18n/en.json').get('s', {}))
+    ui_src = len(_json(ROOT / 'data/i18n/ui_src.json').get('s', []))
+    gl_langs = sorted(x.name for x in (ROOT / 'data/i18n/content_tr').glob('*') if x.is_dir())
+    gl_n = sum(len(_json(x)) for x in (ROOT / 'data/i18n/content_src').glob('*.json'))
+    st = [('회화', f'앱에 {len(meta)}편(다시 쓰기 대기) · 새 L1 {len(_json(ROOT / "data/review/l1gemma/l1_m.json").get("episodes", []))}편은 검수 모델 검수까지 끝, 사용자 리뷰 전이라 앱에는 아직 없음 · 새 L2 0/{PLAN["L2"][0]}편'),
+          ('L0 자주 쓰는 문장', f'{len(l0s)}문장 앱에 게시 · ' + STATUS['l0']),
+          ('무료 범위', f'L0 전부 · L1 절반 · L2 이상 다섯 편씩 = 회화 {free_ep}/{len(meta)}편 무료 · 화면 목록 {len(cat)}쪽(무료 {sum(1 for x in cat if x.get("tier") == "free")} · 유료 {sum(1 for x in cat if x.get("tier") == "pro")})'),
+          ('화면 언어', f'한국어 + 20개 언어 — 화면 문구 {ui_n}/{ui_src}문장 번역(20개 언어 모두) · 학습 자료 뜻풀이 {n(gl_n)}문장은 {len(gl_langs)}개 언어({", ".join(gl_langs)})만'),
+          ('음성', STATUS['audio']), ('낱말 그림', STATUS['art']), ('마지막 빌드', STATUS['build']), ('사용자가 정할 것', STATUS['todo'])]
+    H.append('<section><h2>지금 상태</h2>\n<div class="tw"><table><tbody>' + ''.join(f'<tr><th>{k}</th><td class="tx">{v}</td></tr>' for k, v in st) + '</tbody></table></div></section>')
+
     # ① 레벨의 뜻과 회화 목표
     rows = [f'<tr><th><span class="dot c0"></span>L0</th><td class="tx">화자들이 가장 많이 쓰는 문장</td><td class="tx">자주 쓰는 문장</td><td>문장 {len(l0s)}개</td><td class="m">—</td><td class="tx">기기 TTS</td></tr>']
     for k, c, mean, form in (('L1', 'c2', '챗으로 갈 수 있는 교두보', '짧은 채팅(8턴)'), ('L2', 'c3', '친구를 만들 수 있는 교두보', '연애 위주의 긴 채팅·대화(12턴)')):
@@ -125,10 +155,10 @@ def main():
              '<p class="mut" style="margin-top:10px">기본형 분석 없이 낱말 앞부분을 맞춰 센 어림값입니다. 자연스러움을 낱말 폭보다 먼저 두어, L1 회화에 L2·L3 낱말도 섞여 있습니다.</p>') if cv_rows else ''
     rv_rows = ''.join(f'<tr><th><span class="dot {c}"></span>{k}</th><td>{PLAN[k][0]}편</td>{meter(c, written[k], PLAN[k][0])}{meter(c, claude_ok[k], PLAN[k][0])}{meter(c, udone[k], PLAN[k][0])}{meter(c, uok[k], PLAN[k][0])}{meter(c, 0, PLAN[k][0])}</tr>'
                       for k, c in (('L1', 'c2'), ('L2', 'c3')))
-    REVIEW_SEC = ('<section><h2>새 회화 리뷰 진행률</h2>\n<div class="tw"><table><thead><tr><th>레벨</th><th>목표</th><th style="text-align:left">쓴 편(밑글 → 젬마)</th><th style="text-align:left">Gemini 검수 끝난 편</th>'
+    REVIEW_SEC = ('<section><h2>새 회화 리뷰 진행률</h2>\n<div class="tw"><table><thead><tr><th>레벨</th><th>목표</th><th style="text-align:left">쓴 편(밑글 → 바꿔쓰기 모델)</th><th style="text-align:left">검수 모델 검수 끝난 편</th>'
                   '<th style="text-align:left">사용자 리뷰한 편</th><th style="text-align:left">「넣어」 받은 편</th><th style="text-align:left">앱에 넣은 편</th></tr></thead><tbody>' + rv_rows + '</tbody></table></div>\n'
                   f'<p style="margin-top:10px"><a href="{RV_URL}">L1 회화 리뷰 페이지 열기</a> — 지금 리뷰 페이지에는 옛 원고가 올라 있습니다. 새 10편은 아직 올리지 않았고, 올리면 편마다 「내 리뷰」 칸의 판정(넣어·고쳐·다시 써)이 여기 숫자에 반영됩니다.</p>'
-                  '<p class="mut">순서는 Claude 가 밑글을 씀 → 젬마가 줄마다 바꿔 말함 → Claude 가 고름 → Gemini 검수 → 사용자 리뷰 → 「넣어」 받은 편만 앱에 넣음 → 그 뒤 장면 그림입니다. L2 는 L1 리뷰가 끝난 뒤 쓰기 시작합니다. 이 페이지는 다시 만들 때의 숫자이며 저절로 바뀌지 않습니다.</p>' + COVER + '</section>')
+                  '<p class="mut">순서는 밑글을 씀 → 바꿔쓰기 모델이 줄마다 바꿔 말함 → 고름 → 검수 모델 검수 → 사용자 리뷰 → 「넣어」 받은 편만 앱에 넣음 → 그 뒤 장면 그림입니다. L2 는 L1 리뷰가 끝난 뒤 쓰기 시작합니다. 이 페이지는 다시 만들 때의 숫자이며 저절로 바뀌지 않습니다.</p>' + COVER + '</section>')
     dom = []
     for name, isl in DOMAIN:
         ids = [i for i, d in meta.items() if d['island'] in isl and ep_level[i] == 'L3']
