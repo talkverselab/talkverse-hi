@@ -667,6 +667,7 @@
 "🇰🇷 한국어와 비교": "🇰🇷 O'zbek tili bilan solishtirish",
 "👄 소리나는 곳": "👄 Tovush chiqadigan joy",
 "🗣 내는 방식": "🗣 Talaffuz usuli",
+"이름 (예: Alex, Stella)": "Ism (Alex, Stella)",
 "월요일": "Du",
 "화요일": "Se",
 "수요일": "Ch",
@@ -674,7 +675,8 @@
 "금요일": "Ju",
 "토요일": "Sh",
 "일요일": "Ya",
-"학습자 본인": "Men"
+"학습자 본인": "Men",
+"💡 소리 요령": "💡 Talaffuz maslahatlari"
 },
 "t": {}
 }

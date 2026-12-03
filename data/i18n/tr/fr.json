@@ -667,6 +667,7 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Comparaison avec le français",
 "👄 소리나는 곳": "👄 Lieu d'articulation",
 "🗣 내는 방식": "🗣 Manière d'articulation",
+"이름 (예: Alex, Stella)": "Prénom (Alex, Stella)",
 "월요일": "Lun",
 "화요일": "Mar",
 "수요일": "Mer",
@@ -674,7 +675,8 @@
 "금요일": "Ven",
 "토요일": "Sam",
 "일요일": "Dim",
-"학습자 본인": "Moi"
+"학습자 본인": "Moi",
+"💡 소리 요령": "💡 Conseils de prononciation"
 },
 "t": {}
 }

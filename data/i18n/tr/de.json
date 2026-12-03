@@ -667,6 +667,7 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Vergleich mit Koreanisch",
 "👄 소리나는 곳": "👄 Artikulationsort",
 "🗣 내는 방식": "🗣 Art der Aussprache",
+"이름 (예: Alex, Stella)": "Name (Alex, Stella)",
 "월요일": "Mo",
 "화요일": "Di",
 "수요일": "Mi",
@@ -674,7 +675,8 @@
 "금요일": "Fr",
 "토요일": "Sa",
 "일요일": "So",
-"학습자 본인": "Ich"
+"학습자 본인": "Ich",
+"💡 소리 요령": "💡 Aussprachetipps"
 },
 "t": {}
 }

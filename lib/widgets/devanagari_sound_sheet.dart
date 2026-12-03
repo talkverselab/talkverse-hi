@@ -117,11 +117,22 @@ class _SheetState extends State<_Sheet> {
             const SizedBox(height: 8),
             _box(tr('🗣 내는 방식'), mannerOf(l), c),
             const SizedBox(height: 14),
-            _box(tr('🇰🇷 한국어와 비교'), trf('비슷한 소리: {0}\n\n{1}', [l.korSim, l.tip.isEmpty ? _defaultTip(l) : l.tip]), c),
+            _tipBox(l, c),
           ],
         ),
       ),
     );
+  }
+
+  /// 한국어 화면은 한국어 소리와 견주고, 다른 화면 언어는 번역된 소리 요령만 보인다
+  /// (비슷한 소리 꼬리표는 번역이 있을 때만 — 한글 자모를 그대로 보이지 않는다).
+  static final _han = RegExp('[가-힣ㄱ-ㅎㅏ-ㅣ]');
+  Widget _tipBox(LetterInfo l, Color c) {
+    final tip = tr(l.tip.isEmpty ? _defaultTip(l) : l.tip);
+    if (UiLang.code == 'ko') return _box('🇰🇷 한국어와 비교', trf('비슷한 소리: {0}\n\n{1}', [l.korSim, tip]), c);
+    final sim = tr(l.korSim);
+    final body = _han.hasMatch(sim) ? tip : trf('비슷한 소리: {0}\n\n{1}', [sim, tip]);
+    return _han.hasMatch(body) ? const SizedBox.shrink() : _box(tr('💡 소리 요령'), body, c);
   }
 
   static String _defaultTip(LetterInfo l) => switch (l.manner) {

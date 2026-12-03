@@ -740,7 +740,7 @@ class GlyphSheet extends StatelessWidget {
               decoration: BoxDecoration(color: Colors.white, border: Border.all(color: _edge(g.kind), width: 1.4), borderRadius: BorderRadius.circular(10)),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Text(g.text, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.sumi, height: 1.4)),
-                Text('${tr(g.role)} ${g.sound}', style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
+                Text(UiLang.code == 'ko' ? '${g.role} ${g.sound}' : tr(g.role), style: const TextStyle(fontSize: 11, color: AppColors.sumiLight)),
               ]),
             ),
         ]),

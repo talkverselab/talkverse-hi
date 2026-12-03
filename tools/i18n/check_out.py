@@ -46,7 +46,12 @@ def main():
             if got is None or errs:
                 print(code, '건너뜀:', (errs or ['?'])[0]); continue
             seed = json.loads((ROOT / f'data/i18n/seed/{code}.json').read_text(encoding='utf-8'))
-            s = {**seed['s'], **{k: v for k, v in got.items() if v}, **OVR.get(code, {})}
+            fp = ROOT / f'data/i18n/fix/{code}.json'  # Fable 검토에서 고친 줄(지침 REVIEW_BRIEF.md)
+            fix = json.loads(fp.read_text(encoding='utf-8')) if fp.exists() else {}
+            s = {**seed['s'], **{k: v for k, v in got.items() if v}, **{k: v for k, v in fix.items() if v}}
+            old = s.get('이름 (예: 민준, Mina)')  # 예시 이름을 세계 공용 이름으로 바꾼 새 키
+            if old: s['이름 (예: Alex, Stella)'] = re.split('[(（]', old)[0].rstrip() + ' (Alex, Stella)'
+            s.update(OVR.get(code, {}))
             (ROOT / f'data/i18n/tr/{code}.json').write_text(json.dumps({'s': s, 't': seed['t']}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
             print(code, '합침', len(s))
         return

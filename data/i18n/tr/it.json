@@ -667,6 +667,7 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Confronto con il coreano",
 "👄 소리나는 곳": "👄 Punto di articolazione",
 "🗣 내는 방식": "🗣 Modo di articolazione",
+"이름 (예: Alex, Stella)": "Nome (Alex, Stella)",
 "월요일": "Lun",
 "화요일": "Mar",
 "수요일": "Mer",
@@ -674,7 +675,8 @@
 "금요일": "Ven",
 "토요일": "Sab",
 "일요일": "Dom",
-"학습자 본인": "Io"
+"학습자 본인": "Io",
+"💡 소리 요령": "💡 Consigli di pronuncia"
 },
 "t": {}
 }

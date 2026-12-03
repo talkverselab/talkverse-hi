@@ -667,6 +667,7 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Vergelijk met het Koreaans",
 "👄 소리나는 곳": "👄 Plaats van klank",
 "🗣 내는 방식": "🗣 Hoe je het zegt",
+"이름 (예: Alex, Stella)": "Naam (Alex, Stella)",
 "월요일": "Ma",
 "화요일": "Di",
 "수요일": "Wo",
@@ -674,7 +675,8 @@
 "금요일": "Vr",
 "토요일": "Za",
 "일요일": "Zo",
-"학습자 본인": "Ik"
+"학습자 본인": "Ik",
+"💡 소리 요령": "💡 Uitspraaktips"
 },
 "t": {}
 }

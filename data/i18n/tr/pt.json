@@ -667,6 +667,7 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Comparar com o coreano",
 "👄 소리나는 곳": "👄 Onde o som é produzido",
 "🗣 내는 방식": "🗣 Modo de produção",
+"이름 (예: Alex, Stella)": "Nome (Alex, Stella)",
 "월요일": "Seg",
 "화요일": "Ter",
 "수요일": "Qua",
@@ -674,7 +675,8 @@
 "금요일": "Sex",
 "토요일": "Sáb",
 "일요일": "Dom",
-"학습자 본인": "Eu"
+"학습자 본인": "Eu",
+"💡 소리 요령": "💡 Dicas de pronúncia"
 },
 "t": {}
 }

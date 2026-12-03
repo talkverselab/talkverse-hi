@@ -667,6 +667,7 @@
 "🇰🇷 한국어와 비교": "🇰🇷 Ihambing sa Korean",
 "👄 소리나는 곳": "👄 Saan nabubuo ang tunog",
 "🗣 내는 방식": "🗣 Paraan ng pagbigkas",
+"이름 (예: Alex, Stella)": "Pangalan (Alex, Stella)",
 "월요일": "Lun",
 "화요일": "Mar",
 "수요일": "Miy",
@@ -674,7 +675,8 @@
 "금요일": "Biy",
 "토요일": "Sab",
 "일요일": "Lin",
-"학습자 본인": "Ako"
+"학습자 본인": "Ako",
+"💡 소리 요령": "💡 Mga tip sa pagbigkas"
 },
 "t": {}
 }
