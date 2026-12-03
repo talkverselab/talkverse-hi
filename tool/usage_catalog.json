@@ -1,5 +1,5 @@
 {
- "build": 37,
+ "build": 38,
  "pages": [
   {
    "page": "ep/r0_culture_a3",
@@ -237,8 +237,208 @@
    "title": "네 바퀴 돈 상자"
   },
   {
-   "page": "ep/r2_friends_b1",
+   "page": "ep/l2_chat_01",
    "tier": "free",
+   "title": "첫 통화"
+  },
+  {
+   "page": "ep/l2_chat_02",
+   "tier": "free",
+   "title": "한 시간 일찍"
+  },
+  {
+   "page": "ep/l2_chat_03",
+   "tier": "free",
+   "title": "길을 잃은 날"
+  },
+  {
+   "page": "ep/l2_chat_04",
+   "tier": "free",
+   "title": "약속은 내일"
+  },
+  {
+   "page": "ep/l2_chat_05",
+   "tier": "free",
+   "title": "아픈 날"
+  },
+  {
+   "page": "ep/l2_chat_06",
+   "tier": "pro",
+   "title": "매진된 영화"
+  },
+  {
+   "page": "ep/l2_chat_07",
+   "tier": "pro",
+   "title": "생일 선물"
+  },
+  {
+   "page": "ep/l2_chat_08",
+   "tier": "pro",
+   "title": "소금 차"
+  },
+  {
+   "page": "ep/l2_chat_09",
+   "tier": "pro",
+   "title": "시장에서 깎기"
+  },
+  {
+   "page": "ep/l2_chat_10",
+   "tier": "pro",
+   "title": "잃어버린 지갑"
+  },
+  {
+   "page": "ep/l2_chat_11",
+   "tier": "pro",
+   "title": "꼭 할 말이 있어"
+  },
+  {
+   "page": "ep/l2_chat_12",
+   "tier": "pro",
+   "title": "어젯밤 꿈"
+  },
+  {
+   "page": "ep/l2_chat_13",
+   "tier": "pro",
+   "title": "아침 여섯 시 헬스장"
+  },
+  {
+   "page": "ep/l2_chat_14",
+   "tier": "pro",
+   "title": "면접 본 날"
+  },
+  {
+   "page": "ep/l2_chat_15",
+   "tier": "pro",
+   "title": "화해의 초콜릿"
+  },
+  {
+   "page": "ep/l2_chat_16",
+   "tier": "pro",
+   "title": "좋아하는 노래"
+  },
+  {
+   "page": "ep/l2_chat_17",
+   "tier": "pro",
+   "title": "기차표 두 장"
+  },
+  {
+   "page": "ep/l2_chat_18",
+   "tier": "pro",
+   "title": "골목의 개"
+  },
+  {
+   "page": "ep/l2_chat_19",
+   "tier": "pro",
+   "title": "이사 가는 친구"
+  },
+  {
+   "page": "ep/l2_chat_20",
+   "tier": "pro",
+   "title": "서로의 첫인상"
+  },
+  {
+   "page": "ep/l2_chat_21",
+   "tier": "pro",
+   "title": "반 전체가 아는 비밀"
+  },
+  {
+   "page": "ep/l2_chat_22",
+   "tier": "pro",
+   "title": "우리 둘만"
+  },
+  {
+   "page": "ep/l2_chat_23",
+   "tier": "pro",
+   "title": "사진 속 남자"
+  },
+  {
+   "page": "ep/l2_chat_24",
+   "tier": "pro",
+   "title": "돌아가야 하는 날"
+  },
+  {
+   "page": "ep/l2_chat_25",
+   "tier": "pro",
+   "title": "공항에서"
+  },
+  {
+   "page": "ep/l2_chat_26",
+   "tier": "pro",
+   "title": "문 앞의 거짓말"
+  },
+  {
+   "page": "ep/l2_chat_27",
+   "tier": "pro",
+   "title": "도서관의 비밀 책"
+  },
+  {
+   "page": "ep/l2_chat_28",
+   "tier": "pro",
+   "title": "시험 전날 밤"
+  },
+  {
+   "page": "ep/l2_chat_29",
+   "tier": "pro",
+   "title": "정전된 밤"
+  },
+  {
+   "page": "ep/l2_chat_30",
+   "tier": "pro",
+   "title": "길 건너기"
+  },
+  {
+   "page": "ep/l2_chat_31",
+   "tier": "pro",
+   "title": "첫 홀리"
+  },
+  {
+   "page": "ep/l2_chat_32",
+   "tier": "pro",
+   "title": "천 명의 결혼식"
+  },
+  {
+   "page": "ep/l2_chat_33",
+   "tier": "pro",
+   "title": "결혼식에 입을 옷"
+  },
+  {
+   "page": "ep/l2_chat_34",
+   "tier": "pro",
+   "title": "차냐 커피냐"
+  },
+  {
+   "page": "ep/l2_chat_35",
+   "tier": "pro",
+   "title": "병원 가는 길"
+  },
+  {
+   "page": "ep/l2_chat_36",
+   "tier": "pro",
+   "title": "일 년 전 오늘"
+  },
+  {
+   "page": "ep/l2_chat_37",
+   "tier": "pro",
+   "title": "오 년 뒤의 꿈"
+  },
+  {
+   "page": "ep/l2_chat_38",
+   "tier": "pro",
+   "title": "우산 하나"
+  },
+  {
+   "page": "ep/l2_chat_39",
+   "tier": "pro",
+   "title": "부모님을 만나는 날"
+  },
+  {
+   "page": "ep/l2_chat_40",
+   "tier": "pro",
+   "title": "처음 하는 고백"
+  },
+  {
+   "page": "ep/r2_friends_b1",
+   "tier": "pro",
    "title": "30루피요!"
   },
   {
@@ -253,7 +453,7 @@
   },
   {
    "page": "ep/r2_life_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "아줌마한테 '너'라고"
   },
   {
@@ -268,7 +468,7 @@
   },
   {
    "page": "ep/r2_love_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "읽씹한 이유, 이모 사진 넷"
   },
   {
@@ -283,7 +483,7 @@
   },
   {
    "page": "ep/r2_study_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "교수님을 가르칠 거야"
   },
   {
@@ -303,7 +503,7 @@
   },
   {
    "page": "ep/r2_work_b1",
-   "tier": "free",
+   "tier": "pro",
    "title": "'읽씹'이 답이다"
   },
   {

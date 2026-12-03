@@ -249,3 +249,13 @@
 - **2026-11-23 세션 종료(허브 「심사 완료 검토까지 끝나고 미정 없는 세션은 종료」, 사용자 지시)** — 상태: 회화 66편·언어감각 10급(Gemini 검수 반영, 원고 rev 4)·토크버스 커리큘럼(§12 단계·이용권 잠금)·문법 서버 받기·심사 정리 모두 커밋·push, 마지막 Android 빌드 29 Zealot. 돌고 있는 크롬·터널·예약 없음. 임시 파일(.dart_tool·build·ios/Pods·android/.gradle·.wrangler·__pycache__·검수 실행 로그) 지움 — 다시 빌드하면 생긴다(`flutter pub get`, iOS 는 `cd ios && pod install`).
   - 다시 시작할 때: ① uk 지시 확인(단독 iOS 빌드는 멈춤 상태 — 풀리면 `IOS_BACKUP_HOST=none bash tools/ios_release.sh`, 시작 전 `df -h /System/Volumes/Data` 10GB↑·`pgrep -x xcodebuild` 비었는지, 끝나면 build/ 삭제) ② 맞춤 회화(AI 다이얼로그 작성) 메뉴를 보일지는 사용자 결정 — 켜려면 `lib/screens/custom_script_screen.dart` 의 `kCustomScriptLive = true`(서버 작성기는 uk 공용) ③ 선택 과제로 남은 것: 학습자 여성판 장면 컷(`<편id>_f`, Grok — uk 차례제) ④ 원고를 고치면 `python3 tools/script_publish.py --publish` 후 `assets/data/script_rev.json` 커밋.
   - 지울 후보(애매해서 남김, git 미추적): `data/review/art/ref/`(그림 참고 888K)·`data/review/uxui/ref_sister_sian_02.jpg`(UX 시안 참고)·`ios/Podfile`·`ios/Podfile.lock`·`macos/Podfile`·`ios/**/swiftpm/`(빌드 도구가 만든 것 — 커밋할지 정할 것)·`tools/zealot_push.sh`(CLAUDE.md §8 에 적힌 도구인데 커밋 안 됨 — 커밋 후보).
+
+## 2026-12-03 밤 — 새 L2 회화 40편(12턴)을 앱·서버에 넣음
+
+- 순서: Claude 밑글 40편 → 바꿔쓰기(31편까지, 사용자 지시로 중단) → Claude 가 고름 → 검수 모델 검수(남자판 40편) → Claude 가 지적을 판단해 반영(`data/review/l2gemma/fix_src.json`).
+- 여자 학습자판: `female_src.json`(달라지는 줄만, 손으로 적음). 검수 모델 여자판 검수는 답이 엉켜 사용자 지시로 Claude 가 직접 읽고 끝냄. 옛 회화 여자판 지적은 모두 받지 않음(여자판을 남자판으로 되돌리라는 지적).
+- 연애 편 5개(22·36·38·39·40)는 여자 학습자판에서 상대가 अर्जुन(남) — `partner_f.json` → 앱 파일 `speakers_f`(옛 연애 회화와 같은 규칙).
+- 다시 만들기: `python3 tools/l2_gemma_hi.py pick && python3 tools/l2_gemma_hi.py store && python3 tools/l2_to_app_hi.py && python3 tools/free_range_hi.py && python3 tools/usage_catalog.py --build <N>` (free_range 를 빼면 무료 표시가 지워져 테스트가 실패한다).
+- 누가 썼는지: M6 `~/talkverse/train/written_by/hi.tsv`(1~31편 cg, 32~40편 c). 앱 파일·서버 원고에는 넣지 않는다.
+- 음성: 만들지 않음. `~/talkverse/train/moss_pending/hi.tsv` 에 새 L1·L2 줄 올림(기기 음성으로 나옴).
+- 남은 것: 새 L1·L2 줄의 다른 언어 뜻풀이, 메뉴 다시 옮김 18개 언어(멈춤), iOS(멈춤). 기기에서 새 회화를 직접 열어 보지는 못함.

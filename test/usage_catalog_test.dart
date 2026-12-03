@@ -21,7 +21,7 @@ void main() {
   });
   tearDown(() => svc.setStages(null));
 
-  test('회화 76편 — ID·tier 가 잠금과 같다', () {
+  test('회화 116편 — ID·tier 가 잠금과 같다', () {
     final files = Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'/R[0-4]/[^/]+/[^/]+\.json$').hasMatch(f.path));
     var n = 0;
     for (final f in files) {
@@ -29,7 +29,7 @@ void main() {
       expect(cat[UsagePages.dialogue(d.id)], Entitlement.dialogueOpen(d) ? 'free' : 'pro', reason: d.id);
       n++;
     }
-    expect(n, 76);
+    expect(n, 116);
   });
 
   test('언어감각 회차 — S5 까지 free', () {

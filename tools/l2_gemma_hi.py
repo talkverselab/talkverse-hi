@@ -88,6 +88,22 @@ def gemma():
                     time.sleep(300)
 
 
+# 맞춤법만 고르게(누크타·यह/वह) — 바꿔쓰기 모델이 점을 자주 빼먹는다. 낱말을 바꾸는 것이 아니라 표기라서 출처는 「그대로」로 둔다.
+NORM = [('फिल्म', 'फ़िल्म'), ('सिर्फ ', 'सिर्फ़ '), ('गलत', 'ग़लत'), ('खुद', 'ख़ुद'), ('ज्यादा', 'ज़्यादा'), ('जरूर', 'ज़रूर'), ('हफ्त', 'हफ़्त'), ('खास', 'ख़ास'), ('खरीद', 'ख़रीद'),
+        ('तरफ ', 'तरफ़ '), ('साफ ', 'साफ़ '), ('फोन', 'फ़ोन'), ('कैफे', 'कैफ़े'), ('इंतजार', 'इंतज़ार'), ('दरवाज', 'दरवाज़'), ('मजा', 'मज़ा'), ('नाराज ', 'नाराज़ '), ('कॉफी', 'कॉफ़ी'),
+        ('जिंदगी', 'ज़िंदगी'), ('खबर', 'ख़बर'), ('खत्म', 'ख़त्म'), ('खुश', 'ख़ुश'), ('माफ ', 'माफ़ '), ('माफी', 'माफ़ी'), ('सफेद', 'सफ़ेद'), ('गरम', 'गर्म'), ('तारीख ', 'तारीख़ '), ('आखिर', 'आख़िर'),
+        ('फोटो', 'फ़ोटो'), ('खराब', 'ख़राब'), ('बाजार', 'बाज़ार'), ('चीज ', 'चीज़ '), ('रोज ', 'रोज़ '), ('आवाज ', 'आवाज़ '), ('हजार', 'हज़ार'), ('शायद', 'शायद'), ('काफी', 'काफ़ी'), ('तेज ', 'तेज़ '), ('मेज ', 'मेज़ '), ('कौन सी', 'कौन-सी'), ('कौन सा', 'कौन-सा')]
+WORD = {'ये': 'यह', 'वो': 'वह', 'पे': 'पर'}
+
+
+def norm(t):
+    for a, b in NORM:
+        t = (t + ' ').replace(a, b).replace(a.rstrip() + '।', b.rstrip() + '।').replace(a.rstrip() + '?', b.rstrip() + '?').replace(a.rstrip() + '!', b.rstrip() + '!').replace(a.rstrip() + ',', b.rstrip() + ',')[:-1]
+    import re
+    t = t.replace('\u093c\u093c', '\u093c')
+    return re.sub(r'(?<![ऀ-ॿ])(ये|वो|पे)(?![ऀ-ॿ])', lambda m: WORD[m.group(1)], t)
+
+
 SRC = {'g': '바꿔쓰기 그대로', 'e': '바꿔쓰기를 Claude 가 고침', 'd': '밑글'}
 
 
@@ -95,19 +111,33 @@ def pick():
     """pick_src.json: {"편": [줄마다 1|2|"d"|["고친 문장", n] 또는 ["고친 문장", n, "한국어"]]}"""
     P = json.load(open(OUT / 'pick_src.json', encoding='utf-8'))
     cnt = {'g': 0, 'e': 0, 'd': 0}
+    FIX = json.load(open(OUT / 'fix_src.json', encoding='utf-8')) if (OUT / 'fix_src.json').exists() else {}
     for k, ep in enumerate(_eps(), 1):
-        if str(k) not in P or not (OUT / f'e{k:02d}_gemma.json').exists():
+        if not (OUT / f'e{k:02d}_gemma.json').exists():  # 바꿔쓰기를 받지 못한 편(사용자 12-03 밤 「취소되었어」) = Claude 밑글 그대로
+            P[str(k)] = ['d'] * N
+            g = [{'v': []} for _ in range(N)]
+        elif str(k) not in P:
             continue
-        g = json.load(open(OUT / f'e{k:02d}_gemma.json', encoding='utf-8'))['lines']
+        else:
+            g = json.load(open(OUT / f'e{k:02d}_gemma.json', encoding='utf-8'))['lines']
         assert len(P[str(k)]) == N, k
         out = []
         for x, y, c in zip(ep['lines'], g, P[str(k)]):
-            tl, src = (x['tl'], 'd') if c == 'd' else (y['v'][c - 1], 'g') if isinstance(c, int) else (c[0], 'g' if c[0] in y['v'] else 'e')
+            tl, src = (x['tl'], 'd') if c == 'd' else (y['v'][c - 1], 'g') if isinstance(c, int) else (c[0], 'g' if c[0] in y['v'] or c[0] in [norm(v) for v in y['v']] else 'e')
+            tl = norm(tl)
             cnt[src] += 1
             if isinstance(c, list) and len(c) > 2:
                 x = {**x, 'ko': c[2]}
             out.append({**x, 'tl': tl, 'src': SRC[src], 'draft': x['tl'], 'gemma': y['v']})
-        (OUT / f'e{k:02d}_pick.json').write_text(json.dumps({**ep, 'lines': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        for x in out:  # 검수 모델 지적 가운데 Claude 가 받아들인 것(fix_src.json) — 「편-줄」: [힌디어] 또는 [힌디어, 한국어]
+            f = FIX.get(f"{k}-{x['n']}")
+            if f:
+                if f[0] != x['tl']:
+                    x['src'] = SRC['d'] if f[0] == x['draft'] else '바꿔쓰기 그대로' if f[0] in [norm(v) for v in x['gemma']] else '검수 뒤 Claude 가 고침'
+                    x['tl'] = f[0]
+                if len(f) > 1:
+                    x['ko'] = f[1]
+        (OUT / f'e{k:02d}_pick.json').write_text(json.dumps({**ep, 'written_by': 'cg' if any(x['src'] == SRC['g'] for x in out) else 'c', 'lines': out}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('고른 줄', cnt)
 
 

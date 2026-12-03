@@ -148,7 +148,7 @@ class Dialogue {
 
   /// 편 순서 키: survival → a → b → c, 번호 순.
   String get orderKey {
-    if (id.startsWith('l1_chat_')) return ' $id'; // 새 L1 채팅(가장 쉬운 편)이 맨 앞
+    if (id.startsWith('l1_chat_') || id.startsWith('l2_chat_')) return ' $id'; // 새 L1 채팅(가장 쉬운 편)이 맨 앞
     final m = RegExp(r'_([abcs])(\d+)$').firstMatch(id);
     if (m == null) return id;
     const o = {'s': 0, 'a': 1, 'b': 2, 'c': 3};

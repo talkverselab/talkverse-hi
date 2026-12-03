@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def order_key(i):
-    if i.startswith('l1_chat_'): return ' ' + i  # 새 L1 채팅(가장 쉬운 편)이 맨 앞
+    if i.startswith(('l1_chat_', 'l2_chat_')): return ' ' + i  # 새 L1 채팅(가장 쉬운 편)이 맨 앞
     m = re.search(r'_([abcs])(\d+)$', i)
     return i if not m else f"{'sabc'.index(m.group(1))}{int(m.group(2)):02d}"
 
