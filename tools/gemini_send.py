@@ -59,7 +59,7 @@ def run(c):
             blank = 0; c.call('Page.reload'); time.sleep(6); continue
         if cur and cur == last and not busy:
             stable += 1
-            if stable >= 2: break
+            if stable >= int(os.environ.get("GEMINI_STABLE", "2")): break  # 짧은 답은 쓰다 멈칫하는 사이에 끝난 줄 알기 쉬움 → 검수는 GEMINI_STABLE=6
         else: stable = 0
         last = cur
     if not last:
