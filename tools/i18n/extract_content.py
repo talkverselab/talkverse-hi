@@ -28,7 +28,10 @@ def walk(o, out, key=''):
         for k, v in o.items():
             if k in SKIP: continue
             if isinstance(v, str):
-                if HAN.search(v): out.append((v, ctx))
+                if HAN.search(v):
+                    # 여성판 칸(ko_f 등)은 여성판 힌디어(tl_f·es_f)와 짝짓는다
+                    cf = next((o[c] for c in ('tl_f', 'es_f') if isinstance(o.get(c), str)), ctx) if k.endswith('_f') else ctx
+                    out.append((v, cf))
             else:
                 walk(v, out, k)
     elif isinstance(o, list):
