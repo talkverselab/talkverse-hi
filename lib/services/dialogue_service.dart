@@ -3,6 +3,7 @@ import '../core/embed_env.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show AssetManifest, rootBundle;
+import '../core/l10n.dart';
 import '../core/prefs.dart';
 
 import 'learner_prefs.dart';
@@ -14,6 +15,12 @@ import 'script_sync.dart';
 /// 회화 콘텐츠는 바꾸지 않는다(사용자 지시 2026-11-02 "회화는 아직 하지마") — 새 구조(R0~R4·주제별 편 파일)는 회화 작성이 풀리면.
 /// 칸: tl = 힌디어(옛 파일의 칸 이름은 스페인어 템플릿 그대로 `es`), gloss = 없음, rd = 한글 독음, ko = 한국어, note = 단어 힌트(`x = 뜻`).
 /// 문장 내용어 한 개: 표면형(문장 속)·기본형(사전형 레마)·한글 읽기 — 단어장 연결(일본어앱 2026-11-04).
+/// 이름을 안 넣은 학습자의 화자 표시 — 한국어 화면은 「나」, 다른 언어는 번역(「나」 한 글자는 소리 표기와 겹쳐 따로 키를 둠)
+String _me() {
+  final t = tr('학습자 본인');
+  return t == '학습자 본인' ? '나' : t;
+}
+
 class Lemma {
   final String surface, base, reading;
   const Lemma(this.surface, this.base, this.reading);
@@ -150,7 +157,7 @@ class Dialogue {
   /// 화자 표시 이름. `{name}` 자리는 학습자 이름(없으면 「나」).
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
-    if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : '나';
+    if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : _me();
     return raw.replaceAll(RegExp(r'[{}]'), '');
   }
 

@@ -38,13 +38,15 @@ def check(code):
 
 def main():
     if sys.argv[1:] == ['--merge']:
+        # 한 글자라 뜻이 갈리는 문구(요일·수·일·한→외)는 손으로 정한 값이 이긴다
+        OVR = json.loads((ROOT / 'data/i18n/override.json').read_text(encoding='utf-8'))
         for p in sorted(glob.glob(str(ROOT / 'data/i18n/todo/*.json'))):
             code = Path(p).stem
             got, errs = check(code)
             if got is None or errs:
                 print(code, '건너뜀:', (errs or ['?'])[0]); continue
             seed = json.loads((ROOT / f'data/i18n/seed/{code}.json').read_text(encoding='utf-8'))
-            s = {**seed['s'], **{k: v for k, v in got.items() if v}}
+            s = {**seed['s'], **{k: v for k, v in got.items() if v}, **OVR.get(code, {})}
             (ROOT / f'data/i18n/tr/{code}.json').write_text(json.dumps({'s': s, 't': seed['t']}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
             print(code, '합침', len(s))
         return

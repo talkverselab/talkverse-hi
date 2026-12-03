@@ -68,7 +68,27 @@
 "dialogues/R4/love/r4_love_b1.json": "75dab1f8765f",
 "grammar/lesson1.json": "09ae32dae840",
 "grammar/sense_course.json": "9b6387c057ba",
+"i18n/de.json": "5743543de9cf",
+"i18n/en.json": "1b0b2040ab07",
+"i18n/es.json": "462c333eaf51",
+"i18n/fil.json": "3db40c08030d",
+"i18n/fr.json": "4684ce44a904",
+"i18n/id.json": "ce375f267ef2",
+"i18n/it.json": "5c46319f402e",
+"i18n/ja.json": "571fff565ca5",
+"i18n/kk.json": "c1806d5c2ec8",
+"i18n/km.json": "76f6a6a996a9",
+"i18n/lo.json": "0fb06e863056",
+"i18n/mn.json": "68c736d273f7",
+"i18n/ms.json": "e05b840b06c1",
+"i18n/my.json": "467a487bc6d8",
+"i18n/nl.json": "29acd2138df1",
+"i18n/pt.json": "5a398ca5ac58",
+"i18n/th.json": "b5bc536272ce",
+"i18n/uz.json": "9035eafcc37b",
+"i18n/vi.json": "27733f753a51",
+"i18n/zh-Hant.json": "a9c7d12f8f5e",
 "sentences/hi_l0_sentences.json": "777ff02f1368"
 },
-"rev": 7
+"rev": 8
 }
