@@ -261,4 +261,4 @@
 - iOS: 사용자 지시(12-03 「IOS빌드해」)로 TestFlight 2612032211 올림(aa935f9, 빌드 38 과 같은 내용, IPA PC 백업). pod install 은 `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8` 를 줘야 돈다(안 주면 Unicode Normalization 오류).
 - 남은 것: 새 L1·L2 줄의 다른 언어 뜻풀이, 메뉴 다시 옮김 18개 언어(멈춤). 기기에서 새 회화를 직접 열어 보지는 못함.
 - 12-03 빌드 39(c717a64) Zealot https://apps.talkverse.uk/Bt9EU/967 — 빌드 38 에서 빠졌던 옛 L2 5편 무료 해제를 넣음. **free_range 를 돌린 뒤에는 `git status` 로 바뀐 회화 파일을 모두 커밋할 것.**
-- 12-03 사용자 지시로 비공개 사본 저장소 `talkverselab/talkverse-hindi` 를 만들어 master 를 올림(원격 이름 `hindi`, Actions 끔). 빌드·앱 업데이트는 그대로 `origin`(talkverse-hi) — 사본은 `git push hindi master` 를 해야 갱신된다.
+- 12-03 비공개 사본 저장소 `talkverselab/talkverse-hindi` 는 사용자 지시(「hi만 나둬」)로 쓰지 않음 — 원격 `hindi` 뺌. 저장소 삭제는 gh 권한(delete_repo)이 없어 사용자가 웹에서 해야 함. 저장소는 `origin`(talkverse-hi) 하나.
