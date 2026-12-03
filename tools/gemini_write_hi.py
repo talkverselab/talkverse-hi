@@ -27,11 +27,12 @@ EP = [('언어교류 앱', '언어교류 앱에서 처음 만난 사이', '서�
       ('언어교류 앱', '언어교류 앱에서 처음 만난 사이', '델리에 비가 오는 날 날씨 얘기', 'प्रिया(프리야, 여자)', '알고 보니 맞은편 카페에 있었음'),
       ('언어교류 앱', '언어교류 앱에서 처음 만난 사이', '자러 가기 전 내일 또 얘기하자는 인사', 'अर्जुन(아르준, 남자)', '상대가 내일 아침에 깨워 주겠다고 함'),
       ('언어교류 앱', '언어교류 앱에서 서로 말을 가르쳐 주는 사이', '서로 무슨 일을 하는지 묻다가', 'रोहन(로한, 남자)', '알고 보니 둘 다 학생이고 같은 것을 공부함'),
-      ('언어교류 앱', '언어교류 앱에서 서로 말을 가르쳐 주는 사이', '힌디어로 「고마워」를 어떻게 말하는지 물어봄', 'अनन्या(아난야, 여자)', 'B 가 가르쳐 준 말을 A 가 바로 B 에게 써서 B 가 웃음'),
+      ('언어교류 앱', '언어교류 앱에서 서로 말을 가르쳐 주는 사이', '고맙다는 말을 힌디어로 어떻게 하는지 물어봄', 'अनन्या(아난야, 여자)', 'B 가 가르쳐 준 말을 A 가 바로 B 에게 써서 B 가 웃음'),
       ('언어교류 앱', '언어교류 앱에서 서로 말을 가르쳐 주는 사이', '오늘 한 일 얘기', 'प्रिया(프리야, 여자)', '알고 보니 같은 카페 밖에 앉아 있었음'),
       ('언어교류 앱', '언어교류 앱에서 서로 말을 가르쳐 주는 사이', '좋아하는 영화·노래 얘기', 'अर्जुन(아르준, 남자)', '둘이 같은 노래를 듣고 있었음'),
       ('언어교류 앱', '언어교류 앱에서 서로 말을 가르쳐 주는 사이', '주말에 뭐 할지 얘기', 'रोहन(로한, 남자)', '상대가 이미 A 가 사는 도시에 와 있었음')]
 LINE = re.compile(r'^\s*([AB])\s*[:：]\s*(.+)$')
+KEY = re.compile(r'^\s*K\s*[:：]\s*([^|\n]+)\|', re.M)
 
 
 def build():
@@ -68,6 +69,7 @@ def build():
 
 [지킬 것]
 - 정확히 8줄, A·B 번갈아, A 로 시작.
+- 대사는 모두 힌디어(데바나가리)로만 씁니다. 대사 안에 한글·로마자를 넣지 않습니다.
 - 글로 주고받는 메시지라 얼굴·목소리 얘기는 넣지 않습니다.
 - 여러 나라 사람이 쓰는 앱이라 A 의 나라·도시 이름과 A 의 모국어는 적지 않습니다.
 - 실제 영화·노래·가수·방송·상표 이름은 쓰지 않습니다(「그 노래」「옛날 영화」처럼만).
@@ -96,7 +98,12 @@ def check(p):
     sp = [m.group(1) for m in map(LINE.match, p.read_text(encoding='utf-8').split('\n')) if m]
     if len(sp) != 8:
         return f'{len(sp)}줄'
-    return '' if sp == list('ABABABAB') else '화자 순서'
+    if sp != list('ABABABAB'):
+        return '화자 순서'
+    t = p.read_text(encoding='utf-8')
+    if re.search(r'^[AB]\s*[:：][^|\n]*[가-힣]', t, re.M):
+        return '대사에 한글'
+    return '' if len(KEY.findall(t)) == 3 else f'핵심 표현 {len(KEY.findall(t))}개'
 
 
 def send():
@@ -111,6 +118,11 @@ def send():
             dst.rename(OUT / f'e{k:02d}_gemini_v{n}.md')
         if not check(dst):
             print(f'e{k:02d} 이미 있음'); continue
+        base = (OUT / f'e{k:02d}_prompt.md').read_text(encoding='utf-8').split('\n[이미 쓴 핵심 표현]')[0]
+        used = sorted({m.group(1).strip() for q in OUT.glob('e??_gemini.md') if q != dst for m in KEY.finditer(q.read_text(encoding='utf-8'))})
+        if used:  # 편끼리 핵심 표현이 겹치지 않게, 앞 편에서 고른 것을 알려 준다
+            base += '\n[이미 쓴 핵심 표현] 다른 편에서 이미 골랐으니 핵심 표현으로는 고르지 마세요(대사에 쓰는 것은 괜찮습니다): ' + ' · '.join(used) + '\n'
+        (OUT / f'e{k:02d}_prompt.md').write_text(base, encoding='utf-8')
         for t in (1, 2):
             r = subprocess.run(['/usr/bin/python3', 'tools/gemini_send.py', str(OUT / f'e{k:02d}_prompt.md'), str(dst)], cwd=ROOT, env=env, capture_output=True, text=True)
             last = (r.stdout.strip().splitlines() or [r.stderr.strip()[-100:]])[-1]

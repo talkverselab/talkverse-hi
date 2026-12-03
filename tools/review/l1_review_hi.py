@@ -118,6 +118,7 @@ def main():
         cards.append(f'''<article id="e{k:02d}"><header><span class="tag {VERDICT[v][1]}">{VERDICT[v][0]}</span><h2>{k}. {e(m["title"])}</h2>
 <p class="mut">{e(m["format"])} · {e(m["situation"])} · 상대 {e(m["b"])} · {len(m["lines"])}줄</p><p class="tw"><b>반전</b> <span class="vm">{e(m["twist"])}</span><span class="vf">{e(f["twist"])}</span></p></header>
 <div class="dlg">{rows}</div>
+<div class="ke"><b>핵심 표현</b>{"".join(f'<p><span class="hi" lang="hi">{e(x["tl"])}</span> <span class="rd">{e(x["rd"])}</span> — {e(x["ko"])}<span class="mut"> · {e(x["use"])}</span></p>' for x in m.get("keys", []))}</div>
 <div class="note"><b>읽으며 본 점</b><ul>{"".join(f"<li>{e(x)}</li>" for x in notes)}</ul></div>
 <div class="ws"><b>넣으라고 한 낱말</b> {ws}</div>
 <div class="rv" data-ep="e{k:02d}" data-n="{k}" data-rev="{hashlib.sha1(text.encode()).hexdigest()[:8]}" data-title="{e(m["title"])}"><b>내 리뷰</b>
@@ -136,6 +137,7 @@ body.f .vm,body:not(.f) .vf{display:none}
 .hi.ch{text-decoration:underline;text-decoration-color:var(--c0);text-underline-offset:5px}
 .pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap} .pick button{font:inherit;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer} .pick button[aria-pressed=true]{background:var(--c5);color:#fff;border-color:var(--c5)}
 .pick button:focus-visible{outline:2px solid var(--c3);outline-offset:2px}
+.ke{margin:12px 0;font-size:14px} .ke p{margin:4px 0} .ke .hi{font-size:17px}
 .rv{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--card)} .rvb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
 .rv button{font:inherit;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer} .rv button[aria-pressed=true]{background:var(--c5);color:#fff;border-color:var(--c5)}
 .rv textarea,#rvout{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);resize:vertical} .rv button:focus-visible,.rv textarea:focus-visible,#rvall:focus-visible{outline:2px solid var(--c3);outline-offset:2px}

@@ -18,20 +18,10 @@ D = ROOT / 'data/review/l1chat'
 LINE = re.compile(r'^\s*([AB])\s*[:：]\s*(.+)$')
 # 여자판에서 달라지는 줄: (편, 줄 번호) → (힌디어, 한국어 — None 이면 남자판과 같음). 여기 없는 줄은 남자판과 글자까지 같다.
 FEMALE = {
-    (1, 7): ('मैं मज़ाक नहीं कर रही हूँ।', None),
-    (3, 2): ('हाय स्टेला! मेरे मम्मी-पापा और एक भाई है, तुम्हारी तरह।', '안녕 스텔라! 나도 너처럼 엄마 아빠랑 남동생 한 명 있어.'),
-    (4, 4): ('हाँ, तुम बाहर जा रही हो?', None), (4, 5): ('नहीं, मैं कैफ़े में बैठी हूँ।', None), (4, 6): ('तुम वापस कब जाओगी?', None),
-    (5, 1): ('अब मैं सोने जा रही हूँ।', None), (5, 2): ('ठीक है, तुम कल किस टाइम उठोगी?', None), (5, 3): ('मैं सात बजे उठूँगी।', None),
-    (6, 3): ('मैं भी काम करती हूँ, पर आजकल थोड़ा व्यस्त हूँ।', None), (6, 4): ('अच्छा, तुम किस तरह का काम करती हो?', None),
-    (6, 5): ('मैं डिज़ाइन के प्रोजेक्ट करती हूँ, तुम क्या करते हो?', None), (6, 7): ('क्या सच में? मैं भी स्टूडेंट हूँ और डिज़ाइन पढ़ती हूँ।', None),
-    (7, 2): ("तुम आसानी से 'शुक्रिया' बोल सकती हो।", None), (7, 7): ('मैं जल्दी सीखना चाहती हूँ।', None), (7, 8): ('तुम बहुत अच्छा कर रही हो।', None),
-    (8, 2): ('वाह, तुम तो बहुत पढ़ रही हो! अभी क्या कर रही हो?', None), (8, 3): ('मैं बाहर चाय पी रही हूँ।', None),
-    (9, 3): ('मुझे भी, और मैं एक गाना सुन रही हूँ।', None), (9, 6): ('बहुत अच्छा है, तुम इसे कब से सुन रही हो?', None),
-    (10, 7): ('सच में? मैं तो ख़ुशी से मर जाऊँगी!', None),
 }
 # 제목·반전 글의 「랜덤 챗방」을 「언어교류 앱」으로(사용자 2026-12-02) — 대사에는 그 말이 없다
-TITLE = {1: '언어교류 앱에서 만난 같은 날 생일'}
-TWIST = {4: '언어교류 앱에서 만난 상대가 같은 카페 건너편에 앉아 있었다.', 10: '주말에 뭐 하냐고 물었는데, 알고 보니 B 가 이미 A 가 사는 도시에 와서 바로 근처에 있었다.'}  # 원고의 나라 이름을 뺌(글로벌 앱)
+TITLE = {}
+TWIST = {}
 
 
 def parse(p):
@@ -44,7 +34,8 @@ def parse(p):
         if m:
             c = [y.strip() for y in m.group(2).split('|')]
             lines.append((m.group(1), c[0], c[1] if len(c) > 1 else ''))
-    return title, twist, lines
+    keys = [[y.strip() for y in x.split(':', 1)[1].split('|')] for x in t if re.match(r'\s*K\s*[:：]', x.replace('：', ':'))]
+    return title, twist, lines, [{'tl': c[0], 'rd': rd(c[0]), 'ko': c[1] if len(c) > 1 else '', 'use': c[2] if len(c) > 2 else ''} for c in keys]
 
 
 def main():
@@ -54,10 +45,10 @@ def main():
         p = D / f'e{k:02d}_gemini.md'
         if not p.exists():
             continue
-        title, twist, lines = parse(p)
+        title, twist, lines, keys = parse(p)
         twist = TWIST.get(k, twist)
         title = TITLE.get(k, title)
-        base = {'id': f'l1_chat_{k:02d}', 'title': title, 'format': plan[k]['format'], 'situation': plan[k]['situation'], 'b': plan[k]['b']}
+        base = {'id': f'l1_chat_{k:02d}', 'title': title, 'format': plan[k]['format'], 'situation': plan[k]['situation'], 'b': plan[k]['b'], 'keys': keys}
         M.append({**base, 'a': 'एलेक्स', 'twist': twist, 'lines': [{'n': i, 'sp': sp, 'tl': tl, 'rd': rd(tl), 'ko': ko} for i, (sp, tl, ko) in enumerate(lines, 1)]})
         fl = []
         for i, (sp, tl, ko) in enumerate(lines, 1):
