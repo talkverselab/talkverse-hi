@@ -114,26 +114,28 @@ class HindiUniverseApp extends StatelessWidget {
             child: child ?? const SizedBox.shrink(),
           );
         },
-        // 처음이면 화면 언어부터 고른다(43개국 출시, 2026-12-03)
-        home: !UiLang.chosen
-            ? _FirstLang(syncFirst)
-            : syncFirst
-                ? const SyncScreen(next: MainScreen())
-                : const MainScreen(),
+        // 첫 실행 순서(uk 12-08 통일): 내용 내려받기 → 화면 언어 고르기 → 홈. 두 번째부터는 바로 홈.
+        home: syncFirst && !_syncDone ? const SyncScreen(next: _AfterSync()) : const _AfterSync(),
       ),
     );
   }
 }
 
-/// 첫 실행 — 화면 언어를 고르면 홈으로.
-class _FirstLang extends StatelessWidget {
-  final bool syncFirst;
-  const _FirstLang(this.syncFirst);
+/// 내려받기가 끝난 뒤 — 화면 언어를 아직 안 골랐으면 고르고, 골랐으면 홈.
+/// 언어를 고르면 앱 전체가 다시 그려지므로 내려받기를 또 띄우지 않게 표시해 둔다.
+bool _syncDone = false;
+
+class _AfterSync extends StatelessWidget {
+  const _AfterSync();
   @override
-  Widget build(BuildContext context) => UiLangSelectScreen(
-        // 한국어를 그대로 고르면 앱이 다시 그려지지 않으므로 여기서 홈으로 넘긴다
-        onDone: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => syncFirst ? const SyncScreen(next: MainScreen()) : const MainScreen())),
-      );
+  Widget build(BuildContext context) {
+    _syncDone = true;
+    if (UiLang.chosen) return const MainScreen();
+    return UiLangSelectScreen(
+      // 한국어를 그대로 고르면 앱이 다시 그려지지 않으므로 여기서 홈으로 넘긴다
+      onDone: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const MainScreen())),
+    );
+  }
 }
 
 /// 단독 앱 화면 방향: 짧은 변 600 이상(아이패드·태블릿·폴드 펼침)이면 회전 허용, 아니면 세로 고정.
