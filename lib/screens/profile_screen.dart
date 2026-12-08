@@ -52,7 +52,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 4),
                       Text(
-                        tr('Din 1 · 입문'),
+                        tr('힌디어유니버스'),
                         style: TextStyle(
                           color: AppColors.gualdaBright,
                           fontSize: 13,

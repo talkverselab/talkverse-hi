@@ -360,9 +360,9 @@ class _MenuGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final talk = <_MenuItem>[
-      _MenuItem(label: tr('회화'), sub: 'Bātchīt', badge: 'Ch', color: AppColors.rojo,
+      _MenuItem(label: tr('회화'), sub: '', badge: 'Ch', color: AppColors.rojo,
         builder: (_) => const DialogueHomeScreen()),
-      _MenuItem(label: tr('문장 카드'), sub: 'वाक्य', badge: 'S', color: AppColors.tinta,
+      _MenuItem(label: tr('문장 카드'), sub: '', badge: 'S', color: AppColors.tinta,
         builder: (_) => const SentenceFlashcardScreen()),
       _MenuItem(label: tr('문장 말하기'), sub: tr('한글 보고 힌디어로'), badge: '🎙', color: AppColors.rojo,
         builder: (_) => const SpeakingPracticeScreen()),
@@ -376,7 +376,7 @@ class _MenuGrid extends StatelessWidget {
       _MenuItem(label: tr('자주 쓰는 문장'), sub: 'L0 · 200', badge: 'L0', color: AppColors.beni,
         builder: (_) => const L0CourseScreen()), // 일본어앱 정규과정(빌드 96~112) — 헝가리어앱을 거쳐 옮김(2026-11-22)
       // 2026-11-22 사용자 지시 「언어감각 10급은 클로드로만」 — Claude 검토 끝(L1·L4 는 먼저 쓴 Grok 대사 그대로), 메뉴 보임
-      _MenuItem(label: tr('언어감각 익히기'), sub: 'भाषा-बोध', badge: 'L', color: AppColors.ai,
+      _MenuItem(label: tr('언어감각 익히기'), sub: '', badge: 'L', color: AppColors.ai,
         builder: (_) => const SenseCourseScreen()),
     ];
     final basics = <_MenuItem>[
@@ -385,17 +385,17 @@ class _MenuGrid extends StatelessWidget {
     ];
     // 심사(11-23 uk 점검): 데이터가 빈 「동사 활용」·「표현」 메뉴는 아예 뺐다 — 데이터가 생기면 다시 넣을 것
     final grammar = <_MenuItem>[
-      _MenuItem(label: tr('문법'), sub: 'व्याकरण', badge: 'G', color: AppColors.rojoDeep,
+      _MenuItem(label: tr('문법'), sub: '', badge: 'G', color: AppColors.rojoDeep,
         builder: (_) => const GrammarHubScreen()),
-      _MenuItem(label: tr('청크 검색'), sub: 'खोज', badge: '🔍', color: AppColors.gualdaDeep,
+      _MenuItem(label: tr('청크 검색'), sub: '', badge: '🔍', color: AppColors.gualdaDeep,
         builder: (_) => const ChunkSearchScreen()),
     ];
     final words = <_MenuItem>[
       _MenuItem(label: tr('절벽 단어'), sub: 'L0~L3', badge: 'F', color: AppColors.lusa,
         builder: (_) => const WordFreqScreen()),
-      _MenuItem(label: tr('단어'), sub: 'Śabd', badge: 'W', color: AppColors.oliva,
+      _MenuItem(label: tr('단어'), sub: '', badge: 'W', color: AppColors.oliva,
         builder: (_) => const TopicVocabScreen()),
-      _MenuItem(label: tr('단어 카드'), sub: 'कार्ड', badge: 'R', color: AppColors.gualdaDeep,
+      _MenuItem(label: tr('단어 카드'), sub: '', badge: 'R', color: AppColors.gualdaDeep,
         builder: (_) => const WordFlashcardScreen()),
     ];
 
@@ -492,11 +492,12 @@ class _MenuTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              Text(
-                item.sub,
-                style: const TextStyle(fontSize: 10, color: AppColors.tintaLight),
-                overflow: TextOverflow.ellipsis,
-              ),
+              if (item.sub.isNotEmpty)
+                Text(
+                  item.sub,
+                  style: const TextStyle(fontSize: 10, color: AppColors.tintaLight),
+                  overflow: TextOverflow.ellipsis,
+                ),
               if (item.soon)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),

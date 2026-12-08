@@ -13,5 +13,11 @@ String trf(String template, List<Object?> args) {
   for (var i = 0; i < args.length; i++) {
     s = s.replaceAll('{$i}', '${args[i]}');
   }
+  // 영어: 「1 episodes」→「1 episode」(uk 화면 리뷰 12-08)
+  if (UiLang.code == 'en' && s.contains('1 ')) {
+    s = s.replaceAllMapped(_one, (m) => '${m[1]}1 ${m[2]}');
+  }
   return s;
 }
+
+final _one = RegExp(r'(^|[^\d.,])1 (episode|turn|item|sentence|word|day|card|pattern|example|month|year|week|time|step|stage)s\b');
