@@ -38,6 +38,7 @@ class _WordFlashcardScreenState extends State<WordFlashcardScreen> {
   final List<_Word> _all = [];
   List<_Word> _deck = [];
   final List<String> _themes = [];
+  final Map<String, String> _themeLabel = {};
   String? _theme; // null = 전체
   bool _hideMemorized = true;
   int _i = 0;
@@ -58,6 +59,7 @@ class _WordFlashcardScreenState extends State<WordFlashcardScreen> {
       for (final t in (d['themes'] as List? ?? const []).whereType<Map>()) {
         final title = '${t['emoji'] ?? ''} ${t['title'] ?? ''}'.trim();
         _themes.add(title);
+        _themeLabel[title] = '${t['emoji'] ?? ''} ${tr('${t['title'] ?? ''}')}'.trim();
         for (final s in (t['sections'] as List? ?? const []).whereType<Map>()) {
           for (final w in (s['words'] as List? ?? const []).whereType<Map>()) {
             final tx = '${w['tx'] ?? ''}';
@@ -128,7 +130,7 @@ class _WordFlashcardScreenState extends State<WordFlashcardScreen> {
                         padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
                         children: [
                           _chip(tr('전체'), _theme == null, () => _theme = null),
-                          for (final t in _themes) _chip(tr(t), _theme == t, () => _theme = t),
+                          for (final t in _themes) _chip(_themeLabel[t] ?? t, _theme == t, () => _theme = t),
                         ],
                       ),
                     ),

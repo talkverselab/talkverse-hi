@@ -88,7 +88,20 @@ class UiLang {
     chosen = true;
     final p = await SharedPreferences.getInstance();
     await p.setString(_key, c);
-    await _load();
+    await _load0(fetch: false);
+    if (c != 'ko') {
+      // 뜻풀이 묶음이 기기에 아직 없으면(그 언어를 처음 고름) 받을 때까지 잠깐 기다린다 —
+      // 그러지 않으면 첫 화면의 회화 제목·주제 이름이 한국어로 남는다.
+      if (c != 'en') _fetchContent('en').ignore();
+      final f = _fetchContent(c);
+      if (_content && (await _contentFile(c)).existsSync()) {
+        f.ignore();
+      } else {
+        try {
+          await f.timeout(const Duration(seconds: 10));
+        } catch (_) {}
+      }
+    }
     notifier.value = c;
   }
 
