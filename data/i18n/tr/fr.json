@@ -680,7 +680,10 @@
 "오늘도 시작해요": "C'est parti pour une nouvelle journée d'étude",
 "문법 {0}단계부터": "Grammaire à partir de l'étape {0}",
 "언어감각 익히기 {0}단계부터": "Sens de la langue à partir de l'étape {0}",
-"없음 — 회화에서 「{0}」로 보여요": "Aucun — apparaît comme « {0} » dans les dialogues"
+"없음 — 회화에서 「{0}」로 보여요": "Aucun — apparaît comme « {0} » dans les dialogues",
+"언어감각 익히기 {0}부터": "Sens de la langue à partir de {0}",
+"한국": "Corée",
+"서울": "Séoul"
 },
 "t": {}
 }

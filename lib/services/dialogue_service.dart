@@ -145,7 +145,9 @@ class Dialogue {
 
   /// 화면에 보일 장면 설명 — 원고의 「A」(학습자)를 이름(없으면 「나」)으로(일본어앱 빌드 111).
   /// 번역 언어에서는 번역된 설명을 그대로 쓴다(「A」를 이름으로 바꾸면 영어 관사 A 까지 바뀐다).
-  String get sceneShown => UiLang.code != 'ko' && tr(scene) != scene ? tr(scene) : scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A'));
+  String get sceneShown => LearnerPrefs.fill(
+      UiLang.code != 'ko' && tr(scene) != scene ? tr(scene) : scene.replaceAllMapped(RegExp(r'(?<![A-Za-z])A(?![A-Za-z]) ?(?=[가-힣])'), (_) => speakerName('A')),
+      ko: true);
 
   /// 편 순서 키: survival → a → b → c, 번호 순.
   String get orderKey {

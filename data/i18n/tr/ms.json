@@ -680,7 +680,10 @@
 "오늘도 시작해요": "Para pelajar, jom mula lagi hari ini",
 "문법 {0}단계부터": "Tatabahasa dari peringkat {0}",
 "언어감각 익히기 {0}단계부터": "Deria Bahasa dari peringkat {0}",
-"없음 — 회화에서 「{0}」로 보여요": "Tiada — dipaparkan sebagai “{0}” dalam perbualan"
+"없음 — 회화에서 「{0}」로 보여요": "Tiada — dipaparkan sebagai “{0}” dalam perbualan",
+"언어감각 익히기 {0}부터": "Deria Bahasa dari {0}",
+"한국": "Korea",
+"서울": "Seoul"
 },
 "t": {}
 }

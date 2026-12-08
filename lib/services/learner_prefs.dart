@@ -57,6 +57,14 @@ class LearnerPrefs {
         out = out.replaceAll('$n이에요', '$n예요').replaceAll('$n이야', '$n야');
       }
     }
-    return out.replaceAll(RegExp(r'\{(country|city|lang)\}'), '○○');
+    // 나라·도시 자리 — 기본값 「한국·서울」(uk 12-09, 프로필에서 고르게 되면 바꾼다). 심사 화면에 ○○ 를 남기지 않는다.
+    if (!out.contains('{')) return out;
+    final deva = !ko && _deva.hasMatch(text);
+    String place(String koWord, String t, String hi, String en) {
+      if (deva) return hi;
+      if (hangul) return koWord;
+      return t == koWord ? en : t;
+    }
+    return out.replaceAll('{country}', place('한국', UiLang.tr('한국'), 'कोरिया', 'Korea')).replaceAll('{city}', place('서울', UiLang.tr('서울'), 'सियोल', 'Seoul')).replaceAll(RegExp(r'\{[a-z_]+\}'), '');
   }
 }

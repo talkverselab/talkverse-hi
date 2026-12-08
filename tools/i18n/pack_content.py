@@ -43,8 +43,11 @@ def main():
                 if not tr: empty += 1; continue
                 if HAN.search(PH.sub('', tr)): han += 1; continue
                 if sorted(map(ph_key, PH.findall(ko))) != sorted(map(ph_key, PH.findall(tr))): ph += 1; continue
-                if '{name}' in ko:
-                    t.append([ko.replace('{name}', '{0}'), tr.replace('{name}', '{0}')])
+                named = list(dict.fromkeys(re.findall(r'\{(?:name|country|city)\}', ko)))
+                if named:  # 이름·나라·도시 자리는 앱이 채운 뒤에 그리므로 틀로
+                    for i, n in enumerate(named):
+                        ko, tr = ko.replace(n, '{%d}' % i), tr.replace(n, '{%d}' % i)
+                    t.append([ko, tr])
                 else:
                     s[ko] = tr
         f = out_dir / f'{d.name}.json'

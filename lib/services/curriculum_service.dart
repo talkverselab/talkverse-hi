@@ -1,3 +1,4 @@
+import 'learner_prefs.dart';
 import '../data/entitlement.dart';
 import 'dart:convert';
 import 'dart:io';
@@ -240,7 +241,7 @@ class CurQuestion {
 }
 
 /// 힌디어 줄 정리 — 괄호 풀이·자리 표시를 뺀다(TTS·문제 공용).
-String cleanTl(String s) => s.replaceAll(RegExp(r'\([^)]*\)'), '').replaceAll(RegExp(r'\{[a-z_]+\}'), '○○').replaceAll(RegExp(r'\s+'), ' ').trim();
+String cleanTl(String s) => LearnerPrefs.fill(s).replaceAll(RegExp(r'\([^)]*\)'), '').replaceAll(RegExp(r'\s+'), ' ').trim();
 
 /// 빈칸 후보 낱말(표면형). 힌디어 회화에는 아직 낱말 목록(lemmas)이 없어, 없으면 띄어쓰기로 나눈 낱말을 쓴다.
 List<String> surfaces(DialogueTurn t) {

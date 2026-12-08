@@ -50,10 +50,7 @@ class SenseCourse {
   }
 
   /// 급 화면 이름 S1~S10(S = Session, VI_STANDARD §2) — 내부 id·page id 는 `L1`~`L10` 그대로.
-  static String label(Object? id) {
-    final m = RegExp(r'^L(\d+)$').firstMatch('$id');
-    return m == null ? '$id' : trf('{0}단계', [m[1]]);
-  }
+  static String label(Object? id) => '$id'.replaceFirst(RegExp(r'^L(?=\d+$)'), 'S'); // 기준 S1~S10(VI_STANDARD §2)
 
   /// 회차 [index] 가 든 급의 순번(1부터) — 무료 급 판정(PAYWALL_SPEC §2: 언어감각 1급만 무료).
   static int levelNo(Map<String, dynamic> d, int index) {

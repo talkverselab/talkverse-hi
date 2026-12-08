@@ -267,8 +267,11 @@ class _DialogueScreenState extends State<DialogueScreen> {
         title: Column(mainAxisSize: MainAxisSize.min, children: [
           Text('${d.emoji} ${tr(d.title)}', style: const TextStyle(color: AppColors.sumi, fontWeight: FontWeight.w800, fontSize: 15)),
           const SizedBox(height: 2),
-          Text('${tr(DialogueService.levelKo[d.region] ?? d.region)} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}',
-              style: const TextStyle(color: AppColors.muted, fontSize: 10, letterSpacing: 1)),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text('${tr(DialogueService.levelKo[d.region] ?? d.region)} · ${tr(DialogueService.islandKo[d.island] ?? d.island)} · ${trf('{0}턴', [d.turns.length])}',
+                style: const TextStyle(color: AppColors.muted, fontSize: 10, letterSpacing: 1)),
+          ),
         ]),
         actions: [
           const KoReadingToggleAction(),
@@ -373,7 +376,7 @@ class _Bubble extends StatelessWidget {
                 Text(LearnerPrefs.fill(t.ko, ko: true), style: const TextStyle(fontSize: 13, color: AppColors.sumiLight, height: 1.35)),
                 if (t.note.isNotEmpty) ...[
                   const SizedBox(height: 4),
-                  Text('💡 ${tr(t.note)}', style: const TextStyle(fontSize: 11, color: AppColors.beniDeep, height: 1.35)),
+                  Text('💡 ${LearnerPrefs.fill(tr(t.note), ko: true)}', style: const TextStyle(fontSize: 11, color: AppColors.beniDeep, height: 1.35)),
                 ],
               ]),
             ),

@@ -680,7 +680,10 @@
 "오늘도 시작해요": "Hôm nay mình cũng bắt đầu nhé!",
 "문법 {0}단계부터": "Ngữ pháp từ giai đoạn {0}",
 "언어감각 익히기 {0}단계부터": "Cảm nhận ngôn ngữ từ giai đoạn {0}",
-"없음 — 회화에서 「{0}」로 보여요": "Không có — trong hội thoại sẽ hiện là “{0}”"
+"없음 — 회화에서 「{0}」로 보여요": "Không có — trong hội thoại sẽ hiện là “{0}”",
+"언어감각 익히기 {0}부터": "Cảm nhận ngôn ngữ từ {0}",
+"한국": "Hàn Quốc",
+"서울": "Seoul"
 },
 "t": {}
 }
