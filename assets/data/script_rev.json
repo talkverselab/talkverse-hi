@@ -94,7 +94,7 @@
 "dialogues/R2/life/r2_life_b2.json": "235f5b5dc24b",
 "dialogues/R2/life/r2_life_b3.json": "ae83753ee80c",
 "dialogues/R2/love/r2_love_b1.json": "8727af384cd0",
-"dialogues/R2/love/r2_love_b2.json": "54259358322a",
+"dialogues/R2/love/r2_love_b2.json": "1cd0580689cb",
 "dialogues/R2/love/r2_love_b3.json": "530f2d706d57",
 "dialogues/R2/study/r2_study_b1.json": "d3a005408424",
 "dialogues/R2/study/r2_study_b2.json": "5e153300b86b",
@@ -140,5 +140,5 @@
 "i18n/zh-Hant.json": "02c3a055aede",
 "sentences/hi_l0_sentences.json": "b4a88a9fb33e"
 },
-"rev": 20
+"rev": 21
 }
