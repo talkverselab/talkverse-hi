@@ -229,7 +229,7 @@ class _UnitBlock extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(color: region.color, borderRadius: BorderRadius.circular(4)),
                     child: Text(
-                      conv ? tr('회화') : key,
+                      conv ? tr('회화') : cliffLabel(key), // 화면 표시는 L(내부 키는 R 그대로)
                       style: const TextStyle(color: AppColors.washi, fontSize: 10, fontWeight: FontWeight.w800),
                     ),
                   ),
@@ -311,7 +311,7 @@ class _WordTile extends StatelessWidget {
                     ),
                     if ((w.meaningKo ?? '').isNotEmpty)
                       Text(
-                        w.meaningKo!,
+                        UiLang.trWord(w.meaningKo!),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,

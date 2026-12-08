@@ -16,6 +16,8 @@ for line in p.stdout:
     if 'SHOT:' in line:
         name = line.split('SHOT:', 1)[1].strip()
         path = os.path.join(out, name + '.png')
-        subprocess.run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png', path], check=False)
+        # 화면이 둘인 기기(iPhone Duo)는 --display 를 줘야 찍힌다: SHOT_DISPLAY=1
+        disp = ['--display=' + os.environ['SHOT_DISPLAY']] if os.environ.get('SHOT_DISPLAY') else []
+        subprocess.run(['xcrun', 'simctl', 'io', udid, 'screenshot', '--type=png'] + disp + [path], check=False)
         print(f'>>> saved {path}', flush=True)
 sys.exit(p.wait())

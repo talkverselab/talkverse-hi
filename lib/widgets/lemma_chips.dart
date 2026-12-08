@@ -43,7 +43,7 @@ class LemmaChips extends StatelessWidget {
           for (final l in lemmas)
             _Chip(
               label: l.base,
-              gloss: found[l.base]?.meaningKo,
+              gloss: found[l.base]?.meaningKo == null ? null : UiLang.trWord(found[l.base]!.meaningKo!),
               compact: compact,
               onTap: found[l.base] == null ? null : () => showWordSheet(context, found[l.base]!),
             ),
@@ -107,7 +107,7 @@ Future<void> showWordSheet(BuildContext context, WordRow w) => showModalBottomSh
                 ),
             ]),
             const SizedBox(height: 6),
-            Text(w.meaningKo ?? '', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.sumi)),
+            Text(UiLang.trWord(w.meaningKo ?? ''), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.sumi)),
             const SizedBox(height: 6),
             Text(trf('빈도 {0}위 · {1}', [w.rank, w.pos ?? '']), style: const TextStyle(fontSize: 12, color: AppColors.muted)),
           ]),

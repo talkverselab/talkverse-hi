@@ -4,17 +4,14 @@ import '../core/tr_text.dart';
 import '../core/pane.dart';
 import '../core/platform.dart';
 import '../core/theme.dart';
-import '../embed.dart';
 import '../widgets/spanish_decor.dart';
 import 'about_screen.dart';
 import 'chunk_search_screen.dart';
-import 'conversation_screen.dart';
 import 'curriculum_screen.dart';
 import 'custom_script_screen.dart';
 import 'sense_course_screen.dart';
 import 'devanagari_chart_screen.dart';
 import 'dialogue_screen.dart';
-import 'episode_screen.dart';
 import 'grammar_lesson_screen.dart';
 import 'l0_course_screen.dart';
 import 'profile_screen.dart';
@@ -25,6 +22,10 @@ import 'topic_vocab_screen.dart';
 import 'word_flashcard_screen.dart';
 import 'word_freq_screen.dart';
 import '../core/l10n.dart';
+import '../data/entitlement.dart';
+import '../services/achievement_service.dart';
+import '../services/curriculum_service.dart';
+import '../services/dialogue_service.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -38,7 +39,7 @@ class _MainScreenState extends State<MainScreen> {
 
   static const List<Widget> _screens = [
     HomeScreen(),
-    ConversationScreen(),
+    DialogueHomeScreen(),
     ProgressScreen(),
     ProfileScreen(),
   ];
@@ -198,7 +199,7 @@ class HomeScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            tr('한국 학습자, 오늘도 시작해요'),
+                            tr('오늘도 시작해요'),
                             style: TextStyle(
                               fontSize: 13,
                               color: AppColors.tintaLight,
@@ -275,7 +276,7 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-/// 홈 '오늘의 학습' — 첫 미완료 에피소드와 실제 진행도 연결.
+/// 홈 '오늘의 학습' — 검수된 회화 가운데 열 수 있는(무료·이용권) 첫 미완주 편(uk 12-08: 옛 L1 스타터 5편은 화면에서 뺌).
 class _TodayMission extends StatefulWidget {
   const _TodayMission();
 
@@ -284,9 +285,7 @@ class _TodayMission extends StatefulWidget {
 }
 
 class _TodayMissionState extends State<_TodayMission> {
-  EpisodeMeta? _meta;
-  int _learned = 0;
-  int _total = 40;
+  Dialogue? _d;
 
   @override
   void initState() {
@@ -295,39 +294,20 @@ class _TodayMissionState extends State<_TodayMission> {
   }
 
   Future<void> _load() async {
-    await EpisodeCatalog.instance.ensureLoaded();
-    final all = EpisodeCatalog.instance.all;
-    if (all.isEmpty) return;
-    final turns = await appDb.select(appDb.turns).get();
-    final progress = await appDb.select(appDb.userProgress).get();
-    final learnedIds = progress.where((p) => p.learned).map((p) => p.turnId).toSet();
-    for (final meta in all) {
-      final epTurns = turns
-          .where((t) => t.level == meta.level && t.episodeId == meta.id)
-          .toList();
-      final total = epTurns.length;
-      final learned = epTurns.where((t) => learnedIds.contains(t.id)).length;
-      if (total == 0 || learned < total || meta == all.last) {
-        if (mounted) {
-          setState(() {
-            _meta = meta;
-            _learned = learned;
-            _total = total == 0 ? 40 : total;
-          });
-        }
-        return;
-      }
-    }
+    await Future.wait([DialogueService.instance.ensureLoaded(), CurriculumService.instance.ensureLoaded()]);
+    final open = DialogueService.instance.all.where(Entitlement.dialogueOpen).toList()..sort((x, y) => x.orderKey.compareTo(y.orderKey));
+    if (open.isEmpty) return;
+    final next = open.where((d) => !AchievementService.instance.isDone(d.id)).firstOrNull ?? open.first;
+    if (mounted) setState(() => _d = next);
   }
 
   @override
   Widget build(BuildContext context) {
-    final meta = _meta;
-    if (meta == null) return const SizedBox(height: 120);
-    final ratio = _total == 0 ? 0.0 : _learned / _total;
+    final d = _d;
+    if (d == null) return const SizedBox(height: 96);
     return InkWell(
       onTap: () async {
-        await openPane(context, (_) => EpisodeScreen(meta: meta));
+        await openPane(context, (_) => DialogueScreen(dialogue: d));
         _load();
       },
       child: Container(
@@ -343,47 +323,27 @@ class _TodayMissionState extends State<_TodayMission> {
             BoxShadow(color: Color(0x1A32325D), blurRadius: 5, offset: Offset(0, 2), spreadRadius: -1),
           ],
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
           children: [
-            Text(
-              meta.level == 'L1' ? 'SHURUĀT · 입문' : meta.level,
-              style: const TextStyle(
-                color: AppColors.gualdaBright,
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 2,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tr('회화'),
+                    style: const TextStyle(color: AppColors.gualdaBright, fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 2),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${d.emoji} ${tr(d.title)}',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: AppColors.cal, fontSize: 19, fontWeight: FontWeight.w900),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              '${meta.level} · ${meta.title}',
-              style: const TextStyle(
-                color: AppColors.cal,
-                fontSize: 19,
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              trf('스토리 {0}', [meta.emoji]),
-              style: TextStyle(color: AppColors.cal.withValues(alpha: 0.85), fontSize: 12),
-            ),
-            const SizedBox(height: 12),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(3),
-              child: LinearProgressIndicator(
-                value: ratio,
-                minHeight: 6,
-                backgroundColor: AppColors.rojoDeep,
-                color: AppColors.gualdaBright,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              '$_learned / $_total turn',
-              style: const TextStyle(color: AppColors.cal, fontSize: 11, fontWeight: FontWeight.w600),
-            ),
+            const Icon(Icons.play_circle_fill, color: AppColors.cal, size: 34),
           ],
         ),
       ),
