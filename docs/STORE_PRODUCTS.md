@@ -1,6 +1,6 @@
 # 스토어 상품·차별화 — 힌디어유니버스 (2026-11-09)
 
-출시는 **Talkverse 통합 앱 하나**(com.talkverse.app)로 한다(uk 공지). 이 앱은 통합 앱 안의 힌디어 패키지(`hindi_universe`)이자, 개발·시험용 단독 앱(Zealot·TestFlight)이다. 가격 = `~/talkverse/PRICING.md`(사용자 확정 2026-11-09)의 앱 정가 / 앱 할인가. **상품 등록은 사용자가** App Store Connect·Google Play Console 에서 한다.
+출시는 **Talkverse 통합 앱 하나**(com.talkverse.app)로 한다(uk 공지). 이 앱은 통합 앱 안의 힌디어 패키지(`hindi_universe`)이자, 개발·시험용 단독 앱(Zealot·TestFlight)이다. 가격 = `~/talkverse/PRICING.md`(사용자 확정 2026-11-09, 평생 값은 2026-11-28 확정)의 앱 정가 / 앱 할인가. **상품 등록은 사용자가** App Store Connect·Google Play Console 에서 한다.
 
 ## 1. 상품
 
@@ -9,7 +9,7 @@
 | `lang_hi_1m` | 힌디어 1개월 | 자동 갱신 구독 | 1개월 | 5,500 | **3,900** |
 | `lang_hi_3m` | 힌디어 3개월 | 자동 갱신 구독 | 3개월 | 12,900 | **9,000** |
 | `lang_hi_1y` | 힌디어 1년 | 자동 갱신 구독 | 1년 | 28,500 | **19,900** |
-| `lang_hi_life` | 힌디어 평생 이용권(서비스 운영 기간 동안) | 비소모성 | — | 69,900 | **49,000** |
+| `lang_hi_life` | 힌디어 평생 이용권(서비스 운영 기간 동안) | 비소모성 | — | 92,900 | **65,000** |
 | `all_1y` | 종합 패키지 1년 — 모든 언어 | 자동 갱신 구독 | 1년 | 112,900 | **79,000** |
 | `all_life` | 종합 패키지 평생 — 모든 언어(서비스 운영 기간 동안) | 비소모성 | — | 469,000 | **329,000** |
 
@@ -17,7 +17,7 @@
 - 옛 평생 상품 `com.talkverse.hindiUniverse.lifetime`·`lang_hi` 는 판매 중지, 복원 때 `lang_hi_life` 로 인정한다(`lib/data/purchase.dart` `_legacy`).
 - 약관 https://talkverse.uk/terms/ · 개인정보처리방침 https://talkverse.uk/talkverse/hi/privacy/
 - 통합 앱에서는 공용 결제가 스토어 스트림을 듣고 이 언어 상품을 `Purchase.onPurchaseUpdates` 로 넘긴다(EMBED_GUIDE 5단계). `all_*` 의 등록·인정 방식은 uk 가 정한다.
-- **아직 잠근 기능이 없다** — 무엇을 유료로 할지 사용자 결정 대기.
+- 무료 범위 = 1단계 회화 · 문법 1~2스텝 · 언어감각 1급 + 편별 무료 표시(`tools/free_range_hi.py`), 나머지는 자물쇠 → 결제 화면(PAYWALL_SPEC). 힌디어는 시험(`_exam`) 상품이 없다.
 
 ## 2. 차별화(애플 지침 4.3 대비, `~/talkverse/STORE_DIFFERENTIATION.md`)
 

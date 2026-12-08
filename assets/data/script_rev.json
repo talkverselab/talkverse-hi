@@ -30,7 +30,7 @@
 "dialogues/R1/friends/r1_friends_a1.json": "4f26330afc99",
 "dialogues/R1/friends/r1_friends_a4.json": "fc4942cc0ab5",
 "dialogues/R1/friends/r1_friends_b1.json": "432de09f46f3",
-"dialogues/R1/friends/r1_friends_c1.json": "6daf9234fd3a",
+"dialogues/R1/friends/r1_friends_c1.json": "ba3336589ccf",
 "dialogues/R1/life/r1_life_a1.json": "705b4a35859f",
 "dialogues/R1/life/r1_life_a3.json": "6bf349656c84",
 "dialogues/R1/life/r1_life_b1.json": "9e316d5a03c6",
@@ -140,5 +140,5 @@
 "i18n/zh-Hant.json": "02c3a055aede",
 "sentences/hi_l0_sentences.json": "b4a88a9fb33e"
 },
-"rev": 19
+"rev": 20
 }
