@@ -162,7 +162,7 @@ class Dialogue {
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
     if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : _me();
-    return raw.replaceAll(RegExp(r'[{}]'), '');
+    return _speakerLabel(raw.replaceAll(RegExp(r'[{}]'), ''));
   }
 
   /// 목소리 성별 — 지금 회화는 화자 이름·성별이 정해진 이야기(A Minjun 남 · B Priya 여)라 데이터의 성별을 따른다.
@@ -307,3 +307,45 @@ class DialogueService {
 
   int count(String region) => _all.where((d) => d.region == region).length;
 }
+
+/// 말한 사람 꼬리표 — 원고는 데바나가리라서 화면 언어 글자로 바꾼다(uk 12-09 23:40). 대사 본문 속 이름은 그대로 둔다.
+/// 사람 이름은 한국어 화면이면 한글, 그 밖에는 로마자. 역할 이름(아저씨·운전기사 등)은 화면 언어로 옮긴다.
+String _speakerLabel(String hi) {
+  if (UiLang.code == 'ko' || UiLang.code == 'hi') {
+    return _speakerKo[hi] ?? _roleKo(hi) ?? hi;
+  }
+  final n = _speakerEn[hi];
+  if (n != null) return n;
+  final r = _roleKo(hi);
+  return r == null ? hi : tr(r);
+}
+
+const _speakerKo = {'प्रिया': '프리야', 'अनन्या': '아난야', 'रोहन': '로한', 'अर्जुन': '아르준'};
+const _speakerEn = {'प्रिया': 'Priya', 'अनन्या': 'Ananya', 'रोहन': 'Rohan', 'अर्जुन': 'Arjun'};
+
+/// 역할 이름 → 한국어(이 한국어가 화면 문구 번역의 열쇠). tr() 로 감싸 문구 뽑기 도구가 잡게 한다.
+String? _roleKo(String hi) => switch (hi) {
+      'आंटी' => UiLang.code == 'ko' ? '아줌마' : tr('아줌마'),
+      'मौसी' => UiLang.code == 'ko' ? '이모' : tr('이모'),
+      'मम्मी' => UiLang.code == 'ko' ? '엄마' : tr('엄마'),
+      'अंकल' => UiLang.code == 'ko' ? '아저씨' : tr('아저씨'),
+      'गार्ड अंकल' => UiLang.code == 'ko' ? '경비 아저씨' : tr('경비 아저씨'),
+      'भैया' => UiLang.code == 'ko' ? '형님' : tr('형님'),
+      'ऑटो वाला' => UiLang.code == 'ko' ? '오토릭샤 기사' : tr('오토릭샤 기사'),
+      'दूसरा ऑटो वाला' => UiLang.code == 'ko' ? '다른 오토릭샤 기사' : tr('다른 오토릭샤 기사'),
+      'ड्राइवर' => UiLang.code == 'ko' ? '운전기사' : tr('운전기사'),
+      'दुकानदार' => UiLang.code == 'ko' ? '가게 주인' : tr('가게 주인'),
+      'वेटर' => UiLang.code == 'ko' ? '종업원' : tr('종업원'),
+      'परोसने वाला' => UiLang.code == 'ko' ? '음식 나르는 사람' : tr('음식 나르는 사람'),
+      'चाय वाला' => UiLang.code == 'ko' ? '짜이 장수' : tr('짜이 장수'),
+      'चायवाले भैया' => UiLang.code == 'ko' ? '짜이 장수 형님' : tr('짜이 장수 형님'),
+      'गोलगप्पे वाला' => UiLang.code == 'ko' ? '골가파 장수' : tr('골가파 장수'),
+      'दवाई वाला' => UiLang.code == 'ko' ? '약국 주인' : tr('약국 주인'),
+      'गार्ड' => UiLang.code == 'ko' ? '경비원' : tr('경비원'),
+      'रिसेप्शन' => UiLang.code == 'ko' ? '안내 데스크' : tr('안내 데스크'),
+      'प्रोफ़ेसर' => UiLang.code == 'ko' ? '교수님' : tr('교수님'),
+      'मिस्त्री' => UiLang.code == 'ko' ? '수리 기사' : tr('수리 기사'),
+      'सर' => UiLang.code == 'ko' ? '사장님' : tr('사장님'),
+      'बिल्ली' => UiLang.code == 'ko' ? '고양이' : tr('고양이'),
+      _ => null,
+    };
