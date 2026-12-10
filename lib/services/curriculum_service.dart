@@ -457,8 +457,13 @@ class CurriculumService {
       : [for (final l in DialogueService.levels) if (DialogueService.instance.count(l) > 0) l];
 
   /// 화면 이름: 단계면 데이터의 제목(「1단계」), 옛 레벨이면 「R1 초보」.
-  String levelTitle(String key) => _stage(key) != null ? tr(_stage(key)!.title) : tr(DialogueService.levelKo[key] ?? key);
-  String levelDesc(String key) => _stage(key)?.desc ?? '';
+  String levelTitle(String key) {
+    final t = _stage(key)?.title;
+    if (t == null) return tr(DialogueService.levelKo[key] ?? key);
+    final m = RegExp(r'^(\d+)단계$').firstMatch(t); // 「1단계」 → 화면 언어의 「Stage 1」(틀 번역)
+    return m != null ? trf('{0}단계', [m[1]]) : tr(t);
+  }
+  String levelDesc(String key) => tr(_stage(key)?.desc ?? ''); // 단계 설명은 뜻풀이 묶음(content_tr/<코드>/extra.json)에서 옮김
   /// 통과 점수 — 단계 JSON 의 pass(없으면 80). 시험 판정과 화면 문구 둘 다.
   int passPercent([String? key]) => _stage(key ?? state.level)?.pass ?? kPassPercent;
 
