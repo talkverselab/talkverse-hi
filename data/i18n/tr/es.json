@@ -714,7 +714,17 @@
 "스텔라": "Stella",
 "로그인하면 이용약관에 동의하고, 개인정보처리방침에 따른 정보(이메일·이름·계정 ID) 수집에 동의하는 것으로 봅니다.": "Al iniciar sesión, aceptas los Términos de uso y la recopilación de datos (correo, nombre, ID de cuenta) según la Política de privacidad.",
 "구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 모든 언어 공통 기준입니다(2026-11-03).": "Niveles — al acumular por orden de frecuencia, el puesto donde se alcanza por primera vez el 60% · 70% · 80% marca el final de L0 · L1 · L2. Lo que queda fuera del 80% es L3. Esta proporción es el criterio común de todos los idiomas de Talkverse (2026-11-03).",
-"패턴 {0} · 예문 {1}": "{0} patrones · {1} ejemplos"
+"패턴 {0} · 예문 {1}": "{0} patrones · {1} ejemplos",
+"업데이트는 푸시할 때마다 GitHub Actions가 서명해 올린 APK입니다.\n": "Las actualizaciones son APK que GitHub Actions firma y publica con cada push.\n",
+"탭해서 변경": "Toca para cambiar",
+"지난 시험 {0}점": "Último examen: {0} puntos",
+"버전 {0} · 빌드 {1}": "Versión {0} · compilación {1}",
+"구매": "Comprar",
+"{0}줄": "{0} líneas",
+"뜻": "Significado",
+"처음 설치할 때 한 번 「출처를 알 수 없는 앱 설치」 허용이 필요합니다.": "La primera vez que instalas hay que permitir una vez «Instalar apps desconocidas».",
+"그림 {0}장 · 약 {1}MB": "{0} imágenes · unos {1} MB",
+"힌디어": "Hindi"
 },
 "t": {}
 }

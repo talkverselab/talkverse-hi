@@ -55,6 +55,7 @@ def literals(src):
                                 while src[j] != qq:
                                     j += 2 if src[j] == '\\' else 1
                             j += 1
+                        out.extend(literals(src[i + 2:j - 1]))  # 「'${tr('…')}'」처럼 식 안에 든 문구도 뽑는다
                         parts.append(buf); buf = ''; parts.append(None); i = j
                     else:
                         m = re.match(r'\$[A-Za-z_][A-Za-z0-9_]*', src[i:])

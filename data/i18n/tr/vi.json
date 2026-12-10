@@ -714,7 +714,17 @@
 "스텔라": "Stella",
 "로그인하면 이용약관에 동의하고, 개인정보처리방침에 따른 정보(이메일·이름·계정 ID) 수집에 동의하는 것으로 봅니다.": "Khi đăng nhập, bạn đồng ý với Điều khoản sử dụng và việc thu thập thông tin (email, tên, ID tài khoản) theo Chính sách quyền riêng tư.",
 "구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 모든 언어 공통 기준입니다(2026-11-03).": "Chặng — cộng dồn theo thứ tự tần suất, thứ hạng đầu tiên chạm mốc 60%·70%·80% là điểm kết thúc của L0·L1·L2. Ngoài 80% là L3. Tỷ lệ này là tiêu chí chung cho mọi ngôn ngữ của Talkverse (2026-11-03).",
-"패턴 {0} · 예문 {1}": "{0} mẫu · {1} câu ví dụ"
+"패턴 {0} · 예문 {1}": "{0} mẫu · {1} câu ví dụ",
+"업데이트는 푸시할 때마다 GitHub Actions가 서명해 올린 APK입니다.\n": "Bản cập nhật là tệp APK do GitHub Actions ký và tải lên sau mỗi lần push.\n",
+"탭해서 변경": "Chạm để đổi",
+"지난 시험 {0}점": "Bài thi trước: {0} điểm",
+"버전 {0} · 빌드 {1}": "Phiên bản {0} · Bản dựng {1}",
+"구매": "Mua",
+"{0}줄": "{0} dòng",
+"뜻": "Nghĩa",
+"처음 설치할 때 한 번 「출처를 알 수 없는 앱 설치」 허용이 필요합니다.": "Khi cài lần đầu, bạn cần cho phép một lần “Cài đặt ứng dụng không rõ nguồn gốc”.",
+"그림 {0}장 · 약 {1}MB": "{0} hình · khoảng {1} MB",
+"힌디어": "Tiếng Hindi"
 },
 "t": {}
 }

@@ -714,7 +714,17 @@
 "스텔라": "Stella",
 "로그인하면 이용약관에 동의하고, 개인정보처리방침에 따른 정보(이메일·이름·계정 ID) 수집에 동의하는 것으로 봅니다.": "By signing in, you agree to the Terms of Use and to the collection of information (email, name, account ID) under the Privacy Policy.",
 "구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 모든 언어 공통 기준입니다(2026-11-03).": "Levels — counting up in frequency order, the ranks where coverage first reaches 60%, 70%, and 80% mark the ends of L0, L1, and L2. Beyond 80% is L3. These ratios are the shared standard for all Talkverse languages (2026-11-03).",
-"패턴 {0} · 예문 {1}": "{0} patterns · {1} examples"
+"패턴 {0} · 예문 {1}": "{0} patterns · {1} examples",
+"업데이트는 푸시할 때마다 GitHub Actions가 서명해 올린 APK입니다.\n": "Updates are APKs signed and uploaded by GitHub Actions on every push.\n",
+"탭해서 변경": "Tap to change",
+"지난 시험 {0}점": "Last test: {0} points",
+"버전 {0} · 빌드 {1}": "Version {0} · Build {1}",
+"구매": "Buy",
+"{0}줄": "{0} lines",
+"뜻": "Meaning",
+"처음 설치할 때 한 번 「출처를 알 수 없는 앱 설치」 허용이 필요합니다.": "The first time you install, you need to allow “Install unknown apps” once.",
+"그림 {0}장 · 약 {1}MB": "{0} pictures · about {1} MB",
+"힌디어": "Hindi"
 },
 "t": {}
 }
