@@ -1,6 +1,36 @@
-# HANDOFF — talkverse-hi (힌디어유니버스) · 2026-11-09
+# HANDOFF — talkverse-hi (힌디어유니버스) · 2026-12-10 세션 닫음
 
-## 다음에 할 일 (2026-11-09 세션 종료)
+## 지금 상태 (2026-12-10, uk 지시로 세션 닫음 — 화면 리뷰 통과)
+
+- **uk 화면 리뷰 통과**(12-09, `~/talkverse/READY/shots/hi/REVIEW.md`·`READY/hi.md`). 마지막 컷 = 4차(빌드 50 코드), `READY/shots/hi/` 34장 + `sheet_1~3.jpg` + `README.md`.
+- **최종 빌드 51**(`082b00d`) — Zealot https://apps.talkverse.uk/Bt9EU/1194, PC `D:\OneDrive\app project\talkverse-hi\talkverse-hi-latest.apk`·`-b51.apk`, `~/talkverse/BUILD_DONE.tsv` 에 적음. 서명 SHA-1 9cc4bc93…476b 확인.
+- **서버 원고 rev 25**(`assets/data/script_rev.json` 커밋됨). 화면 문구 20개 언어 `assets/data/i18n/*.json`, 뜻풀이 20개 언어 R2 `script/hi/i18n_content/<code>.json`(3,157문장, 빈 값 없음 — 영어 3개 옛 표시 문구만 일부러 비움).
+- 작업 트리의 수정 표시는 빌드 도구 잡음뿐(analysis_options·android/gradle.properties·ios/·linux/·macos/·windows/ — 건드리지 말 것). `flutter clean` 함 → 다음 빌드 전 `flutter pub get`.
+- iOS 단독 빌드는 하지 않음(uk 가 통합 앱으로 빌드).
+
+### 12-08~10 에 바꾼 것(요약)
+- 첫 실행 = 내려받기 → 화면 언어 → 홈(`lib/embed.dart`). 처음 고른 언어의 뜻풀이를 받은 뒤 홈으로(`UiLang.set`).
+- 학습 탭 = 검수된 회화 목록, 홈 카드 = 무료 회화 첫 편. 옛 L1 스타터 5편은 화면에서 뺌.
+- 화면 문구의 힌디어·로마자 곁말·R0 표시 뺌, 영어 단수형(`trf` 의 1 episode·every month), 성과 카드 넘침.
+- 학습자 이름 빈칸: 이름 없으면 एलेक्स/알렉스/Alex(여성 스텔라), {country}·{city} = 한국·서울(화면 언어로) — `LearnerPrefs.fill`. 심사 화면에 ○○ 없음.
+- 말한 사람 꼬리표: 데바나가리 → 화면 언어 글자(프리야/Priya), 역할 이름 22개 20개 언어(`dialogue_service.dart` `_speakerLabel`).
+- 장면 설명 「A」→ you(20개 언어 42문장씩), 낱말 뜻 「나」 덮임(`UiLang.trWord`, 묶음 키 `c`), 언어감각 표기 S1~S10(기준), 이용권 혜택에서 문법 줄 뺌(강의 1개).
+- 도구: `tools/i18n/check_shift.py`(밀린 줄 찾기), `pack_content.py`(이름·나라·도시 자리는 틀로), `tools/pane_shots.py` 의 `SHOT_DISPLAY`(iPhone Duo 는 `SHOT_DISPLAY=1`), `integration_test/review_shots_test.dart`(34컷).
+
+## 다시 열면 할 일
+1. **남은 작은 것**
+   - 문장 카드·청크 검색이 아직 옛 스타터 5편 문장(DB `turns`)을 쓴다 → 검수된 회화로 바꾸기.
+   - r2_love_b2 설명의 「한 글자 차이」 표현이 정확하지 않음(원문·20개 언어).
+   - 번역 에이전트가 남긴 메모: fr·it 22번 장면의 남성형(rentré/arrivato), th 3·20번의 남성 존칭 ครับ, uz·kk 인용 명령형 반말 — 원어민 검수 때 보기.
+   - 역할 이름·나라/도시·혜택 문구 20개 언어는 Claude 가 직접 씀(원어민 검수 없음).
+   - 동사 활용 메뉴는 자료가 없어 숨김.
+2. **사용자 결정 대기**: `talkverse-hindi` 저장소 삭제 — `gh repo delete talkverselab/talkverse-hindi --yes` 가 403(토큰에 `delete_repo` 없음). 사용자가 권한 승인을 마쳤다고 하면 다시.
+3. 시뮬레이터 컷은 줄(`~/talkverse/READY/shots/wait_turn.sh hi` → 끝나면 시뮬레이터 끄고 `wait_turn.sh hi done`).
+4. 빌드 흐름: push(`[skip ci]` 없이) → CI 「Release APK」(빌드 번호 = 실행 번호) → `gh release download latest -p '*.apk' -p latest.json` → apksigner SHA-1 확인 → `~/bin/zealot-upload <apk> "힌디어유니버스" -c "…"` → PC 백업 → `BUILD_DONE.tsv` 한 줄.
+
+## 옛 기록 (2026-11-09 ~ 11-22)
+
+### 다음에 할 일 (2026-11-09 세션 종료 당시)
 
 현재(2026-11-22): 안드로이드 빌드 18(`fd5d999`, Zealot https://apps.talkverse.uk/Bt9EU/535, APK 에 회화 66편·script_rev.json 들어 있음 확인)과 iOS TestFlight 2611221548 이 같은 내용. 서버 원고 rev 1. 작업 트리의 수정 표시는 빌드 도구 잡음뿐(아래 「주의」).
 
