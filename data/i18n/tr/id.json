@@ -713,7 +713,8 @@
 "알렉스": "Alex",
 "스텔라": "Stella",
 "로그인하면 이용약관에 동의하고, 개인정보처리방침에 따른 정보(이메일·이름·계정 ID) 수집에 동의하는 것으로 봅니다.": "Dengan masuk, kamu menyetujui Ketentuan Penggunaan dan pengumpulan data (email, nama, ID akun) sesuai Kebijakan Privasi.",
-"구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 모든 언어 공통 기준입니다(2026-11-03).": "Level — diakumulasi menurut frekuensi, peringkat yang pertama kali mencapai 60%·70%·80% menjadi akhir L0·L1·L2. Di luar 80% adalah L3. Rasio ini merupakan standar bersama semua bahasa Talkverse (2026-11-03)."
+"구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 모든 언어 공통 기준입니다(2026-11-03).": "Level — diakumulasi menurut frekuensi, peringkat yang pertama kali mencapai 60%·70%·80% menjadi akhir L0·L1·L2. Di luar 80% adalah L3. Rasio ini merupakan standar bersama semua bahasa Talkverse (2026-11-03).",
+"패턴 {0} · 예문 {1}": "{0} pola · {1} contoh kalimat"
 },
 "t": {}
 }

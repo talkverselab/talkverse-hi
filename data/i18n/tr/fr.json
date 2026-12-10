@@ -713,7 +713,8 @@
 "알렉스": "Alex",
 "스텔라": "Stella",
 "로그인하면 이용약관에 동의하고, 개인정보처리방침에 따른 정보(이메일·이름·계정 ID) 수집에 동의하는 것으로 봅니다.": "En vous connectant, vous acceptez les Conditions d'utilisation et la collecte d'informations (e-mail, nom, identifiant de compte) selon la Politique de confidentialité.",
-"구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 모든 언어 공통 기준입니다(2026-11-03).": "Paliers — en cumulant par ordre de fréquence, le rang où la couverture atteint pour la première fois 60 %, 70 % et 80 % marque la fin de L0, L1 et L2. Au-delà de 80 %, c'est L3. Ces proportions sont le critère commun à toutes les langues Talkverse (2026-11-03)."
+"구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 모든 언어 공통 기준입니다(2026-11-03).": "Paliers — en cumulant par ordre de fréquence, le rang où la couverture atteint pour la première fois 60 %, 70 % et 80 % marque la fin de L0, L1 et L2. Au-delà de 80 %, c'est L3. Ces proportions sont le critère commun à toutes les langues Talkverse (2026-11-03).",
+"패턴 {0} · 예문 {1}": "{0} structures · {1} exemples"
 },
 "t": {}
 }

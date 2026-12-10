@@ -20,4 +20,4 @@ String trf(String template, List<Object?> args) {
   return s;
 }
 
-final _one = RegExp(r'(^|[^\d.,])1 (episode|turn|item|sentence|word|day|card|pattern|example|month|year|week|time|step|stage)s\b');
+final _one = RegExp(r'(^|[^\d.,])1 (episode|turn|item|sentence|word|day|card|pattern|example|month|year|week|time|step|stage|session|lesson|line|minute|hour|letter|point)s\b');
