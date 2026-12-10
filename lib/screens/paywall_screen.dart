@@ -22,7 +22,7 @@ class PaywallScreen extends StatefulWidget {
 
   static Future<void> show(BuildContext context) {
     Purchase.status.value = null;
-    if (Purchase.load.value == 'failed') Purchase.reloadProducts();
+    if (Purchase.load.value != 'ok') Purchase.reloadProducts(); // 못 받았거나 아직 시작 안 했으면(받는 중이면 그대로)
     return showModalBottomSheet(
       context: context,
       isScrollControlled: true,

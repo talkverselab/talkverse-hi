@@ -711,7 +711,9 @@
 "로한": "Rohan",
 "아르준": "Arjun",
 "알렉스": "Alex",
-"스텔라": "Stella"
+"스텔라": "Stella",
+"로그인하면 이용약관에 동의하고, 개인정보처리방침에 따른 정보(이메일·이름·계정 ID) 수집에 동의하는 것으로 봅니다.": "Accedendo accetti i Termini d'uso e la raccolta di dati (email, nome, ID account) secondo l'Informativa sulla privacy.",
+"구간 — 빈도순으로 누적해 60%·70%·80%에 처음 닿는 순위가 L0·L1·L2 의 끝. 80% 밖은 L3. 이 비율은 Talkverse 모든 언어 공통 기준입니다(2026-11-03).": "Livelli — sommando le parole in ordine di frequenza, le posizioni in cui si raggiungono per la prima volta il 60%, il 70% e l'80% segnano la fine di L0, L1 e L2. Oltre l'80% è L3. Queste percentuali sono il criterio comune a tutte le lingue di Talkverse (2026-11-03)."
 },
 "t": {}
 }

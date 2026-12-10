@@ -88,19 +88,33 @@ class Purchase {
     }
   }
 
-  /// 스토어에서 상품 정보를 다시 받는다(결제 화면의 「다시 시도」). 끝없이 기다리지 않게 15초 제한.
+  static bool _loadingNow = false;
+
+  /// 스토어에서 상품 정보를 받는다(창을 열 때·「다시 시도」). 받는 중이면 그 결과를 기다린다(겹침 방지).
+  /// 스토어 확인 + 상품 받기를 합쳐 10초 한 번(NOTICES 12-10 04:30).
   static Future<void> reloadProducts() async {
+    if (_loadingNow) return;
+    _loadingNow = true;
     load.value = 'loading';
     try {
-      if (!(isIOS || isAndroid) || !await InAppPurchase.instance.isAvailable().timeout(const Duration(seconds: 10))) {
+      if (!(isIOS || isAndroid)) {
         load.value = 'failed';
         return;
       }
-      final r = await InAppPurchase.instance.queryProductDetails({for (final x in plans) x.id}).timeout(const Duration(seconds: 15));
+      final r = await () async {
+        if (!await InAppPurchase.instance.isAvailable()) return null;
+        return InAppPurchase.instance.queryProductDetails({for (final x in plans) x.id});
+      }().timeout(const Duration(seconds: 10));
+      if (r == null) {
+        load.value = 'failed';
+        return;
+      }
       products.value = {for (final d in r.productDetails) d.id: d};
       load.value = products.value.isEmpty ? 'failed' : 'ok';
     } catch (_) {
       load.value = 'failed';
+    } finally {
+      _loadingNow = false;
     }
   }
 
