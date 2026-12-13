@@ -1,6 +1,16 @@
-# HANDOFF — talkverse-hi (힌디어유니버스) · 2026-12-10 세션 닫음(다시 연 뒤 11:10, 영어 네 곳 점검 뒤)
+# HANDOFF — talkverse-hi (힌디어유니버스) · 2026-12-13 외부 리뷰 수정·L0 지도 끝(빌드 57)
 
-## 지금 상태 (2026-12-10, uk 지시로 세션 닫음 — 화면 리뷰 통과)
+## 지금 상태 (2026-12-13, uk RELAY_from_uk_20261213 처리 끝 — 대기)
+
+- **커밋 a00368d · 빌드 57**(CI, Flutter 3.50.1·Gradle 9.3.1 첫 성공) → Zealot https://apps.talkverse.uk/Bt9EU/1388, PC 백업 `talkverse-hi-latest.apk`·`-b57.apk`, BUILD_DONE.tsv. 서명 SHA-1 9cc4bc93…476b, APK 에 REQUEST_INSTALL_PACKAGES 없음 확인. 서버 원고 **rev 29**.
+- 빌드 산출물(build·.dart_tool·ios/Pods·android/.gradle) 지움 → 다음 작업 전 `flutter pub get`.
+- 외부 리뷰(`READY/app_review_26_20261213.md`) 고친 것: 구매·복원 예외/30초, 영수증 400 만 버림, 끝난 구독 알림, 공용 이용권 합쳐 저장·계정 'all', 결제창 닫기(X)·빈 상품 숨김·해지 안내·혜택 줄·환불 문구, 이메일 로그인 「심사·테스트용」, 이용 기록 로그인 때만+로그아웃·탈퇴 때 비움(공용 usage_log), 로그인·탈퇴 20초, 탈퇴 창 구독 안내, 시작 대기 4초/8초, 뒤로 가면 소리·마이크 멈춤, 두 화면 여백(`core/display_feature_inset.dart`), 🔥 실제 연속 일수, 시험 뒤로 가기 확인(`widgets/leave_guard.dart`), 실제 버전 표시, 말하기 판정 누크타·찬드라빈두·숫자 맞춤, 3편 미만 단계 숨김(`CurriculumService.minStageDialogues`), 앱 안 업데이트·설치 권한 삭제, Gradle 9.3.1·AGP 9.1.1·Kotlin 2.4.0, 키 없으면 릴리스 빌드 멈춤.
+- **남김 4**: 기기 쪽 구독 기한 계산·안드로이드 구독 변경 값(서버 필요, ko·vi 도 남김) / 첫 실행 묻지 않고 내려받기(11-04 사용자 지시) / 글꼴 미포함(ko 와 같음) / PrivacyInfo.xcprivacy(iOS 통합 앱 = uk). **해당 없음 1**: 스토어 데이터 안전 문서(hi 에 없음).
+- **L0 동네 지도**: 장소 10·묶음 17(`assets/data/map_places.json`, `assets/data/sentences/hi_l0_bundles.json`, `lib/screens/l0_map.dart`), 서버 그림 `assets/images/map/l0_town.jpg`(병원 초록 십자 판으로 다시 받음 — 집 정면에 읽히지 않는 장식 글자 모양 있음, 문제면 이 jpg 만 지우면 코드 지도). 좁은 폰은 지도가 옆으로 넘겨짐. 옛 진도는 `l0_bundle_mig_v1` 로 한 번 옮김.
+- `extract_ui.py` 가 지도 장소 이름·묶음 제목(JSON)도 뽑음. `tools/pane_shots.py` 는 Flutter 3.50 에서 flutter drive 가 print 를 안 넘겨 시뮬레이터 기기 로그에서도 SHOT: 을 읽음. 확인 컷 테스트 `integration_test/review_fix_shots_test.dart`. 옛 시뮬레이터 F31F852B… 는 없어짐 — 지금은 TV-Duo `500B59CE…`.
+- 옛 저장소 `talkverselab/talkverse-hindi` 삭제는 여전히 사용자 승인 대기(토큰에 delete_repo 없음).
+
+## 이전 상태 (2026-12-10, uk 지시로 세션 닫음 — 화면 리뷰 통과)
 
 - **uk 화면 리뷰 통과**(12-09, `~/talkverse/READY/shots/hi/REVIEW.md`·`READY/hi.md`). 마지막 컷 = 4차(빌드 50 코드), `READY/shots/hi/` 34장 + `sheet_1~3.jpg` + `README.md`.
 - **최종 빌드 56**(Zealot 「힌디어유니버스」, BUILD_DONE.tsv 참조; PC 백업은 PC 이전 중이라 빌드 53 까지만 — NOTICES 14:05), `~/talkverse/BUILD_DONE.tsv` 에 적음. 서명 SHA-1 9cc4bc93…476b 확인.
