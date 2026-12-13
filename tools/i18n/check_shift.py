@@ -1,7 +1,7 @@
 """뜻풀이 번역 줄 밀림 검사 — 데바나가리 낱말이 자기 줄 번역에는 없고 옆 줄 번역에 있으면 밀린 것. 쓰기: python3 tools/i18n/check_shift.py [-v]"""
 import json,glob,re,sys
 DEV=re.compile(r'[ऀ-ॿ]+')
-L='en ja zh-Hant th id es pt de fr it nl ms vi fil km lo my uz kk mn'.split()
+L='en ja zh-Hant th id es pt de fr it nl ms vi fil km lo my uz kk mn zh-Hans ru tr pl hu el ar fa'.split()
 for c in L:
     out=[]
     for f in sorted(glob.glob(f'data/i18n/content_tr/{c}/c*.json')):

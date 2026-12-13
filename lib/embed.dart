@@ -131,7 +131,11 @@ class HindiUniverseApp extends StatelessWidget {
           if (onOrientation != null) WidgetsBinding.instance.addPostFrameCallback((_) => onOrientation!(mq.size.shortestSide));
           return MediaQuery(
             data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-            child: DisplayFeatureInset(child: child ?? const SizedBox.shrink()), // 두 화면 기기 좌우 시스템 여백·경첩 비키기(외부 리뷰 12-13, vi 와 같은 틀)
+            // 아랍어·페르시아어 화면은 오른쪽에서 왼쪽으로(12-13) — 대화상자·메뉴도 이 아래라 함께 바뀐다
+            child: Directionality(
+              textDirection: UiLang.isRtl(lang) ? TextDirection.rtl : TextDirection.ltr,
+              child: DisplayFeatureInset(child: child ?? const SizedBox.shrink()), // 두 화면 기기 좌우 시스템 여백·경첩 비키기(외부 리뷰 12-13, vi 와 같은 틀)
+            ),
           );
         },
         // 첫 실행 순서(uk 12-08 통일): 내용 내려받기 → 화면 언어 고르기 → 홈. 두 번째부터는 바로 홈.
