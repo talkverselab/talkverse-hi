@@ -59,6 +59,10 @@ void main() {
     final n = <String, List<int>>{};
     for (final f in Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'/R[0-4]/').hasMatch(f.path) && f.path.endsWith('.json'))) {
       final j = json.decode(f.readAsStringSync()) as Map;
+      if (j['series'] != null) { // 토크버스 필수 회화는 늘 무료 — 단계별 절반 규칙 밖
+        expect(j['free'], isTrue, reason: f.path);
+        continue;
+      }
       final c = n.putIfAbsent('${j['region']}', () => [0, 0]);
       c[1]++;
       if (j['free'] == true) c[0]++;
