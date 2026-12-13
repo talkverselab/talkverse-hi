@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'core/display_feature_inset.dart';
 import 'core/embed_env.dart';
 import 'core/l10n.dart';
 import 'core/theme.dart';
@@ -13,6 +14,9 @@ import 'screens/main_screen.dart';
 import 'screens/sync_screen.dart';
 import 'screens/ui_lang_select_screen.dart';
 import 'services/achievement_service.dart';
+import 'services/audio_service.dart';
+import 'services/speech_service.dart';
+import 'services/tts_service.dart';
 import 'services/content_sync.dart';
 import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
@@ -47,7 +51,9 @@ Future<void> embedInit({bool standalone = false}) async {
   // 화면 열람 기록(환불 규정의 열람률, uk 11-28) — 실패해도 앱 동작에 영향 없음. 뒤로 갈 때 모아 둔 기록을 보낸다.
   int? build;
   try {
-    build = int.tryParse((await PackageInfo.fromPlatform().timeout(const Duration(seconds: 2))).buildNumber);
+    final info = await PackageInfo.fromPlatform().timeout(const Duration(seconds: 2));
+    build = int.tryParse(info.buildNumber);
+    appVersionLabel = '${info.version} (${info.buildNumber})'; // 프로필 「앱 버전」(옛 고정 글자 「0.1.0 · alpha」 — 외부 리뷰 12-13)
   } catch (_) {}
   UsageLog.init(lang: 'hi', token: Account.accessToken, appBuild: build);
   WidgetsBinding.instance.addObserver(_UsageFlush());
@@ -64,25 +70,39 @@ Future<void> embedInit({bool standalone = false}) async {
     Plan('all_life', 0, bundle: true),
   ]);
   // 회화 원고 서버 받기 — 켤 때마다 무조건, 그림·음성 내려받기와 따로(일본어앱 빌드 114). 15초 넘으면 앱을 열고 뒤에서 마저.
+  // 첫 화면을 오래 막지 않는다(외부 리뷰 12-13): 짧게만 기다리고, 못 끝내면 앱을 연 뒤 받는 대로 번역 묶음을 다시 읽는다.
+  final script = ScriptSync.instance.refresh();
   try {
-    await ScriptSync.instance.refresh().timeout(ScriptSync.startupWait);
-  } catch (_) {}
+    await script.timeout(ScriptSync.startupWait);
+  } catch (_) {
+    script.then((_) => UiLang.reload(), onError: (_) {});
+  }
   await UiLang.reload(); // 방금 받은 번역 묶음으로
   // 그림(장면 컷·단어 그림) 기기 내려받기: 버전이 다르면 로딩 화면에서 받고 시작(일본어앱 2026-11-04)
   final v = WidgetsBinding.instance.platformDispatcher.views.first;
   final wide = v.physicalSize.shortestSide / v.devicePixelRatio >= 600;
-  _syncFirst = await ContentSync.instance.init(large: wide);
+  // 그림 목록 확인도 시간 제한 — 넘으면 바로 앱을 열고 뒤에서 마저(외부 리뷰 12-13)
+  _syncFirst = await ContentSync.instance.init(large: wide).timeout(const Duration(seconds: 8), onTimeout: () => false);
 }
 
 class _UsageFlush with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused) UsageLog.flush();
+    if (state == AppLifecycleState.paused) {
+      UsageLog.flush();
+      // 뒤로 가면 재생 중인 소리·읽어 주기·마이크를 멈춘다(외부 리뷰 12-13)
+      AudioService.instance.stop().catchError((_) {});
+      TtsService.instance.stop().catchError((_) {});
+      SpeechService.instance.cancel().catchError((_) {});
+    }
   }
 }
 
 /// runApp 에 넘기는 위젯(통합 앱은 이 언어 화면으로). [onSwitchLanguage] 가 있으면 프로필 · 설정 맨 위에 「다른 언어 배우기」.
 /// [onOrientation] = 단독 앱이 화면 방향을 다시 계산할 때(통합 앱은 넘기지 않는다).
+/// 실제 앱 버전 표시(예 0.1.0 (56)). 못 읽으면 빈 글자.
+String appVersionLabel = '';
+
 Widget embedApp({VoidCallback? onSwitchLanguage, void Function(double shortest)? onOrientation}) {
   switchLanguage = onSwitchLanguage;
   return HindiUniverseApp(syncFirst: _syncFirst, onOrientation: onOrientation);
@@ -111,7 +131,7 @@ class HindiUniverseApp extends StatelessWidget {
           if (onOrientation != null) WidgetsBinding.instance.addPostFrameCallback((_) => onOrientation!(mq.size.shortestSide));
           return MediaQuery(
             data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.2)),
-            child: child ?? const SizedBox.shrink(),
+            child: DisplayFeatureInset(child: child ?? const SizedBox.shrink()), // 두 화면 기기 좌우 시스템 여백·경첩 비키기(외부 리뷰 12-13, vi 와 같은 틀)
           );
         },
         // 첫 실행 순서(uk 12-08 통일): 내용 내려받기 → 화면 언어 고르기 → 홈. 두 번째부터는 바로 홈.

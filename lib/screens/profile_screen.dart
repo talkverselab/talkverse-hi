@@ -3,7 +3,7 @@ import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
 import 'about_screen.dart';
-import '../embed.dart' show switchLanguage;
+import '../embed.dart' show switchLanguage, appVersionLabel;
 
 import '../core/theme.dart';
 import '../services/ko_reading.dart';
@@ -118,7 +118,7 @@ class ProfileScreen extends StatelessWidget {
           const SizedBox(height: 8),
           _SettingsGroup(items: [
             _SettingItem(icon: Icons.menu_book_outlined, title: tr('앱 소개'), subtitle: tr('절벽구간 — 이 앱이 단어를 나누는 기준'), onTap: () => openPane(context, (_) => const AboutScreen())),
-            _SettingItem(icon: Icons.info_outline, title: tr('앱 버전'), subtitle: '0.1.0 · alpha'),
+            _SettingItem(icon: Icons.info_outline, title: tr('앱 버전'), subtitle: appVersionLabel),
             _SettingItem(icon: Icons.copyright, title: tr('저작권'), subtitle: tr('힌디어유니버스 · 2026')),
             _SettingItem(icon: Icons.article_outlined, title: tr('라이선스'), subtitle: tr('오픈소스·그림 자료'), onTap: () => showLicensePage(context: context, applicationName: tr('힌디어유니버스'))),
           ]),

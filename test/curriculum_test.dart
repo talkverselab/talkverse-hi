@@ -160,12 +160,25 @@ void main() {
         };
     // 이용권이 있는 상태로 본다 — 이용권이 없으면 잠긴 단계의 편은 levelList 에서 빠진다(2026-12-03, 아래 따로 시험).
     setUp(() {
+      CurriculumService.minStageDialogues = 1; // 작은 시험 자료 — 편 수로 단계를 숨기는 규칙은 아래 따로 시험
       Purchase.owned.value = {'lang_hi_life': 0};
       DialogueService.instance.setForTest([_d('a', 'life', 3), _d('b', 'love', 3), _d('c', 'travel', 3)]);
     });
     tearDown(() {
       svc.setStages(null);
       Purchase.owned.value = const {};
+      CurriculumService.minStageDialogues = 3;
+    });
+
+    test('편이 3편보다 적은 단계는 목록에서 뺀다(지금 그 단계에 있으면 남김)', () {
+      CurriculumService.minStageDialogues = 3;
+      svc.setStages(CurriculumService.parseStages(j(1))!, rev: 1);
+      final keep = svc.state.level;
+      svc.state.level = null;
+      expect(svc.levelKeys, isEmpty);
+      svc.state.level = '2';
+      expect(svc.levelKeys, ['2']);
+      svc.state.level = keep;
     });
 
     test('이용권 없음 — 잠긴 단계는 보이되 그 편은 건너뜀', () {

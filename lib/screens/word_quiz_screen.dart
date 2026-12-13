@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import '../widgets/leave_guard.dart';
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 import '../data/usage_pages.dart';
@@ -88,7 +89,7 @@ class _WordQuizScreenState extends State<WordQuizScreen> {
   @override
   Widget build(BuildContext context) {
     final qs = _qs;
-    return Scaffold(
+    return LeaveGuard(active: qs != null && _i > 0 && _i < qs.length, child: Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(title: Text(tr('퀴즈 복습'))),
       body: qs == null
@@ -98,7 +99,7 @@ class _WordQuizScreenState extends State<WordQuizScreen> {
               : _i >= qs.length
                   ? _summary(qs.length)
                   : _question(qs[_i], qs.length),
-    );
+    ));
   }
 
   Widget _summary(int n) => Center(

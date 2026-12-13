@@ -52,7 +52,7 @@ class _UsageRateTileState extends State<UsageRateTile> {
                     Padding(
                       padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
                       child: Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                        Text(trf('유료 화면의 {0}% 이상을 열람하면 환불되지 않습니다.', [v?.cutPct ?? RefundRule.defaultPct]),
+                        Text(tr('환불은 구입한 스토어의 정책에 따릅니다.'), // 앱이 환불 여부를 못 박지 않는다(외부 리뷰 12-13)
                             style: const TextStyle(fontSize: 11.5, color: AppColors.tintaLight, height: 1.4)),
                         TextButton(
                           onPressed: () => Legal.open(RefundRule.url),

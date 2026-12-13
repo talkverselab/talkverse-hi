@@ -629,7 +629,7 @@
   {
    "page": "sense/L3-1",
    "tier": "free",
-   "title": "S3 남성·여성 — अच्छा / अच्छी — 한국어에 없는 성"
+   "title": "S3 남성·여성 — अच्छा / अच्छी — 명사의 성(남성·여성)"
   },
   {
    "page": "sense/L3-ref",
@@ -714,52 +714,87 @@
   {
    "page": "l0/day1",
    "tier": "free",
-   "title": "자주 쓰는 문장 1일차"
+   "title": "자주 쓰는 문장 1 — 첫 인사"
   },
   {
    "page": "l0/day2",
    "tier": "free",
-   "title": "자주 쓰는 문장 2일차"
+   "title": "자주 쓰는 문장 2 — 짧은 질문"
   },
   {
    "page": "l0/day3",
    "tier": "free",
-   "title": "자주 쓰는 문장 3일차"
+   "title": "자주 쓰는 문장 3 — 안부 묻기"
   },
   {
    "page": "l0/day4",
    "tier": "free",
-   "title": "자주 쓰는 문장 4일차"
+   "title": "자주 쓰는 문장 4 — 자기소개"
   },
   {
    "page": "l0/day5",
    "tier": "free",
-   "title": "자주 쓰는 문장 5일차"
+   "title": "자주 쓰는 문장 5 — 집에 온 손님"
   },
   {
    "page": "l0/day6",
    "tier": "free",
-   "title": "자주 쓰는 문장 6일차"
+   "title": "자주 쓰는 문장 6 — 알아요·몰라요"
   },
   {
    "page": "l0/day7",
    "tier": "free",
-   "title": "자주 쓰는 문장 7일차"
+   "title": "자주 쓰는 문장 7 — 짧은 반응"
   },
   {
    "page": "l0/day8",
    "tier": "free",
-   "title": "자주 쓰는 문장 8일차"
+   "title": "자주 쓰는 문장 8 — 부르고 기다리기"
   },
   {
    "page": "l0/day9",
    "tier": "free",
-   "title": "자주 쓰는 문장 9일차"
+   "title": "자주 쓰는 문장 9 — 가게에서"
   },
   {
    "page": "l0/day10",
    "tier": "free",
-   "title": "자주 쓰는 문장 10일차"
+   "title": "자주 쓰는 문장 10 — 몸이 힘들 때"
+  },
+  {
+   "page": "l0/day11",
+   "tier": "free",
+   "title": "자주 쓰는 문장 11 — 식당에서"
+  },
+  {
+   "page": "l0/day12",
+   "tier": "free",
+   "title": "자주 쓰는 문장 12 — 지금 뭐 해?"
+  },
+  {
+   "page": "l0/day13",
+   "tier": "free",
+   "title": "자주 쓰는 문장 13 — 어디야?"
+  },
+  {
+   "page": "l0/day14",
+   "tier": "free",
+   "title": "자주 쓰는 문장 14 — 부탁하기"
+  },
+  {
+   "page": "l0/day15",
+   "tier": "free",
+   "title": "자주 쓰는 문장 15 — 지난 일"
+  },
+  {
+   "page": "l0/day16",
+   "tier": "free",
+   "title": "자주 쓰는 문장 16 — 나가는 길"
+  },
+  {
+   "page": "l0/day17",
+   "tier": "free",
+   "title": "자주 쓰는 문장 17 — 마음 전하기"
   },
   {
    "page": "words/cliff",

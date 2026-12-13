@@ -94,6 +94,8 @@ flutter:
     - assets/data/grammar/
     - assets/data/vocab/
     - assets/images/ipa/
+    - assets/images/map/
+    - assets/data/map_places.json
 
 flutter_launcher_icons:
   android: true

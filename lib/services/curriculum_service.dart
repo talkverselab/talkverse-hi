@@ -448,12 +448,17 @@ class CurriculumService {
     }
   }
 
+  /// 이보다 편이 적은 단계는 목록에서 뺀다(가장 작은 고르기 수 3, 외부 리뷰 12-13). 시험에서만 바꾼다.
+  static int minStageDialogues = 3;
+
   bool get hasStages => _stages != null;
   CurStage? _stage(String? key) => _stages?.where((s) => s.key == key).firstOrNull;
 
   /// 고를 수 있는 단계(또는 옛 레벨) — 편이 있는 것만, 순서대로.
   List<String> get levelKeys => _stages != null
-      ? [for (final s in _stages!) if (_levelList(s.key, all: true).isNotEmpty) s.key]
+      // 편이 가장 작은 고르기 수(3)보다 적은 단계는 찰 때까지 목록에서 뺀다 — 1편뿐인 4단계를 유료 단계로 보이지 않게(외부 리뷰 12-13).
+      // 이미 그 단계에 있는 사람은 길을 잃지 않게 그대로 보인다.
+      ? [for (final s in _stages!) if (_levelList(s.key, all: true).length >= minStageDialogues || (s.key == state.level && _levelList(s.key, all: true).isNotEmpty)) s.key]
       : [for (final l in DialogueService.levels) if (DialogueService.instance.count(l) > 0) l];
 
   /// 화면 이름: 단계면 데이터의 제목(「1단계」), 옛 레벨이면 「R1 초보」.
