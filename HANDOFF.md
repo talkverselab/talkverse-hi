@@ -1,6 +1,15 @@
-# HANDOFF — talkverse-hi (힌디어유니버스) · 2026-12-13 외부 리뷰 수정·L0 지도 끝(빌드 57)
+# HANDOFF — talkverse-hi (힌디어유니버스) · 2026-12-14 토크버스 필수 회화 5편·빌드 58
 
-## 지금 상태 (2026-12-13, uk RELAY_from_uk_20261213 처리 끝 — 대기)
+## 지금 상태 (2026-12-14, uk TV_ESSENTIAL_ROLLOUT_20261214 처리 끝 — 대기)
+
+- **커밋 b6470af · 빌드 58**(CI — 첫 시도는 Maven 429 로 실패, 다시 돌려 성공) → Zealot https://apps.talkverse.uk/Bt9EU/1452, PC 백업 `-latest`·`-b58.apk`, BUILD_DONE.tsv, 서명 9cc4bc93…476b. 서버 원고 **rev 30**. flutter clean 함 → 다음 작업 전 `flutter pub get`.
+- **토크버스 필수 회화 5편** `assets/data/dialogues/R1/{friends,life,survival}/tv_01~05.json`(R1, 14~15줄, free, `"series": "토크버스 필수 회화"`): ① 숫자 · 번호 좀 알려 줘(डबल तीन, 친구 아빠가 받음) ② 시간 읽기 · 6시 15분 전에 만나(पौने·सवा·साढ़े·डेढ़, 멈춘 시계) ③ 요일 · 내일이라더니(재단사의 कल) ④ 돈 · 망고 1킬로에 얼마예요(90루피·छुट्टे·UPI 900) ⑤ 큰 숫자 · 월세 2만 5천 루피(डेढ़ करोड़ = 150 लाख). 원고 원본 `/private/tmp/…/tv/src.py` 는 임시 — 파일이 원본.
+- **제미나이 검수 못 함**(M4 `~/chrome-gemini-hi` 9266 로그아웃 — 사용자가 그 창에서 로그인해야 함, 쿠키 복사 금지). 프롬프트는 TV_GEMINI_REVIEW_PROMPT 꼴로 써 둠(다시 만들려면 5편 파일에서). **그림 요청서는 검수 뒤로 보류**(규칙: 검수 끝난 편만). 음성 없음(GPU 차례 때).
+- 앱: `Dialogue.series`·`essential`, `DialogueService.essentials`·`listPlain`(주제 줄에서 필수 편 뺌), `dialogue_screen.dart` `_EssentialRow`(맨 위 가로 카드, 「★ 필수 N」). 편 id 는 코드에 없음 → 서버 원고 series 만 바꿔 더하고 뺌. 확인 컷 `~/talkverse/READY/shots/hi/essential_20261214/`(01 맨 위 줄 · 02 series 뺀 판), 테스트 `test/essential_series_test.dart`, `integration_test/essential_shots_test.dart`.
+- **번역 남음**(사용자 12-14 「말하기 전에는 번역하지 말 것」): 5편 제목·장면·뜻·낱말 풀이, 역할 이름 아빠·재단사·부동산 중개인. 「필수」「토크버스 필수 회화」만 vi b8ba227d 그대로(vi 화면은 el 앱 번역).
+- `tools/gemini_send.py` 답 읽기 식 = vi eadf1a5d. `tools/check_dialogues.py` 는 series 편 10~16줄 허용.
+
+## 이전 상태 (2026-12-13, uk RELAY_from_uk_20261213 처리 끝 — 대기)
 
 - **커밋 a00368d · 빌드 57**(CI, Flutter 3.50.1·Gradle 9.3.1 첫 성공) → Zealot https://apps.talkverse.uk/Bt9EU/1388, PC 백업 `talkverse-hi-latest.apk`·`-b57.apk`, BUILD_DONE.tsv. 서명 SHA-1 9cc4bc93…476b, APK 에 REQUEST_INSTALL_PACKAGES 없음 확인. 서버 원고 **rev 29**.
 - 빌드 산출물(build·.dart_tool·ios/Pods·android/.gradle) 지움 → 다음 작업 전 `flutter pub get`.
