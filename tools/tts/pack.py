@@ -5,6 +5,7 @@
   python3 tools/tts/pack.py <wav폴더> <편id>... [--upload] [--no-db]   --no-db = R2 에만 올린다(시험 비교판은 사용자가 고른 판만 D1 에 넣는다)
   환경변수 TTS_POST=<1|2|3> = 음질 후처리, TTS_ENGINE=vox 와 함께면 48kHz 로 다루고 목록 줄에 engine·post 를 적는다
 목록 = data/tts/audio_hi.json(리뷰 페이지용). 주소에는 ?v=<sha1 앞 8자리>(서버 캐시가 1년)."""
+import atexit, shutil
 import datetime, hashlib, json, os, re, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 import ttslib as L
@@ -80,7 +81,8 @@ def put(r):
 
 def main():
     UP = '--upload' in sys.argv; DB = '--no-db' not in sys.argv; a = [x for x in sys.argv[1:] if x not in ('--upload', '--no-db')]; wav, eps = a[0], a[1:]
-    tmp = tempfile.mkdtemp(); q = lambda s: "'" + s.replace("'", "''") + "'"
+    tmp = tempfile.mkdtemp(); atexit.register(shutil.rmtree, tmp, True)   # 임시 폴더를 남기지 않는다(12-13 hi 2,183개 — pl·el 과 같게, 12-21)
+    q = lambda s: "'" + s.replace("'", "''") + "'"
     mf = f'{R}/data/tts/audio_hi.json'
     for ep in eps:
         rows = []
