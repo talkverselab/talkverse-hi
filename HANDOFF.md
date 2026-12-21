@@ -2,7 +2,7 @@
 
 ## 12-21 필수 회화 tv_06~10 원고 (서버·빌드·번역·음성·그림 없음)
 - 새 5편(Fable 작성): `data/newdlg/TV/tv_06~10.json` — 가족 호칭 · आप/तुम/तू · 성 · 시제 1(कल) · 시제 2(ने 완료). 앱 에셋이 아닌 `data/newdlg` 에만 있음 — 사용자가 말하면 `assets/data/dialogues/R1/` 로 옮기고 서버 원고를 올린다(그때 usage_catalog·테스트 편 수도 같이).
-- tv_01~05 고칠 곳 메모: `data/newdlg/TV/tv_01_05_notes.md`(다시 쓰지 않음. 01~05 는 아직 Opus 판).
+- tv_01~05 도 Fable 이 다시 씀(12-21 밤 사용자 「필수회화 작성은 fable로」): `data/newdlg/TV/tv_01~05.json`. **앱 에셋·서버의 tv_01~05 는 아직 옛 Opus 판** — 사용자가 말하면 newdlg 판으로 바꿔 서버 원고를 올린다. 옛 판을 견준 메모 `tv_01_05_notes.md`.
 - 아티팩트 「힌디어 필수 회화」 https://claude.ai/artifact/CRFDxmhxsp3wF1iJz6irKi (10편, 만드는 스크립트는 세션 임시 폴더라 없어질 수 있음 — 원고에서 다시 만들면 됨).
 - 제미나이 검수 못 함(M4 힌디어 창 로그아웃). 보낼 글은 `data/review/gemini/tv_06_10_prompt_20261221.md`. hi `gemini_send.py` 는 `GEMINI_ANY=1` 로 꼴 검사를 끈다.
 - 회화 장면 그림 계획 37편: `~/talkverse/grammar-anim/anim/conv_new/plans_1221/hi.json`(uk 에 보고함).
