@@ -35,6 +35,13 @@ def cast(d):
 
 def segs(t, key, tl):
     s = t.get(key)
+    if s and any(len(x) < 2 for x in s):
+        # 12-21 옛 편(재레벨 중): segs 에 감정만 있고 본문 조각이 없다 — 문장 수가 감정 수와 같으면 문장마다, 아니면 첫 감정으로 통째
+        ems = [x[0] for x in s]
+        parts = [p for p in re.findall(r'[^।?!.]+[।?!.]*', tl) if p.strip()]
+        if len(parts) == len(ems):
+            return [[e, x.strip(), read(x)] for e, x in zip(ems, parts)]
+        return [[ems[0], tl, read(tl)]]
     if s:
         return [[e, x, read(x)] for e, x in s]
     return [[t.get('emotion') or (t.get('segs') or [[None]])[0][0], tl, read(tl)]]
