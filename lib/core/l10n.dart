@@ -2,7 +2,7 @@ import 'ui_lang.dart';
 
 export 'ui_lang.dart';
 
-/// 화면 문구 — 고른 화면 언어(UiLang, 21개)로. 번역 묶음에 없으면 한국어 그대로.
+/// 화면 문구 — 고른 화면 언어(UiLang, 29개)로. 번역 묶음에 없으면 한국어 그대로.
 /// (빌드 34까지는 앱 안 사전 세 개(English·日本語·中文)였다 — 2026-12-03 서버 원고 묶음으로 바꿈, 옛 사전은 번역 씨앗으로 data/i18n/seed/ 에.)
 String tr(String ko) => UiLang.tr(ko);
 
