@@ -100,6 +100,10 @@ class Dialogue {
   final List<DialogueTurn> turns;
   final String? art;
 
+  /// 묶음 이름(편 파일의 `series`, 서버 원고로 바꿀 수 있다) — 「토크버스 필수 회화」 편은 회화 목록 맨 위 줄에 「★ 필수」 뱃지와 함께 보인다(uk 12-14, ko 68c3d3e).
+  final String series;
+  bool get essential => series.isNotEmpty;
+
   /// 이용권 없이 열리는 편인가 — 편 파일의 `free`(tools/free_range_hi.py 가 적음: L0 전부·L1 절반·L2 이상 다섯 편씩). 값이 없으면 null(옛 자료 → 단계·레벨로 판단).
   final bool? free;
   const Dialogue({
@@ -115,6 +119,7 @@ class Dialogue {
     required this.turns,
     this.art,
     this.free,
+    this.series = '',
   });
 
   /// 새 회화 파일 한 편. 학습자 여성판이면 `speakers_f`(사랑 편 상대 = 아르준)로 바꾸고 그 화자의 성별도 뒤집는다.
@@ -140,6 +145,7 @@ class Dialogue {
       turns: ((j['turns'] as List?) ?? const []).map((t) => DialogueTurn.fromJson(t as Map<String, dynamic>, female: female)).toList(),
       art: j['art'] as String?,
       free: j['free'] as bool?,
+      series: j['series'] as String? ?? '',
     );
   }
 
@@ -300,8 +306,14 @@ class DialogueService {
   List<Dialogue> list({String? region, String? island}) =>
       _all.where((d) => (region == null || d.region == region) && (island == null || d.island == island)).toList();
 
+  /// 「토크버스 필수 회화」 편 — 편 id 순. 어떤 편인지는 서버 원고의 `series` 가 정한다(코드에 편 id 를 두지 않는다).
+  List<Dialogue> get essentials => _all.where((d) => d.essential).toList()..sort((a, b) => a.id.compareTo(b.id));
+
+  /// 주제 줄에 보일 편 — 필수 회화는 맨 위 줄에만 보이므로 뺀다.
+  List<Dialogue> listPlain({required String region, required String island}) => list(region: region, island: island).where((d) => !d.essential).toList();
+
   List<String> islandsOf(String region) {
-    final has = _all.where((d) => d.region == region).map((d) => d.island).toSet();
+    final has = _all.where((d) => d.region == region && !d.essential).map((d) => d.island).toSet();
     return islands.where(has.contains).toList();
   }
 
@@ -346,6 +358,9 @@ String? _roleKo(String hi) => switch (hi) {
       'प्रोफ़ेसर' => UiLang.code == 'ko' ? '교수님' : tr('교수님'),
       'मिस्त्री' => UiLang.code == 'ko' ? '수리 기사' : tr('수리 기사'),
       'सर' => UiLang.code == 'ko' ? '사장님' : tr('사장님'),
+      'पापा' => UiLang.code == 'ko' ? '아빠' : tr('아빠'),
+      'दर्ज़ी' => UiLang.code == 'ko' ? '재단사' : tr('재단사'),
+      'ब्रोकर' => UiLang.code == 'ko' ? '부동산 중개인' : tr('부동산 중개인'),
       'बिल्ली' => UiLang.code == 'ko' ? '고양이' : tr('고양이'),
       _ => null,
     };

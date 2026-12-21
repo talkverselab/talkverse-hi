@@ -8,6 +8,12 @@ V = json.load(open(f'{R}/data/tts/voices.json', encoding='utf-8'))
 EP = {os.path.basename(p)[:-5]: p for p in glob.glob(f'{R}/assets/data/dialogues/R*/*/*.json')}
 PAREN = re.compile(r'\([^)]*\)')
 SIL = re.compile(r'[^ऀ-ॣ०-ॿ]')
+ENGINE = os.environ.get('TTS_ENGINE', 'moss')   # vox = 문장도 2060 VoxCPM2(참고 음성 복제, 언어 칸 없음) — 12-13 tr 8e8bb89·pt 503f922 이식
+
+
+def lang():
+    """문장 작업의 언어 칸 — MOSS 는 'Hindi', VoxCPM2(TTS_ENGINE=vox)는 없음."""
+    return {} if ENGINE == 'vox' else {'language': 'Hindi'}
 
 
 def fills(P, g):
@@ -56,8 +62,8 @@ def seg_files(ep):
 
 
 def job(ep, name, voice, emo, text, out=None):
-    """조각 하나의 PC 작업(MOSS)."""
-    return {'out': out or f'hi/{ep}/{name}', 'text': text, 'language': 'Hindi', 'reference': f'out/ref_hi/{voice}_{emo}.wav'}
+    """조각 하나의 PC 작업(MOSS, TTS_ENGINE=vox 면 언어 칸 없이 VoxCPM2)."""
+    return {'out': out or f'hi/{ep}/{name}', 'text': text, **lang(), 'reference': f'out/ref_hi/{voice}_{emo}.wav'}
 
 
 def planned():

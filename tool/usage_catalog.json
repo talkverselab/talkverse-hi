@@ -1,5 +1,5 @@
 {
- "build": 39,
+ "build": 58,
  "pages": [
   {
    "page": "ep/r0_culture_a3",
@@ -157,6 +157,16 @@
    "title": "수업 중 심심해서 답장"
   },
   {
+   "page": "ep/tv_01",
+   "tier": "free",
+   "title": "숫자 외우기 · 번호 좀 알려 줘"
+  },
+  {
+   "page": "ep/tv_02",
+   "tier": "free",
+   "title": "시간 읽기 · 6시 15분 전에 만나"
+  },
+  {
    "page": "ep/r1_life_a1",
    "tier": "free",
    "title": "내일 씻을게"
@@ -175,6 +185,16 @@
    "page": "ep/r1_life_c1",
    "tier": "pro",
    "title": "달걀 아니고 몽둥이?"
+  },
+  {
+   "page": "ep/tv_03",
+   "tier": "free",
+   "title": "요일 · 내일이라더니"
+  },
+  {
+   "page": "ep/tv_05",
+   "tier": "free",
+   "title": "큰 숫자 · 월세 2만 5천 루피"
   },
   {
    "page": "ep/r1_love_a1",
@@ -210,6 +230,11 @@
    "page": "ep/r1_survival_s3",
    "tier": "free",
    "title": "우산 밑으로"
+  },
+  {
+   "page": "ep/tv_04",
+   "tier": "free",
+   "title": "돈 · 망고 1킬로에 얼마예요"
   },
   {
    "page": "ep/r1_travel_a5",

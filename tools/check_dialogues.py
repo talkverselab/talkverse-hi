@@ -28,7 +28,7 @@ def check(path, fix):
         if k not in d: err.append(f'칸 없음 {k}')
     if err: return d, err, warn
     r, turns = d['region'], d['turns']
-    lo, hi = TURNS[r]
+    lo, hi = (10, 16) if d.get('series') else TURNS[r]  # 토크버스 필수 회화(tv_*)는 편당 14줄 안팎(uk 12-14)
     if not lo <= len(turns) <= hi: err.append(f'턴 수 {len(turns)} (기준 {lo}~{hi})')
     if d['twist_type'] not in TYPES: err.append('twist_type')
     if not 1 <= d['twist'] <= len(turns): err.append('twist 턴 번호')
@@ -49,7 +49,8 @@ def check(path, fix):
         if not DEV.search(tl): err.append(f'{n} 데바나가리 없음')
         w = wc(tl)
         chat = d['kind'] == 'chat'
-        if w > b or (w < (1 if chat else a) and i != d['twist'] and i != len(turns)):
+        if d.get('series') and w <= 12: pass  # 필수 회화는 숫자를 부르는 짧은 줄이 많다
+        elif w > b or (w < (1 if chat else a) and i != d['twist'] and i != len(turns)):
             (warn if chat or w == a - 1 or (d.get('checked') or d.get('reviewed')) else err).append(f'{n} 단어 수 {w} (기준 {a}~{b})')  # 검수 끝난 편은 Grok 대사 그대로라 경고만
         if t.get('speaker') == prev: warn.append(f'{n} 같은 화자 연속')
         prev = t.get('speaker')

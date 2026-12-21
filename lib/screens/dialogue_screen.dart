@@ -62,22 +62,99 @@ class _DialogueHomeScreenState extends State<DialogueHomeScreen> {
           : ListView(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottomInset(context)),
               children: [
+                const _EssentialRow(),
                 const _TodayCut(),
                 const SizedBox(height: 10),
                 for (final lv in svc.regions)
-                  if (svc.count(lv) > 0) ...[
+                  if (svc.islandsOf(lv).isNotEmpty) ...[
                     _LevelHeader(lv: lv, count: svc.count(lv)),
                     for (final isl in svc.islandsOf(lv))
                       _IslandRow(
                         lv: lv,
                         island: isl,
-                        count: svc.list(region: lv, island: isl).length,
+                        count: svc.listPlain(region: lv, island: isl).length,
                         onTap: () => openPane(context, (_) => DialogueListScreen(region: lv, island: isl)),
                       ),
                     const SizedBox(height: 10),
                   ],
               ],
             ),
+    );
+  }
+}
+
+/// 회화 목록 맨 위 줄 「⭐ 토크버스 필수 회화」 — 서버 원고에 `series` 가 있는 편만, 가로로 넘기는 카드(「★ 필수 N」 뱃지).
+/// 편을 더하거나 빼는 것은 서버 원고만 바꾸면 된다(빌드 없이).
+class _EssentialRow extends StatelessWidget {
+  const _EssentialRow();
+
+  static const badge = Color(0xFFC44536);
+
+  @override
+  Widget build(BuildContext context) {
+    final eps = DialogueService.instance.essentials;
+    if (eps.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 2, 4, 8),
+          child: Row(children: [
+            Flexible(child: Text('⭐  ${tr('토크버스 필수 회화')}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.sumi))),
+            const SizedBox(width: 8),
+            Text(trf('{0}편', [eps.length]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+          ]),
+        ),
+        SizedBox(
+          height: 128,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: eps.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 10),
+            itemBuilder: (context, i) => _EssentialCard(d: eps[i], no: i + 1),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _EssentialCard extends StatelessWidget {
+  final Dialogue d;
+  final int no;
+  const _EssentialCard({required this.d, required this.no});
+
+  @override
+  Widget build(BuildContext context) {
+    final open = Entitlement.dialogueOpen(d);
+    return SizedBox(
+      width: 168,
+      child: Material(
+        color: AppColors.washi,
+        shape: RoundedRectangleBorder(side: const BorderSide(color: AppColors.line), borderRadius: BorderRadius.circular(14)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => open ? openPane(context, (_) => DialogueScreen(dialogue: d)) : Entitlement.showPaywall(context),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(color: _EssentialRow.badge, borderRadius: BorderRadius.circular(10)),
+                  child: Text('★ ${tr('필수')} $no', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
+                ),
+                const Spacer(),
+                if (!open) const LockMark() else Text(d.emoji, style: const TextStyle(fontSize: 20)),
+              ]),
+              const SizedBox(height: 8),
+              Text(tr(d.title), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, height: 1.25, fontWeight: FontWeight.w800, color: AppColors.sumi)),
+              const Spacer(),
+              Text(trf('{0}턴', [d.turns.length]), style: const TextStyle(fontSize: 11, color: AppColors.muted)),
+            ]),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -167,7 +244,7 @@ class DialogueListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final list = DialogueService.instance.list(region: region, island: island);
+    final list = DialogueService.instance.listPlain(region: region, island: island);
     return Scaffold(
       backgroundColor: AppColors.washi,
       appBar: AppBar(
