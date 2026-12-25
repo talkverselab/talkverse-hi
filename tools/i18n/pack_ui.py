@@ -12,6 +12,8 @@ import json
 import re
 from pathlib import Path
 
+from pack_content import HAN as HAN_ALL, PH as PH_ALL, name_template, ph_key
+
 ROOT = Path(__file__).resolve().parents[2]
 HAN = re.compile('[가-힣]')
 PH = re.compile(r'\{\d+\}')
@@ -33,6 +35,12 @@ def main():
                 bad += 1; continue
             t.append([k, v])
         t.sort(key=lambda x: -len(PH.sub('', x[0])))
+        # 이름이 든 학습 문장의 틀도 화면 문구 묶음에 함께 싣는다 — 빌드 59 까지의 앱은 화면 문구 → 영어 뜻풀이 → 고른 언어 차례로 틀을 맞춰,
+        # 여기에 없으면 이 문장들이 영어로 나온다(12-26). 화면 문구 틀 뒤에 둔다.
+        for f in sorted((ROOT / 'data/i18n/content_tr' / code).glob('*.json')):
+            for ko, v in json.loads(f.read_text(encoding='utf-8')).items():
+                tpl = name_template(ko, v) if v and ko not in S else None
+                if tpl and not HAN_ALL.search(PH_ALL.sub('', v)) and sorted(map(ph_key, PH_ALL.findall(ko))) == sorted(map(ph_key, PH_ALL.findall(v))): t.append(tpl)
         han = sum(1 for k, v in d.get('s', {}).items() if k in S and v and HAN.search(v))
         (out_dir / f'{code}.json').write_text(json.dumps({'s': s, 't': t}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
         print(f'{code}: 문장 {len(s)}/{len(S)} · 틀 {len(t)}/{len(T)} · 뺀 틀 {bad} · 한글 남아 뺀 문장 {han}')

@@ -19,7 +19,7 @@ HAN = re.compile('[가-힣ㄱ-ㅎㅏ-ㅣ]')
 PH = re.compile(r'\{[^{}]*\}')
 
 # 단어표에서는 없어졌지만 이미 깔린 앱(빌드 59 까지)의 단어장이 쓰는 뜻 — 빼면 그 앱에서 틀린 번역이 나온다
-SHIPPED_WORDS = {'나'}
+SHIPPED_WORDS = {'나', '우주', '농장·양식', '선생님·머리', '해야 하다', '주장', '안녕', '아니다', '부족', '손님', '네·응', '통치·비밀', '~해야 한다', '마지막의'}
 
 
 def ph_key(x):
@@ -27,11 +27,22 @@ def ph_key(x):
     return '|' + x.rsplit('|', 1)[1] if '|' in x else x
 
 
+def name_template(ko, tr):
+    """이름·나라·도시 자리({name} 등)가 든 문장 → [한국어 틀, 번역 틀]({0}). 없으면 None. pack_ui.py 도 쓴다."""
+    named = list(dict.fromkeys(re.findall(r'\{(?:name|country|city)\}', ko)))
+    if not named: return None
+    for i, n in enumerate(named):
+        ko, tr = ko.replace(n, '{%d}' % i), tr.replace(n, '{%d}' % i)
+    return [ko, tr]
+
+
 def main():
     ui = set(json.loads((ROOT / 'data/i18n/ui_src.json').read_text(encoding='utf-8'))['s'])
     import csv
     # 낱말 뜻(절벽 단어) — 화면 문구와 한국어가 같으면 묶음의 "c" 칸에 따로 싣는다(「나」= Me / I)
     words = {r['ko'] for r in csv.DictReader((ROOT / 'assets/data/freq/hi_words.csv').open(encoding='utf-8'))}
+    tw = json.loads((ROOT / 'assets/data/vocab/travel_words.json').read_text(encoding='utf-8'))
+    words |= {w['ko'] for t in tw['themes'] for x in t['sections'] for w in x['words']}
     out_dir = ROOT / 'build/i18n_content'
     out_dir.mkdir(parents=True, exist_ok=True)
     for d in sorted((ROOT / 'data/i18n/content_tr').iterdir()):
@@ -46,11 +57,9 @@ def main():
                 if not tr: empty += 1; continue
                 if HAN.search(PH.sub('', tr)): han += 1; continue
                 if sorted(map(ph_key, PH.findall(ko))) != sorted(map(ph_key, PH.findall(tr))): ph += 1; continue
-                named = list(dict.fromkeys(re.findall(r'\{(?:name|country|city)\}', ko)))
-                if named:  # 이름·나라·도시 자리는 앱이 채운 뒤에 그리므로 틀로
-                    for i, n in enumerate(named):
-                        ko, tr = ko.replace(n, '{%d}' % i), tr.replace(n, '{%d}' % i)
-                    t.append([ko, tr])
+                tpl = name_template(ko, tr)
+                if tpl:  # 이름·나라·도시 자리는 앱이 채운 뒤에 그리므로 틀로
+                    t.append(tpl)
                 else:
                     s[ko] = tr
         # 낱말 뜻 전용 번역 — 글자가 같은 화면 문구·문장 뜻(「무기」= 무기음, 「와」= 이리 와, 「토요일」= Sat)과 섞이지 않게 따로 둔다(12-26).

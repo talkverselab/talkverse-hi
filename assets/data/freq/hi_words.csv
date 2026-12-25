@@ -403,7 +403,7 @@ rank,word,reading,ko,en,pos,level,picturable
 409,ख़बर,카바르,소식,news,noun,R5,Y
 410,हिस्सा,힛사,부분,part,noun,R5,N
 411,जल्द,잘드,곧·빨리,soon,adv,R5,N
-412,कॉल,콜,전화,phone call,noun,R5,Y
+412,कॉल,콜,통화,phone call,noun,R5,Y
 414,हथियार,하티야르,무기,weapon,noun,R5,Y
 415,लाइन,라인,줄,line,noun,R5,Y
 416,पृथ्वी,프리트위,지구,Earth,noun,R5,Y
@@ -812,7 +812,7 @@ rank,word,reading,ko,en,pos,level,picturable
 845,पहुँचाना,파훈차나,데려다주다·전달하다,deliver,verb,R5,N
 846,राक्षस,락샤스,악마·괴물,demon,noun,R5,Y
 847,सज़ा,사자,벌,punishment,noun,R5,N
-848,असल,아살,실제,real,adj,R5,N
+848,असल,아살,실제의,real,adj,R5,N
 849,असंभव,아삼바브,불가능한,impossible,adj,R5,N
 850,एहसास,에흐사스,느낌·깨달음,realization,noun,R5,N
 851,तकनीक,타크니크,기술,technique,noun,R5,N
@@ -1006,7 +1006,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1052,स्थानीय,스타니야,지역의,local,adj,R5,N
 1053,स्मृति,스므리티,기억,memory,noun,R5,N
 1054,शॉट,쇼트,발사·샷,shot,noun,R5,N
-1055,जोखिम,조킴,위험,risk,noun,R5,N
+1055,जोखिम,조킴,위험(부담),risk,noun,R5,N
 1056,बिक्री,비크리,판매,sale,noun,R5,N
 1057,आकार,아카르,크기·모양,size; shape,noun,R5,N
 1058,प्रमुख,프라무크,주요한,chief,adj,R5,N
@@ -1258,7 +1258,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1322,पर्यावरण,파르야와란,환경,environment,noun,R5,N
 1324,ठंड,탄드,추위,cold,noun,R5,Y
 1325,बिल्ली,빌리,고양이,cat,noun,R5,Y
-1326,अंतरिक्ष,안타리크시,우주,space,noun,R5,Y
+1326,अंतरिक्ष,안타리크시,우주(공간),space,noun,R5,Y
 1327,ऑफ़िस,오피스,사무실,office,noun,R5,Y
 1328,जर्मन,자르만,독일의,German,adj,R5,N
 1329,यक़ीनन,야키난,확실히,surely,adv,R5,N
@@ -1423,7 +1423,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1498,मीडिया,미디야,미디어,media,noun,R5,N
 1501,राज,라즈,통치·지배,rule,noun,R5,N
 1502,वचन,와찬,약속·말씀,promise,noun,R5,N
-1503,अधिकांश,아디칸시,대부분,most,adj,R5,N
+1503,अधिकांश,아디칸시,대부분의,most,adj,R5,N
 1505,चिकित्सक,치키트사크,의사,doctor,noun,R5,Y
 1506,धातु,다투,금속,metal,noun,R5,Y
 1507,भैया,바이야,형·오빠,big brother,noun,R5,Y
@@ -1467,7 +1467,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1548,अभाव,아바우,부족(모자람),lack,noun,R5,N
 1552,नौ,나우,아홉,nine,num,R5,Y
 1553,तलाक़,탈라크,이혼,divorce,noun,R5,N
-1554,दिलचस्प,딜차스프,재미있는,interesting,adj,R5,N
+1554,दिलचस्प,딜차스프,흥미로운,interesting,adj,R5,N
 1555,द्वार,드와르,문,door,noun,R5,Y
 1556,पुताई,푸타이,칠하기,whitewashing,noun,R5,Y
 1557,तैरना,테르나,헤엄치다,swim,verb,R5,Y
@@ -1507,7 +1507,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1594,झुकना,주크나,숙이다,to bend,verb,R5,N
 1595,नोट,노트,지폐·메모,note,noun,R5,N
 1596,नाक,나크,코,nose,noun,R5,N
-1597,सूचित,수치트,알려진,informed,adj,R5,N
+1597,सूचित,수치트,통지받은,informed,adj,R5,N
 1598,लॉन्च,론치,출시,launch,noun,R5,N
 1599,बोझ,보즈,짐,burden,noun,R5,N
 1600,बोर्ड,보르드,판·위원회,board,noun,R5,N
@@ -1592,7 +1592,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1687,सिफ़ारिश,시파리슈,추천,recommendation,noun,R5,N
 1688,जुनून,주눈,열정,passion,noun,R5,N
 1689,झगड़ा,자그라,싸움,fight,noun,R5,N
-1690,माल,말,물건,goods,noun,R5,N
+1690,माल,말,물건·상품,goods,noun,R5,N
 1691,मीटिंग,미팅,회의,meeting,noun,R5,N
 1692,चमक,차마크,빛남,shine,noun,R5,N
 1693,हिलाना,힐라나,흔들다,to shake,verb,R5,N
@@ -1649,7 +1649,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1750,सिंहासन,싱하산,왕좌,throne,noun,R5,N
 1752,खनिक,카니크,광부,miner,noun,R5,N
 1756,प्रथम,프라탐,첫째의,first,adj,R5,N
-1757,फ़ार्म,파름,농장·양식,farm,noun,R5,N
+1757,फ़ार्म,파름,농장,farm,noun,R5,N
 1758,सर्वश्रेष्ठ,사르와슈레슈트,최고의,best,adj,R5,N
 1759,क्रूर,크루르,잔인한,cruel,adj,R5,N
 1760,निवास,니와스,거주,residence,noun,R5,N
@@ -1757,7 +1757,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1872,प्रभावी,프라바위,효과적인,effective,adj,R5,N
 1873,क़ैदी,캐디,죄수,prisoner,noun,R5,N
 1874,भय,바이,두려움,fear,noun,R5,N
-1875,ब्रह्मांड,브라흐만드,우주,universe,noun,R5,N
+1875,ब्रह्मांड,브라흐만드,우주(전체),universe,noun,R5,N
 1876,दाढ़ी,다리,턱수염,beard,noun,R5,N
 1877,भयभीत,바이비트,겁먹은,frightened,adj,R5,N
 1878,दरार,다라르,틈,crack,noun,R5,N

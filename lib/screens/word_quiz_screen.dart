@@ -116,7 +116,7 @@ class _WordQuizScreenState extends State<WordQuizScreen> {
               for (final w in _missed)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: Text('${w.tx}  ${w.rd.isEmpty ? '' : '${w.rd} · '}${w.ko}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.sumi)),
+                  child: Text('${w.tx}  ${UiLang.show(w.rd).isEmpty ? '' : '${UiLang.show(w.rd)} · '}${UiLang.trWord(w.ko)}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.sumi)),
                 ),
             ],
             const SizedBox(height: 16),
@@ -136,7 +136,7 @@ class _WordQuizScreenState extends State<WordQuizScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text('${tr(q.toHindi ? '힌디어' : '뜻')} · ${_i + 1} / $n', style: const TextStyle(fontSize: 12, color: AppColors.sumiLight)),
         const SizedBox(height: 14),
-        Text(q.toHindi ? w.ko : w.tx, key: const ValueKey('wq-stem'), style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: AppColors.sumi)),
+        Text(q.toHindi ? UiLang.trWord(w.ko) : w.tx, key: const ValueKey('wq-stem'), style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: AppColors.sumi)),
         if (!q.toHindi && _picked != null && w.rd.isNotEmpty) Text(w.rd, style: const TextStyle(fontSize: 13, color: AppColors.ai, fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
         Text(tr(q.toHindi ? '힌디어로 맞는 것을 고르세요.' : '뜻으로 맞는 것을 고르세요.'), style: const TextStyle(fontSize: 14, color: AppColors.sumi)),
@@ -165,7 +165,7 @@ class _WordQuizScreenState extends State<WordQuizScreen> {
                     },
               child: Row(children: [
                 SizedBox(width: 26, child: Text('${k + 1}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.sumiLight))),
-                Expanded(child: Text(q.options[k], style: TextStyle(fontSize: q.toHindi ? 20 : 16, fontWeight: FontWeight.w800, color: AppColors.sumi))),
+                Expanded(child: Text(q.toHindi ? q.options[k] : UiLang.trWord(q.options[k]), style: TextStyle(fontSize: q.toHindi ? 20 : 16, fontWeight: FontWeight.w800, color: AppColors.sumi))),
               ]),
             ),
           ),

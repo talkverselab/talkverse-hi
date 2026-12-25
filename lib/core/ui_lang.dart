@@ -126,11 +126,12 @@ class UiLang {
     }
     final s = <String, String>{};
     final c = <String, String>{};
-    final t = <(RegExp, String)>[];
+    final byOrder = <int, List<(RegExp, String)>>{};
     // 화면 문구 묶음(앱 안 + 서버 원고) → 학습 자료 뜻풀이 묶음(기기에 받아 둔 것, 고른 언어 것만)
-    final texts = <String>[];
+    // 문장(s)·낱말(c)은 나중에 읽은 것이 이기고, 이름 틀(t)은 먼저 맞는 것이 이긴다 — 틀은 화면 문구 0 → 고른 언어 1 → 영어 2 차례로 놓는다(12-26).
+    final texts = <(int, String)>[];
     try {
-      texts.add(await ScriptSync.instance.load('i18n/$lang.json'));
+      texts.add((0, await ScriptSync.instance.load('i18n/$lang.json')));
     } catch (_) {}
     // 고른 언어의 뜻풀이가 아직 없으면 영어 뜻풀이라도 — 그 위에 고른 언어 것을 얹는다
     var content = false;
@@ -138,12 +139,13 @@ class UiLang {
       try {
         final f = await _contentFile(c);
         if (f.existsSync()) {
-          texts.add(await f.readAsString());
+          texts.add((c == lang ? 1 : 2, await f.readAsString()));
           content = true;
         }
       } catch (_) {}
     }
-    for (final text in texts) {
+    for (final (order, text) in texts) {
+      final t = byOrder[order] = [];
       try {
         final j = json.decode(text) as Map<String, dynamic>;
         (j['c'] as Map<String, dynamic>? ?? const {}).forEach((k, v) {
@@ -172,7 +174,7 @@ class UiLang {
     _content = content;
     _s = s;
     _c = c;
-    _t = t;
+    _t = [for (final o in const [0, 1, 2]) ...?byOrder[o]];
     if (fetch) {
       if (lang != 'en') _fetchContent('en').ignore();
       _fetchContent(lang).ignore();
