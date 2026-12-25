@@ -46,6 +46,9 @@ class ContentSync {
   Map<String, Map<int, String>> sceneIndex = {}; // 편id → {컷 → 키(?v 포함)} — ArtService 가 네트워크 전에 본다
   String get base => _base;
 
+  /// 그림 목록을 받아 둔 적이 있는지(처음 설치가 아닌지).
+  Future<bool> get hasSavedList async => (await Prefs.getInstance()).getString(_prefScene) != null;
+
   /// 시작 때 한 번. 색인을 읽고 매니페스트를 받아 "받을 게 있는지"를 돌려준다(오프라인이면 false).
   Future<bool> init({bool large = false}) async {
     _large = large;
@@ -77,8 +80,7 @@ class ContentSync {
 
   Future<bool> _fetchManifests(Prefs prefs) async {
     try {
-      final w = await _get(wordsManifestUrl);
-      final s = await _get(sceneManifestUrl);
+      final (w, s) = await (_get(wordsManifestUrl), _get(sceneManifestUrl)).wait; // 둘을 함께
       if (w == null || s == null) return false;
       _wanted.clear();
       final wj = json.decode(w) as Map<String, dynamic>;

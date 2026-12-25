@@ -260,10 +260,13 @@ class DialogueService {
   Future<void> _load() async {
     _lastOpened = (await Prefs.getInstance()).getString(_prefLast);
     _female = LearnerPrefs.isFemale;
+    await ScriptSync.instance.init();
+    final before = ScriptSync.instance.rev;
     if (await _readR()) {
       // 서버에 더 새 원고가 있으면 뒤에서 받아 다시 읽는다(없거나 실패하면 그대로)
       ScriptSync.instance.refresh().then((changed) async {
-        if (changed && await _readR()) revision.value++;
+        if (!changed && ScriptSync.instance.rev == before) return; // 읽는 사이에 받기가 끝났을 수도 있다
+        if (await _readR()) revision.value++;
       });
       // 학습자 성별이 바뀌면 그 판으로 다시 읽는다(तुम थके हो ↔ थकी हो)
       LearnerPrefs.gender.addListener(() async {
