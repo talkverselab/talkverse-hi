@@ -19,6 +19,7 @@ import 'services/audio_service.dart';
 import 'services/speech_service.dart';
 import 'services/tts_service.dart';
 import 'services/content_sync.dart';
+import 'services/dialogue_service.dart';
 import 'services/ko_reading.dart';
 import 'services/learner_prefs.dart';
 import 'services/script_sync.dart';
@@ -92,7 +93,11 @@ Future<bool> _startupWork() async {
     try {
       if (await f.timeout(ScriptSync.startupWait)) await UiLang.reload();
     } catch (_) {
-      f.then((_) => UiLang.reload()).ignore();
+      f.then((changed) async {
+        if (!changed) return;
+        await UiLang.reload();
+        DialogueService.instance.revision.value++; // 열려 있는 회화 목록을 새 번역으로 다시 그린다
+      }).ignore();
     }
   }
 

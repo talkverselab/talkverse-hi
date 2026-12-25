@@ -33,6 +33,19 @@ void main() {
     }
   });
 
+  test('번역 묶음을 다시 읽는 동안에도 한국어가 비치지 않는다', () async {
+    SharedPreferences.setMockInitialValues({'${storePrefix}ui_lang': 'en'});
+    await UiLang.init();
+    final before = UiLang.tr('그림 준비 중');
+    expect(before, isNot(matches(RegExp('[가-힣]'))));
+    final f = UiLang.reload();
+    expect(UiLang.tr('그림 준비 중'), before);
+    await Future<void>.delayed(Duration.zero);
+    expect(UiLang.tr('그림 준비 중'), before);
+    await f;
+    expect(UiLang.tr('그림 준비 중'), before);
+  });
+
   test('고른 값이 있으면 기기 언어와 상관없이 그것을 쓴다', () async {
     SharedPreferences.setMockInitialValues({'${storePrefix}ui_lang': 'ko'});
     await UiLang.init();

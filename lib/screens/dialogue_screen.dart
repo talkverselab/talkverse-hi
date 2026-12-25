@@ -243,7 +243,9 @@ class DialogueListScreen extends StatelessWidget {
   const DialogueListScreen({super.key, required this.region, required this.island});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder<int>(valueListenable: DialogueService.instance.revision, builder: (context, _, _) => _list(context)); // 서버 원고가 늦게 와도 다시 그림
+
+  Widget _list(BuildContext context) {
     final list = DialogueService.instance.listPlain(region: region, island: island);
     return Scaffold(
       backgroundColor: AppColors.washi,

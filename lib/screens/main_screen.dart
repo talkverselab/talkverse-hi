@@ -291,6 +291,13 @@ class _TodayMissionState extends State<_TodayMission> {
   void initState() {
     super.initState();
     _load();
+    DialogueService.instance.revision.addListener(_load); // 서버 원고가 늦게 와도 새 판으로
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.revision.removeListener(_load);
+    super.dispose();
   }
 
   Future<void> _load() async {

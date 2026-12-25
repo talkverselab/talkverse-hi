@@ -44,6 +44,18 @@ class _CurriculumScreenState extends State<CurriculumScreen> {
         _picking = _st.level != null && _st.course == null;
       });
     });
+    DialogueService.instance.revision.addListener(_onRevision);
+  }
+
+  /// 서버 원고가 늦게 와도 새 판으로 다시 그림.
+  void _onRevision() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    DialogueService.instance.revision.removeListener(_onRevision);
+    super.dispose();
   }
 
   Future<void> _setLevel(String lv) async {
