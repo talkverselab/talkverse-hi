@@ -56,7 +56,9 @@ READ = {
 MEAN = {
     49: (None, 'knowledge; address'), 139: ('선생님·귀하', 'sir'), 273: (None, 'fall; have to'), 447: (None, 'shout; driving (cattle)'),
     830: (None, 'recognition; identity'), 1021: ('붙잡음·쥐는 힘', 'grip'), 1057: (None, 'size; shape'), 1453: ('달리기·경주', 'run; race'),
-    1501: ('통치·지배', 'rule')}
+    1501: ('통치·지배', 'rule'),
+    # 한국어 글자가 같은 다른 뜻 — 번역 열쇠가 섞이지 않게 가름
+    587: ('주장(팀의 대표)', None), 1208: ('주장(내세우는 말)', None), 932: ('부족(모자람)', None), 1548: ('부족(모자람)', None), 1176: ('부족(종족)', None), 1271: ('손님(고객)', None), 1432: ('손님(찾아온 사람)', None)}
 
 
 def plain(s):

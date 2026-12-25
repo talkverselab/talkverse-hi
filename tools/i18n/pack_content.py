@@ -18,6 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 HAN = re.compile('[가-힣ㄱ-ㅎㅏ-ㅣ]')
 PH = re.compile(r'\{[^{}]*\}')
 
+# 단어표에서는 없어졌지만 이미 깔린 앱(빌드 59 까지)의 단어장이 쓰는 뜻 — 빼면 그 앱에서 틀린 번역이 나온다
+SHIPPED_WORDS = {'나'}
+
 
 def ph_key(x):
     # {낱말|번호} 색칠 표시는 안의 낱말이 번역되므로 번호만 견준다
@@ -50,6 +53,14 @@ def main():
                     t.append([ko, tr])
                 else:
                     s[ko] = tr
+        # 낱말 뜻 전용 번역 — 글자가 같은 화면 문구·문장 뜻(「무기」= 무기음, 「와」= 이리 와, 「토요일」= Sat)과 섞이지 않게 따로 둔다(12-26).
+        # 앱의 UiLang.trWord 가 "c" 를 먼저 보므로 깔린 앱에도 바로 듣는다. 단어표 번역은 앞으로 모두 여기에.
+        wp = ROOT / 'data/i18n/word_tr' / f'{d.name}.json'
+        if wp.exists():
+            wt = json.loads(wp.read_text(encoding='utf-8'))
+            stray = [k for k, v in wt.items() if k not in words | SHIPPED_WORDS or not v or HAN.search(v)]
+            if stray: sys.exit(f'word_tr/{d.name}: 단어표에 없는 뜻이거나 번역이 빔 {stray}')
+            c.update(wt)
         f = out_dir / f'{d.name}.json'
         f.write_text(json.dumps({'s': s, 't': t, 'c': c}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         print(f'{d.name}: 문장 {len(s)} · 겹친 낱말 뜻 {len(c)} · 이름 틀 {len(t)} · 빈 값 {empty} · 한글 남아 뺌 {han} · 자리표 달라 뺌 {ph} · {f.stat().st_size // 1024}KB')

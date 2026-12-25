@@ -567,7 +567,7 @@ rank,word,reading,ko,en,pos,level,picturable
 584,बैठक,베타크,회의,meeting,noun,R5,Y
 585,फ़र्क,파르크,차이,difference,noun,R5,N
 586,कुत्ता,쿳타,개,dog,noun,R5,Y
-587,कप्तान,카프탄,주장,captain,noun,R5,Y
+587,कप्तान,카프탄,주장(팀의 대표),captain,noun,R5,Y
 588,प्रवेश,프라웨시,입장·들어감,entry,noun,R5,N
 589,परमाणु,파르마누,원자,atom,noun,R5,N
 590,चाची,차치,숙모(친가),aunt,noun,R5,Y
@@ -892,7 +892,7 @@ rank,word,reading,ko,en,pos,level,picturable
 929,थकना,타크나,지치다,get tired,verb,R5,Y
 930,मुद्दा,무다,문제·쟁점,issue,noun,R5,N
 931,शीर्ष,시르시,꼭대기,top,noun,R5,N
-932,कमी,카미,부족,shortage,noun,R5,N
+932,कमी,카미,부족(모자람),shortage,noun,R5,N
 933,मूल्य,물리야,가격·가치,value,noun,R5,N
 934,केंद्र,켄드르,중심,center,noun,R5,N
 935,शुरुआत,슈루아트,시작,beginning,noun,R5,N
@@ -1117,7 +1117,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1173,पेश,페시,제출된·내놓은,presented,adj,R5,N
 1174,शुद्ध,슛드,순수한,pure,adj,R5,N
 1175,तैयारी,테야리,준비,preparation,noun,R5,N
-1176,जनजाति,잔자티,부족,tribe,noun,R5,N
+1176,जनजाति,잔자티,부족(종족),tribe,noun,R5,N
 1177,फ़ोटो,포토,사진,photo,noun,R5,Y
 1178,मंज़िल,만질,목적지·층,destination,noun,R5,N
 1179,टॉवर,토와르,탑,tower,noun,R5,Y
@@ -1147,7 +1147,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1205,निवेश,니웨시,투자,investment,noun,R5,N
 1206,प्रतिक्रिया,프라티크리야,반응,reaction,noun,R5,N
 1207,खुला,쿨라,열린,open,adj,R5,Y
-1208,दावा,다와,주장,claim,noun,R5,N
+1208,दावा,다와,주장(내세우는 말),claim,noun,R5,N
 1209,सीढ़ी,시리,계단·사다리,stairs,noun,R5,Y
 1210,पीड़ित,피리트,고통받는·피해자,victim,adj,R5,N
 1211,पसंदीदा,파산디다,가장 좋아하는,favorite,adj,R5,N
@@ -1207,7 +1207,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1268,कार्रवाई,카르와이,조치,action,noun,R5,N
 1269,कला,칼라,예술,art,noun,R5,Y
 1270,विकसित,위크시트,발전된,developed,adj,R5,N
-1271,ग्राहक,그라학,손님,customer,noun,R5,Y
+1271,ग्राहक,그라학,손님(고객),customer,noun,R5,Y
 1272,पार्क,파르크,공원,park,noun,R5,Y
 1273,सफलता,사팔타,성공,success,noun,R5,N
 1274,लाइसेंस,라이센스,면허,license,noun,R5,Y
@@ -1360,7 +1360,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1429,बेल्ट,벨트,벨트,belt,noun,R5,Y
 1430,घायल,가얄,다친,injured,adj,R5,Y
 1431,कोरिया,코리야,한국,Korea,noun,R5,N
-1432,मेहमान,메흐만,손님,guest,noun,R5,Y
+1432,मेहमान,메흐만,손님(찾아온 사람),guest,noun,R5,Y
 1433,सक्रिय,사크리야,활동적인,active,adj,R5,N
 1434,गेट,게트,문·대문,gate,noun,R5,Y
 1435,लगातार,라가타르,계속,continuously,adv,R5,N
@@ -1464,7 +1464,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1545,प्रश्न,프라슌,질문,question,noun,R5,N
 1546,असफल,아사팔,실패한,failed,adj,R5,N
 1547,जून,준,6월,June,noun,R5,N
-1548,अभाव,아바우,부족,lack,noun,R5,N
+1548,अभाव,아바우,부족(모자람),lack,noun,R5,N
 1552,नौ,나우,아홉,nine,num,R5,Y
 1553,तलाक़,탈라크,이혼,divorce,noun,R5,N
 1554,दिलचस्प,딜차스프,재미있는,interesting,adj,R5,N
