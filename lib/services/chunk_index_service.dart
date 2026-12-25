@@ -45,7 +45,7 @@ class ChunkIndexService {
         t.es,
         t.rd ?? '',
         t.ko ?? '',
-        trf('회화 · {0}', [titles['${t.level}/${t.episodeId}'] ?? t.level]),
+        trf('회화 · {0}', [tr(titles['${t.level}/${t.episodeId}'] ?? t.level)]),
         EpisodeCatalog.instance.speaker(t.level, t.speaker).gender,
       ));
     }
@@ -55,7 +55,7 @@ class ChunkIndexService {
           final tl = '${ex['tl'] ?? ''}';
           if (tl.isEmpty) continue;
           _add(IndexedSentence(tl, '${ex['rd'] ?? ''}', '${ex['ko'] ?? ''}',
-              trf('문법 · {0}', [l.title]), 'female'));
+              trf('문법 · {0}', [tr(l.title)]), 'female'));
         }
       }
     }
@@ -82,7 +82,7 @@ class ChunkIndexService {
 
   static String _norm(String s) => SpeakMatch.words(s).join(' ');
 
-  static bool _hasHangul(String s) => RegExp(r'[가-힣]').hasMatch(s);
+  static bool _hasTarget(String s) => RegExp(r'[\u0900-\u097F]').hasMatch(s);
 
   String _display(String key) {
     final sf = _surface[key];
@@ -100,11 +100,12 @@ class ChunkIndexService {
   List<ChunkHit> search(String query) {
     final q = query.trim();
     if (q.isEmpty) return const [];
-    // 한글 → 뜻·독음에서 찾는다.
-    if (_hasHangul(q)) {
+    // 힌디어가 아니면 뜻·독음에서 찾는다 — 화면 언어로 보이는 뜻에서도(12-26, 전에는 한국어로만 찾아졌다).
+    if (!_hasTarget(q)) {
+      final low = q.toLowerCase();
       final hits = [
         for (final s in _all)
-          if (s.ko.contains(q) || s.rd.contains(q)) s,
+          if (s.ko.contains(q) || s.rd.contains(q) || UiLang.tr(s.ko).toLowerCase().contains(low)) s,
       ];
       return hits.isEmpty ? const [] : [ChunkHit(q, hits)];
     }

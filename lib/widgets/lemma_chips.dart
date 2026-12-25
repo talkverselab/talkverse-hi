@@ -47,6 +47,12 @@ Future<Map<String, WordRow>> wordsByKeys(AppDatabase db, Set<String> keys) async
   return out;
 }
 
+/// 칩에 쓰는 짧은 뜻 — **옮긴 뒤** 첫 뜻만. 괄호 설명 안의 쉼표에서 잘리지 않게 설명을 먼저 뗀다(12-26).
+String shortGloss(String shown) {
+  final s = shown.replaceAll(RegExp(r'\s*[(（][^)）]*[)）]'), '').trim();
+  return (s.isEmpty ? shown : s).split(RegExp(r'[,;·/、，]')).first.trim();
+}
+
 /// 문장의 내용어(레마) 칩 — 단어장에 있는 말은 누르면 단어 시트, 없는 말은 회색.
 /// 같은 기본형은 한 번만. 단어장에 없는 레마 목록은 uk 세션이 채운다(`data/review/write/missing_lemmas.csv`).
 class LemmaChips extends StatelessWidget {
@@ -101,7 +107,7 @@ class _Chip extends StatelessWidget {
           Text(label, style: TextStyle(fontSize: compact ? 12.5 : 14, fontWeight: FontWeight.w800, color: on ? AppColors.sumi : AppColors.muted)),
           if (gloss != null && gloss!.isNotEmpty) ...[
             const SizedBox(width: 5),
-            Text(gloss!.split(RegExp(r'[,;·/]')).first.trim(), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: compact ? 10 : 11, color: AppColors.sumiLight)),
+            Text(shortGloss(gloss!), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: compact ? 10 : 11, color: AppColors.sumiLight)),
           ],
         ]),
       ),

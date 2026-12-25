@@ -41,4 +41,12 @@ void main() {
       expect(RegExp(r'Text\(\s*(w|word|verb)\.(ko|meaningKo)').hasMatch(s), isFalse, reason: f);
     }
   });
+
+  test('메모·제목을 옮기지 않은 채 다른 글자에 이어 붙이지 않는다', () {
+    // '✎ ${t.note}' 는 번역 열쇠와 글자가 달라 한국어로 남는다 — '✎ ${tr(t.note)}' 로
+    final bad = RegExp(r"(Text|trf)\('[^'\n]*\$\{?[\w.]*\.(ko|title|note|scenario|subtitle)\b!?\}");
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'))) {
+      expect(bad.allMatches(f.readAsStringSync()).map((m) => m[0]), isEmpty, reason: f.path);
+    }
+  });
 }
