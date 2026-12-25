@@ -455,7 +455,6 @@ rank,word,reading,ko,en,pos,level,picturable
 460,सरकार,사르카르,정부,government,noun,R5,N
 461,स्कूल,스쿨,학교,school,noun,R5,Y
 462,पार,파르,건너편,across,noun,R5,N
-463,कमीना,카미나,나쁜 놈,scoundrel,noun,R5,N
 464,बाकी,바키,나머지,rest,adj,R5,N
 465,उडाना,우라나,날리다·폭파하다,fly (a kite),verb,R5,Y
 466,हजार,하자르,천(1000),thousand,num,R5,N
@@ -599,7 +598,6 @@ rank,word,reading,ko,en,pos,level,picturable
 612,सामना,삼나,직면,facing,noun,R5,N
 613,गिरफ्तार,기라프타르,체포된,arrested,adj,R5,Y
 614,ओम,옴,옴(성음),Om,interj,R5,N
-615,साला,살라,처남·(욕)놈,brother-in-law,noun,R5,N
 616,धीरे,디레,천천히,slowly,adv,R5,N
 617,जिंदगी,진다기,인생·삶,life,noun,R5,N
 618,बजना,바즈나,울리다,ring,verb,R5,Y
@@ -643,7 +641,6 @@ rank,word,reading,ko,en,pos,level,picturable
 657,बाजार,바자르,시장,market,noun,R5,Y
 658,जानवर,잔와르,동물,animal,noun,R5,Y
 659,गडबड,가르바르,혼란·엉망,mess,noun,R5,N
-660,कुतिया,쿠티야,암캐,female dog,noun,R5,Y
 661,बारी,바리,차례,turn,noun,R5,N
 662,गर्व,가르우,자부심,pride,noun,R5,N
 664,छात्र,차트르,학생,student,noun,R5,Y
@@ -859,7 +856,6 @@ rank,word,reading,ko,en,pos,level,picturable
 881,जुडना,주르나,연결되다,join,verb,R5,N
 882,हासिल,하실,얻은,obtained,adj,R5,N
 883,हिलना,힐나,흔들리다·움직이다,shake,verb,R5,Y
-884,पेलना,펠나,밀어넣다,shove,verb,R5,N
 885,बैग,베그,가방,bag,noun,R5,Y
 886,धन,단,재산·돈,wealth,noun,R5,Y
 887,पपी,파피,강아지,puppy,noun,R5,Y
@@ -1114,7 +1110,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1156,गर्मी,가르미,더위·여름,heat,noun,R5,Y
 1157,जनाब,자납,선생님(존칭),sir,noun,R5,N
 1158,लूट,루트,약탈,looting,noun,R5,N
-1159,मादी,마디,암컷,female,noun,R5,N
+1159,मादा,마다,암컷,female,noun,R5,N
 1160,स्थानांतरित,스타난타리트,옮겨진,transferred,adj,R5,N
 1161,वीडियो,위디요,동영상,video,noun,R5,N
 1162,फटना,파트나,터지다·찢어지다,burst,verb,R5,Y
@@ -1557,7 +1553,6 @@ rank,word,reading,ko,en,pos,level,picturable
 1626,लागू,라구,적용되는,applicable,adj,R5,N
 1627,सफाई,사파이,청소,cleaning,noun,R5,N
 1628,अभिनय,아비나이,연기,acting,noun,R5,N
-1629,बलात्कार,발라트카르,성폭행,rape,noun,R5,N
 1630,दूध,두드,우유,milk,n,R5,Y
 1631,सुविधा,수위다,편의,facility,noun,R5,N
 1632,लोड,로드,짐·적재,load,noun,R5,N
