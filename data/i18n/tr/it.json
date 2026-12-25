@@ -776,7 +776,21 @@
 "토크버스 필수 회화": "Dialoghi essenziali Talkverse",
 "아빠": "Papà",
 "재단사": "Sarto",
-"부동산 중개인": "Agente immobiliare"
+"부동산 중개인": "Agente immobiliare",
+"그림을 내려받는 중": "Download delle immagini in corso",
+"그림 내려받기": "Scarica le immagini",
+"지금 받기": "Scarica ora",
+"다시 받기": "Scarica di nuovo",
+"앱 열기": "Apri l’app",
+"그만 받고 앱 열기": "Interrompi e apri l’app",
+"그림 {0}장을 받지 못했어요.": "Impossibile scaricare {0} immagini.",
+"와이파이에서 받기를 권해요. 「나중에」를 고르면 받지 않고 앱을 엽니다.": "Si consiglia di scaricare con il Wi-Fi. Se scegli «Più tardi», l’app si apre senza scaricare.",
+"나중에 받으려면 프로필의 설정에서 「그림 내려받기」를 누르세요.": "Per scaricarle più tardi, vai in Impostazioni nel Profilo e tocca «Scarica le immagini».",
+"그림 {0}장 · 약 {1}MB — 탭하면 받기(와이파이 권장)": "{0} immagini · circa {1} MB — tocca per scaricare (meglio con il Wi-Fi)",
+"그림 목록을 받지 못했어요 — 탭하면 다시 확인": "Impossibile ottenere l’elenco delle immagini — tocca per ricontrollare",
+"그림 목록을 확인하는 중": "Controllo dell’elenco delle immagini",
+"그림을 모두 받았어요": "Tutte le immagini sono state scaricate",
+"받는 중 {0} / {1} — 탭하면 멈춤": "Download {0} / {1} — tocca per fermare"
 },
 "t": {}
 }

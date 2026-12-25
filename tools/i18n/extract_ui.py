@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+# 코드에서는 빠졌지만 이미 깔린 빌드가 쓰는 문구 — 서버 묶음은 옛 빌드도 받으므로 빼면 그 앱에 한국어가 나온다(12-25)
+SHIPPED = ['그림 준비 중', '처음 한 번만 그림을 내려받습니다. 다음부터는 바로 열립니다.', '나중에 — 앱 먼저 열기(뒤에서 계속 받음)']  # ~빌드 59
 HAN = re.compile('[가-힣]')
 
 
@@ -102,6 +104,8 @@ def main():
             t = it.get(field) if isinstance(it, dict) else None
             if isinstance(t, str) and HAN.search(t):
                 S.setdefault(t, fp.name)
+    for t in SHIPPED:
+        S.setdefault(t, '(깔린 빌드)')
     out = ROOT / 'data/i18n/ui_src.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({'s': sorted(S), 't': sorted(T)}, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')

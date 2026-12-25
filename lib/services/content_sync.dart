@@ -12,8 +12,9 @@ import '../core/prefs.dart';
 ///
 /// - 시작 때 매니페스트 둘(단어 그림 `/art/hi/manifest`, 장면 컷 `/art/hi/scene/manifest`)을 받아
 ///   기기에 맞는 크기(폰 584·512, 태블릿 1168·512)의 파일 목록을 만들고, 그 목록의 `?v=` 해시로 **그림 버전**을 계산한다.
-/// - 저장된 버전과 다르면(처음 설치 포함) 로딩 화면(`SyncScreen`)에서 바뀐 파일만 내려받는다(같은 `?v=` 는 건너뜀).
-///   「나중에」를 누르면 앱을 먼저 열고 뒤에서 계속 받는다 — 아직 없는 그림은 네트워크로 바로 보인다.
+/// - 저장된 버전과 다르면(처음 설치 포함) 내려받기 화면(`SyncScreen`)이 개수·크기를 보이고 **먼저 묻는다**(12-25) — 「지금 받기」를 눌러야
+///   바뀐 파일만 내려받는다(같은 `?v=` 는 건너뜀). 「나중에」는 정말 멈추고, 같은 그림 버전은 다시 묻지 않는다 — 프로필의 설정에서 이어 받는다.
+///   아직 없는 그림은 그 화면을 열 때 네트워크로 보인다.
 /// - 파일은 앱 지원 폴더 `art/<키>` 에 두고, 색인 `art/index.json`(키 → v) 으로 관리한다.
 /// - 그림을 그리는 쪽은 `artProvider(url)` 로 — 기기에 있으면 파일, 없으면 네트워크.
 /// - 회화·단어 DB 버전은 번들 `assets/data/version.json` 의 `db` 번호(SeedLoader 가 비교).
@@ -27,11 +28,20 @@ class SyncProgress {
 
 class ContentSync {
   ContentSync._();
-  static final ContentSync instance = ContentSync._();
+  static ContentSync instance = ContentSync._();
+
+  /// 시험용 — 목록 받기와 파일 받기를 바꿔 끼운다.
+  @visibleForTesting
+  ContentSync.forTest({required Future<String?> Function(String url) get, required Future<bool> Function(String key) fetchFile})
+      : _testGet = get,
+        _testFetch = fetchFile;
+  Future<String?> Function(String url)? _testGet;
+  Future<bool> Function(String key)? _testFetch;
 
   static const wordsManifestUrl = 'https://auth.talkverse.uk/art/hi/manifest';
   static const sceneManifestUrl = 'https://auth.talkverse.uk/art/hi/scene/manifest';
   static const _prefVersion = 'art_version_v1';
+  static const _prefLater = 'art_later_v1'; // 「나중에」를 고른 그림 버전
   static const _prefScene = 'art_scene_manifest_v1';
   static const _concurrency = 6;
 
@@ -75,12 +85,12 @@ class ContentSync {
     final need = missing > 0 && stored != _wantedVersion;
     progress.value = SyncProgress(need ? 'download' : 'done', _wanted.length - missing, _wanted.length, false);
     if (!need && stored != _wantedVersion) await prefs.setString(_prefVersion, _wantedVersion!);
-    return need;
+    return need && prefs.getString(_prefLater) != _wantedVersion; // 「나중에」를 고른 버전은 켤 때마다 다시 묻지 않는다
   }
 
   Future<bool> _fetchManifests(Prefs prefs) async {
     try {
-      final (w, s) = await (_get(wordsManifestUrl), _get(sceneManifestUrl)).wait; // 둘을 함께
+      final (w, s) = await ((_testGet ?? _get)(wordsManifestUrl), (_testGet ?? _get)(sceneManifestUrl)).wait; // 둘을 함께
       if (w == null || s == null) return false;
       _wanted.clear();
       final wj = json.decode(w) as Map<String, dynamic>;
@@ -129,10 +139,19 @@ class ContentSync {
 
   /// 모자란 파일을 내려받는다(여러 번 불러도 한 번만 돈다). 끝나면 버전을 저장.
   Future<void>? _running;
-  Future<void> download() => _running ??= _download().whenComplete(() => _running = null);
+  Future<void> download() {
+    final before = _running;
+    if (before != null && !_cancel) return before;
+    _cancel = false;
+    // 멈추는 중이면 받고 있던 몇 장이 끝난 뒤 이어 받는다
+    late final Future<void> run;
+    run = (before == null ? _download() : before.then((_) => _download())).whenComplete(() {
+      if (identical(_running, run)) _running = null;
+    });
+    return _running = run;
+  }
 
   Future<void> _download() async {
-    _cancel = false;
     final todo = _wanted.entries.where((e) => _index[e.key] != e.value).toList();
     var done = _wanted.length - todo.length;
     progress.value = SyncProgress('download', done, _wanted.length, true);
@@ -141,7 +160,7 @@ class ContentSync {
     Future<void> worker() async {
       while (q.isNotEmpty && !_cancel) {
         final e = q.removeAt(0);
-        if (await _fetchFile(e.key, e.value)) {
+        if (await (_testFetch?.call(e.key) ?? _fetchFile(e.key, e.value))) {
           _index[e.key] = e.value;
           since++;
         }
@@ -162,7 +181,18 @@ class ContentSync {
     progress.value = SyncProgress(left == 0 ? 'done' : 'download', _wanted.length - left, _wanted.length, false);
   }
 
-  void cancel() => _cancel = true;
+  void cancel() {
+    if (_running != null) _cancel = true;
+  }
+
+  /// 「나중에」 — 받고 있었으면 멈추고, 이 그림 버전은 다시 묻지 않는다.
+  Future<void> later() async {
+    cancel();
+    if (_wantedVersion != null) await (await Prefs.getInstance()).setString(_prefLater, _wantedVersion!);
+  }
+
+  /// 목록을 못 받았을 때 다시 확인(설정에서).
+  Future<void> recheck() => init(large: _large);
 
   Future<bool> _fetchFile(String key, String v) async {
     try {
@@ -176,7 +206,7 @@ class ContentSync {
         if (res.statusCode != 200) return false;
         final tmp = File('${f.path}.part');
         final sink = tmp.openWrite();
-        await res.pipe(sink);
+        await res.pipe(sink).timeout(const Duration(seconds: 90)); // 본문 받기에도 시간 제한
         await tmp.rename(f.path);
         return true;
       } finally {
@@ -226,11 +256,12 @@ class ContentSync {
     }
   }
 
-  /// 이번 버전 그림 수·대략 크기(MB) — 로딩 화면 안내용.
-  (int, int) get estimate {
-    final n = _wanted.length;
-    final cuts = _wanted.keys.where((k) => k.startsWith('scene/')).length;
-    final mb = (cuts * (_large ? 120 : 44) + (n - cuts) * 27) ~/ 1024;
+  /// 아직 받지 않은 그림 수·대략 크기(MB) — 묻는 화면·설정 안내용.
+  (int, int) get remaining {
+    final keys = [for (final e in _wanted.entries) if (_index[e.key] != e.value) e.key];
+    final n = keys.length;
+    final cuts = keys.where((k) => k.startsWith('scene/')).length;
+    final mb = ((cuts * (_large ? 120 : 44) + (n - cuts) * 27) / 1024).ceil();
     return (n, mb);
   }
 }

@@ -6,6 +6,7 @@ import 'about_screen.dart';
 import '../embed.dart' show switchLanguage, appVersionLabel;
 
 import '../core/theme.dart';
+import '../services/content_sync.dart';
 import '../services/ko_reading.dart';
 import '../services/learner_prefs.dart';
 import '../widgets/account_section.dart';
@@ -112,6 +113,24 @@ class ProfileScreen extends StatelessWidget {
                   subtitle: on ? tr('표시 — 탭하면 숨김') : tr('미표시(기본) — 힘들어도 보지 않고 익혀보세요'),
                   onTap: () => KoReadingToggleAction.toggle(context)),
             ]),
+          ),
+          const SizedBox(height: 10),
+          // 그림 내려받기 — 첫 실행에서 「나중에」를 골랐거나 멈춘 것을 이어 받는다(12-25). 누르기 전에는 받지 않는다.
+          ValueListenableBuilder<SyncProgress>(
+            valueListenable: ContentSync.instance.progress,
+            builder: (context, p, _) {
+              final sync = ContentSync.instance;
+              final (n, mb) = sync.remaining;
+              final checking = p.phase == 'idle' || p.phase == 'manifest';
+              final (String sub, VoidCallback tap) = switch (p) {
+                _ when checking => (tr('그림 목록을 확인하는 중'), () {}),
+                _ when p.phase == 'offline' => (tr('그림 목록을 받지 못했어요 — 탭하면 다시 확인'), () => sync.recheck().ignore()),
+                _ when p.running => (trf('받는 중 {0} / {1} — 탭하면 멈춤', [p.done, p.total]), () => sync.later().ignore()),
+                _ when n > 0 => (trf('그림 {0}장 · 약 {1}MB — 탭하면 받기(와이파이 권장)', [n, mb]), () => sync.download().ignore()),
+                _ => (tr('그림을 모두 받았어요'), () {}),
+              };
+              return _SettingsGroup(items: [_SettingItem(icon: Icons.download_outlined, title: tr('그림 내려받기'), subtitle: sub, onTap: tap)]);
+            },
           ),
           const SizedBox(height: 16),
           _SectionTitle(tr('정보')),
