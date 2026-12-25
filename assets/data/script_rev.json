@@ -31,7 +31,7 @@
 "dialogues/R1/friends/r1_friends_a4.json": "fc4942cc0ab5",
 "dialogues/R1/friends/r1_friends_b1.json": "432de09f46f3",
 "dialogues/R1/friends/r1_friends_c1.json": "ba3336589ccf",
-"dialogues/R1/friends/tv_01.json": "4393e45ef6fa",
+"dialogues/R1/friends/tv_01.json": "48d9be3413b4",
 "dialogues/R1/friends/tv_02.json": "2aa31bade06c",
 "dialogues/R1/friends/tv_06.json": "1d3c970c9736",
 "dialogues/R1/friends/tv_07.json": "a025be0f108c",
@@ -150,5 +150,5 @@
 "i18n/zh-Hant.json": "b7dd996c23f4",
 "sentences/hi_l0_sentences.json": "b4a88a9fb33e"
 },
-"rev": 33
+"rev": 34
 }

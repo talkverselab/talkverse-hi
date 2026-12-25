@@ -1,8 +1,13 @@
 # HANDOFF — talkverse-hi (힌디어유니버스) · 2026-12-14 토크버스 필수 회화 5편·빌드 58
 
+## 12-25 18:20 필수 회화 1편 전화번호 끝자리를 말하지 않게 — rev 34 (빌드 없음)
+- 사용자 결정(NOTICES 12-25 17:40 ②). tv_01 의 6·7·9·10턴과 장면 설명: 여덟 자리만 부르고 끝 두 자리는 프리야가 A 의 휴대폰에 직접 눌러 줌. 0~9 는 편 안에서 모두 들림. 대사 Fable, 제미나이 검수 `data/review/gemini/tv_01_number_*_20261225.txt`(9턴 「आठ नंबर」 제안만 안 받음 — नंबर 가 이 편에서 전화번호라는 뜻), 20개 언어 번역 c14(Opus 5.6).
+- 빌드 59·TestFlight 2612251805 안에는 옛 대사가 들어 있고, 앱이 서버 원고를 받으면 새 대사로 바뀜.
+- 다시 녹음할 줄 4개를 `READY/rerecord/hi.tsv` 에 더함. 되돌릴 사본 `~/talkverse/READY/backup_hi_script_rev33_20261225/`.
+
 ## 12-25 17:05 안드로이드 빌드 59 — Zealot 올림(커밋 e5ddd48), world 계정에서 재개함
 - 설치 https://apps.talkverse.uk/Bt9EU/1534 · 서명은 `tools/zealot_push.sh` 가 SHA-1 확인 뒤 올림. 폰에서 켜 본 것은 아님.
-- **다음 = 아이폰(TestFlight) 같은 커밋**: 안드로이드가 전 언어 끝난 뒤 uk 가 알리면 시작, `build_turn.sh hi …` 로 줄 서기. 그 전에는 하지 않음.
+- **아이폰도 같은 앱 내용으로 올림**: TestFlight 2612251805(18:08 업로드 성공, 애플 처리 뒤 보임). PC 백업 생략(PC 재개 전). 심사 제출 안 함. 빌드 방법 `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 IOS_BACKUP_HOST=none ~/talkverse/READY/build_turn.sh hi bash tools/ios_release.sh`.
 - 번호 주의: CI(release.yml) 실행 번호는 58 에서 멈춤 — 다음 CI 빌드도 59 가 되어 겹친다. CI 로 빌드하려면 번호를 먼저 맞출 것.
 - 남은 확인: 안드로이드 구독 바꾸기 실구매. 「힌디어 필수 회화」 아티팩트는 12-25 debug 계정에서 열리지 않음(새로 만들지 사용자 답 없음).
 - 곧 지원이 끝난다는 빌드 경고: Gradle 9.3.1→9.5.0, AGP 9.1.1→9.3.1, Kotlin 2.4.10→2.4.20 이상. 지금 빌드에는 문제 없음.
