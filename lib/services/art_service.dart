@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show debugPrint;
 import '../core/prefs.dart';
+import 'devanagari.dart';
 
 import 'content_sync.dart';
 import 'learner_prefs.dart';
@@ -76,6 +77,7 @@ class ArtService {
 
   String _base = '';
   final Map<String, String> _byWord = {}; // word → key_512
+  final Map<String, String> _byNorm = {}; // 누크타·찬드라빈두를 맞춘 글자 → key_512 (그림 목록은 옛 표기 लडकी, 단어장은 लड़की)
   final Map<int, String> _byRank = {}; // rank → key_512
   final Map<String, int> _rankByWord = {}; // word → rank
   Future<void>? _loading;
@@ -84,7 +86,7 @@ class ArtService {
   /// 단어(표제어) 또는 빈도 순위로 512px 그림 주소. 없으면 null.
   Future<String?> urlFor(String word, {int? rank}) async {
     await _ensure();
-    final key = _byWord[word] ?? (rank != null ? _byRank[rank] : null);
+    final key = _byWord[word] ?? _byNorm[Devanagari.normalize(word)] ?? (rank != null ? _byRank[rank] : null);
     if (key == null || _base.isEmpty) return null;
     return _base.endsWith('/') ? '$_base$key' : '$_base/$key';
   }
@@ -107,7 +109,7 @@ class ArtService {
 
   /// 로드 없이 즉시 조회(이미 받아 둔 경우만).
   String? urlForSync(String word, {int? rank}) {
-    final key = _byWord[word] ?? (rank != null ? _byRank[rank] : null);
+    final key = _byWord[word] ?? _byNorm[Devanagari.normalize(word)] ?? (rank != null ? _byRank[rank] : null);
     if (key == null || _base.isEmpty) return null;
     return _base.endsWith('/') ? '$_base$key' : '$_base/$key';
   }
@@ -148,6 +150,7 @@ class ArtService {
       if (base.isEmpty || items.isEmpty) return false;
       _base = base;
       _byWord.clear();
+      _byNorm.clear();
       _byRank.clear();
       _rankByWord.clear();
       for (final it in items) {
@@ -155,7 +158,10 @@ class ArtService {
         final key = m['key_512'] as String? ?? m['key_1024'] as String?;
         if (key == null) continue;
         final w = m['word'] as String?;
-        if (w != null && w.isNotEmpty) _byWord[w] = key;
+        if (w != null && w.isNotEmpty) {
+          _byWord[w] = key;
+          _byNorm.putIfAbsent(Devanagari.normalize(w), () => key);
+        }
         final r = m['rank'];
         final rank = r is int ? r : (r is String ? int.tryParse(r) : null);
         if (rank != null) {

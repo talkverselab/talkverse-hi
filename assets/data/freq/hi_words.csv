@@ -4,7 +4,7 @@ rank,word,reading,ko,en,pos,level,picturable
 3,मैं,메,나·저,I,pron,R1,N
 4,को,코,~에게·~을,to,postp,R1,N
 5,करना,카르나,하다,do,verb,R1,N
-6,वह,와흐,그·저것,that,pron,R1,N
+6,वह,워,그·저것,that,pron,R1,N
 7,यह,예,이것·이,this,pron,R1,N
 8,नहीं,나힝,아니다·않다,not,particle,R1,N
 9,होना,호나,되다·있다,be,verb,R1,N
@@ -47,7 +47,7 @@ rank,word,reading,ko,en,pos,level,picturable
 46,बात,바트,말·일,talk,noun,R3,N
 47,तरह,타라흐,방식·~처럼,way,noun,R3,N
 48,अच्छा,앗차,좋은·그래,good,adj,R3,N
-49,पता,파타,앎·주소,know,noun,R3,N
+49,पता,파타,앎·주소,knowledge; address,noun,R3,N
 50,जो,조,~하는 (관계사),who·which,pron,R3,N
 51,बहुत,바후트,매우·많이,very,adv,R3,N
 52,ही,히,바로·~만,only,particle,R3,N
@@ -82,12 +82,12 @@ rank,word,reading,ko,en,pos,level,picturable
 81,घर,가르,집,house,noun,R3,Y
 82,या,야,또는,or,conj,R3,N
 83,अभी,아비,지금 바로,right now,adv,R3,N
-84,छोडना,초르나,놓아주다·떠나다,leave,verb,R3,N
+84,छोड़ना,초르나,놓아주다·떠나다,leave,verb,R3,N
 85,चल,찰,가자·걷다(어간),go·walk,verb,R4,Y
 86,मत,마트,~하지 마,don't,particle,R4,N
-87,जरूरत,자루라트,필요,need,noun,R4,N
+87,ज़रूरत,자루라트,필요,need,noun,R4,N
 88,दिन,딘,날·낮,day,noun,R4,Y
-89,सिर्फ,시르프,단지·~만,only,adv,R4,N
+89,सिर्फ़,시르프,단지·~만,only,adv,R4,N
 90,सुनना,순나,듣다,listen,verb,R4,Y
 91,प्यार,퍄르,사랑,love,noun,R4,Y
 92,सही,사히,맞는·옳은,right,adj,R4,N
@@ -128,7 +128,7 @@ rank,word,reading,ko,en,pos,level,picturable
 127,केवल,케왈,오직·단지,only,adv,R4,N
 128,कारण,카란,이유,reason,noun,R4,N
 129,पाना,파나,얻다,get,verb,R4,N
-130,फोन,폰,전화,phone,noun,R4,Y
+130,फ़ोन,폰,전화,phone,noun,R4,Y
 131,मदद,마다드,도움,help,noun,R4,N
 132,सबसे,사브세,가장·모두에게서,most,adv,R4,N
 133,डालना,달나,넣다·붓다,pour,verb,R4,Y
@@ -137,7 +137,7 @@ rank,word,reading,ko,en,pos,level,picturable
 136,जगह,자가,장소·자리,place,noun,R4,N
 137,शायद,샤야드,아마,maybe,adv,R4,N
 138,हमेशा,하메샤,항상,always,adv,R4,N
-139,सर,사르,선생님·머리,sir,noun,R4,N
+139,सर,사르,선생님·귀하,sir,noun,R4,N
 140,बेटा,베타,아들·얘야,son,noun,R4,Y
 141,रुकना,루크나,멈추다,stop,verb,R4,Y
 142,शादी,샤디,결혼,wedding,noun,R4,Y
@@ -152,15 +152,15 @@ rank,word,reading,ko,en,pos,level,picturable
 151,वास्तव,와스타우,실제,reality,noun,R4,N
 152,कोशिश,코시시,노력,effort,noun,R4,N
 153,पसंद,파산드,좋아함·취향,liking,noun,R4,N
-154,लडकी,라르키,소녀·여자,girl,noun,R4,Y
-155,पुरुष,푸루스,남자,man,noun,R4,Y
+154,लड़की,라르키,소녀·여자,girl,noun,R4,Y
+155,पुरुष,푸루시,남자,man,noun,R4,Y
 156,दुनिया,두니야,세상,world,noun,R4,Y
-157,लडका,라르카,소년·남자,boy,noun,R4,Y
+157,लड़का,라르카,소년·남자,boy,noun,R4,Y
 158,लाना,라나,가져오다,bring,verb,R4,Y
 159,पैसा,페사,돈,money,noun,R4,Y
 160,महिला,마힐라,여자,woman,noun,R4,Y
-161,माफ,마프,용서(माफ़ करना),forgive,adj,R4,N
-162,बडा,바라,큰(남),big,adj,R4,Y
+161,माफ़,마프,용서(माफ़ करना),forgive,adj,R4,N
+162,बड़ा,바라,큰(남),big,adj,R4,Y
 163,कितना,키트나,얼마나(남),how much,adv,R4,N
 164,नया,나야,새로운(남),new,adj,R4,Y
 166,तैयार,테야르,준비된,ready,adj,R4,N
@@ -169,15 +169,15 @@ rank,word,reading,ko,en,pos,level,picturable
 169,जल्दी,잘디,빨리,quickly,adv,R4,N
 170,हाथ,하트,손,hand,noun,R4,Y
 171,जहाँ,자항,~하는 곳,where (relative),adv,R4,N
-172,खुद,쿠드,스스로,oneself,pron,R4,N
+172,ख़ुद,쿠드,스스로,oneself,pron,R4,N
 173,सारा,사라,전부,whole,adj,R4,N
 174,कल,칼,어제·내일,tomorrow·yesterday,adv,R4,N
-175,ज्यादा,쟈다,더·많이,more,adv,R4,N
+175,ज़्यादा,쟈다,더·많이,more,adv,R4,N
 176,जैसा,제사,~같은(남),like,adj,R4,N
 177,अंदर,안다르,안에,inside,adv,R4,Y
 178,बुरा,부라,나쁜(남),bad,adj,R4,N
 179,दिखाना,디카나,보여주다,show,verb,R4,Y
-180,श्री,스리,~님·씨,Mr.,noun,R4,N
+180,श्री,슈리,~님·씨,Mr.,noun,R4,N
 181,कार,카르,자동차,car,noun,R4,Y
 182,चुकना,추크나,이미 끝내다,finish,verb,R4,N
 183,बदलना,바달나,바꾸다,change,verb,R4,N
@@ -185,23 +185,23 @@ rank,word,reading,ko,en,pos,level,picturable
 185,बैठना,베트나,앉다,sit,verb,R4,Y
 186,ऊपर,우파르,위에,up,adv,R4,Y
 187,पीछे,피체,뒤에,behind,adv,R4,N
-188,थोडा,토라,조금,a little,adv,R4,N
+188,थोड़ा,토라,조금,a little,adv,R4,N
 189,ना,나,아니·~잖아,no,particle,R4,N
 190,बेहतर,베흐타르,더 나은,better,adj,R4,N
-191,पकडना,파카르나,잡다,catch,verb,R4,Y
+191,पकड़ना,파카르나,잡다,catch,verb,R4,Y
 192,द्वारा,드와라,~에 의해,by,postp,R4,N
 193,रास्ता,라스타,길,way·path,noun,R4,Y
 194,खोना,코나,잃다,lose,verb,R4,N
-195,इंतजार,인타자르,기다림,waiting,noun,R4,N
+195,इंतज़ार,인타자르,기다림,waiting,noun,R4,N
 196,विश्वास,비슈와스,믿음,trust,noun,R4,N
 197,भेजना,베즈나,보내다,send,verb,R4,Y
 198,बिना,비나,~없이,without,postp,R4,N
-199,काफी,카피,꽤·충분히,quite,adv,R4,N
+199,काफ़ी,카피,꽤·충분히,quite,adv,R4,N
 200,मिनट,미나트,분,minute,noun,R4,N
-201,चीज,치즈,물건·것,thing,noun,R4,N
+201,चीज़,치즈,물건·것,thing,noun,R4,N
 202,पहला,파흘라,첫 번째(남),first,adj,R4,N
 203,तीन,틴,셋,three,num,R4,Y
-204,खैर,케르,아무튼,anyway,interj,R4,N
+204,ख़ैर,케르,아무튼,anyway,interj,R4,N
 205,ओर,오르,쪽·방향,direction,noun,R4,N
 206,परिवार,파리와르,가족,family,noun,R4,Y
 207,कहीं,카힝,어딘가,somewhere,adv,R4,N
@@ -210,7 +210,7 @@ rank,word,reading,ko,en,pos,level,picturable
 210,दिल,딜,마음·심장,heart,noun,R4,Y
 211,पागल,파갈,미친,crazy,adj,R4,N
 212,चलो,찰로,가자,let's go,verb,R4,Y
-213,पहुंचना,파훙치나,도착하다,arrive,verb,R4,N
+213,पहुँचना,파훙치나,도착하다,arrive,verb,R4,N
 214,समस्या,사마스야,문제,problem,noun,R4,N
 215,पुलिस,풀리스,경찰,police,noun,R4,Y
 216,हे,헤,이봐·오,hey,interj,R4,N
@@ -218,14 +218,14 @@ rank,word,reading,ko,en,pos,level,picturable
 218,आगे,아게,앞으로,ahead,adv,R4,N
 219,जैसे,제세,~처럼,like,adv,R4,N
 220,सोना,소나,자다·금,sleep,verb,R4,Y
-221,यकीन,야킨,확신,belief,noun,R4,N
+221,यक़ीन,야킨,확신,belief,noun,R4,N
 222,अकेला,아켈라,혼자인(남),alone,adj,R4,Y
-223,गलत,갈라트,틀린,wrong,adj,R4,N
+223,ग़लत,갈라트,틀린,wrong,adj,R4,N
 224,इसलिए,이스리에,그래서,so,conj,R4,N
 225,बचना,바츠나,피하다·살아남다,escape,verb,R4,N
 226,पुराना,푸라나,오래된,old,adj,R4,Y
-227,बढना,바르나,늘다·자라다,grow,verb,R5,N
-228,खत्म,카탐,끝난,finished,adj,R5,N
+227,बढ़ना,바르나,늘다·자라다,grow,verb,R5,N
+228,ख़त्म,카탐,끝난,finished,adj,R5,N
 229,गोली,골리,총알·알약,bullet,noun,R5,Y
 230,बुलाना,불라나,부르다,call,verb,R5,Y
 231,महसूस,마흐수스,느낌,feeling,noun,R5,N
@@ -235,17 +235,16 @@ rank,word,reading,ko,en,pos,level,picturable
 235,बीच,비치,가운데,middle,noun,R5,N
 236,तब,타브,그때,then,adv,R5,N
 237,मानना,만나,인정하다,accept,verb,R5,N
-238,माफी,마피,용서·사과,apology,noun,R5,N
+238,माफ़ी,마피,용서·사과,apology,noun,R5,N
 239,पिछला,피칠라,지난(남),previous,adj,R5,N
 240,ध्यान,디얀,주의,attention,noun,R5,N
 241,सुन्दर,순다르,아름다운,beautiful,adj,R5,N
-242,आंख,앙크,눈,eye,noun,R5,Y
+242,आँख,앙크,눈,eye,noun,R5,Y
 243,महोदय,마호다이,선생님·귀하,sir,noun,R5,N
 244,चार,차르,넷,four,num,R5,Y
-245,खडा,카라,서 있는,standing,adj,R5,Y
+245,खड़ा,카라,서 있는,standing,adj,R5,Y
 246,पत्नी,파트니,아내,wife,noun,R5,Y
-247,मै,메,나,I,pron,R5,N
-248,दरवाजा,다르와자,문,door,noun,R5,Y
+248,दरवाज़ा,다르와자,문,door,noun,R5,Y
 249,कई,카이,여러,several,det,R5,N
 250,रोकना,로크나,막다,stop,verb,R5,N
 251,पानी,파니,물,water,noun,R5,Y
@@ -263,42 +262,42 @@ rank,word,reading,ko,en,pos,level,picturable
 263,राजा,라자,왕,king,noun,R5,Y
 264,उह,우흐,어·음,uh,interj,R5,N
 265,देर,데르,늦음,late,noun,R5,N
-266,जांच,잔츠,조사·검사,check,noun,R5,N
+266,जाँच,잔츠,조사·검사,check,noun,R5,N
 267,वाह,와흐,와,wow,interj,R5,N
 268,वादा,와다,약속,promise,noun,R5,N
 269,आग,아그,불,fire,noun,R5,Y
-270,क्षमा,크사마,용서,forgiveness,noun,R5,N
+270,क्षमा,크샤마,용서,forgiveness,noun,R5,N
 271,हैलो,헬로,여보세요·안녕,hello,interj,R5,N
 272,चिंता,친타,걱정,worry,noun,R5,Y
-273,पडना,파르나,떨어지다·해야 하다,have to,verb,R5,N
+273,पड़ना,파르나,떨어지다·해야 하다,fall; have to,verb,R5,N
 274,महान,마한,위대한,great,adj,R5,N
 275,भुगतान,부그탄,지불,payment,noun,R5,Y
-276,खुशी,쿠시,기쁨,happiness,noun,R5,Y
+276,ख़ुशी,쿠시,기쁨,happiness,noun,R5,Y
 277,योजना,요즈나,계획,plan,noun,R5,N
 278,सुरक्षित,수락시트,안전한,safe,adj,R5,N
 279,चिल्लाना,칠라나,소리치다,shout,verb,R5,Y
-280,बडी,바리,큰(여),big,adj,R5,Y
-281,तोडना,토르나,부수다·깨다,break,verb,R5,Y
+280,बड़ी,바리,큰(여),big,adj,R5,Y
+281,तोड़ना,토르나,부수다·깨다,break,verb,R5,Y
 282,अन्य,안야,다른,other,adj,R5,N
 284,बंदूक,반두크,총,gun,noun,R5,Y
 285,सुबह,수바흐,아침,morning,noun,R5,Y
 286,बहन,바한,언니·누나·여동생,sister,noun,R5,Y
 287,उठाना,우타나,들어 올리다,lift,verb,R5,Y
-288,साफ,사프,깨끗한,clean,adj,R5,Y
+288,साफ़,사프,깨끗한,clean,adj,R5,Y
 289,आह,아흐,아!,ah,interj,R5,N
 290,सम्मान,삼만,존경,respect,noun,R5,N
 291,मुश्किल,무슈킬,어려운,difficult,adj,R5,N
 292,उम्मीद,움미드,희망·기대,hope,noun,R5,N
 293,यार,야르,친구·야,buddy,noun,R5,N
-294,खुश,쿠시,기쁜,happy,adj,R5,Y
+294,ख़ुश,쿠시,기쁜,happy,adj,R5,Y
 295,जीतना,지트나,이기다,win,verb,R5,Y
 296,चेहरा,체흐라,얼굴,face,noun,R5,Y
 297,खोजना,코즈나,찾다,search,verb,R5,Y
 298,कैसा,케사,어떤(남),how,adj,R5,N
-299,गलती,갈티,실수,mistake,noun,R5,N
+299,ग़लती,갈티,실수,mistake,noun,R5,N
 300,सिर,시르,머리,head,noun,R5,Y
 301,अंत,안트,끝,end,noun,R5,N
-302,आशा,아사,희망,hope,noun,R5,N
+302,आशा,아샤,희망,hope,noun,R5,N
 303,महीना,마히나,달·월,month,noun,R5,N
 304,देश,데시,나라,country,noun,R5,N
 305,मामला,마믈라,일·사건,matter,noun,R5,N
@@ -311,52 +310,52 @@ rank,word,reading,ko,en,pos,level,picturable
 312,खोलना,콜나,열다,open,verb,R5,Y
 313,सपना,사프나,꿈,dream,noun,R5,N
 314,पापा,파파,아빠,father,noun,R5,Y
-315,आदेश,아데스,명령,order,noun,R5,N
+315,आदेश,아데시,명령,order,noun,R5,N
 316,प्रिय,프리야,사랑하는,dear,adj,R5,N
-317,तरीका,타리카,방법,way,noun,R5,N
+317,तरीक़ा,타리카,방법,way,noun,R5,N
 318,भागना,바그나,달아나다,run away,verb,R5,Y
 319,आराम,아람,휴식·편안함,rest,noun,R5,Y
-320,लडना,라르나,싸우다,fight,verb,R5,Y
+320,लड़ना,라르나,싸우다,fight,verb,R5,Y
 321,चाचा,차차,삼촌(친가),uncle,noun,R5,Y
 322,झूठ,주트,거짓말,lie,noun,R5,N
 323,प्यारा,퍄라,사랑스러운(남),lovely,adj,R5,N
 324,तस्वीर,타스위르,사진·그림,picture,noun,R5,Y
 325,मन,만,마음,mind,noun,R5,N
-326,बढिया,바리야,좋은,great,adj,R5,N
+326,बढ़िया,바리야,좋은,great,adj,R5,N
 327,पहनना,파한나,입다,wear,verb,R5,Y
 328,युद्ध,유드드,전쟁,war,noun,R5,N
 329,कहानी,카하니,이야기,story,noun,R5,Y
 330,सवाल,사왈,질문,question,noun,R5,N
-331,पढना,파르나,읽다·공부하다,read,verb,R5,Y
-332,जहाज,자하즈,배·비행기,ship,noun,R5,Y
+331,पढ़ना,파르나,읽다·공부하다,read,verb,R5,Y
+332,जहाज़,자하즈,배·비행기,ship,noun,R5,Y
 333,सामने,사므네,앞에,in front,adv,R5,Y
-334,बेवकूफ,베와쿠프,바보,fool,adj,R5,N
+334,बेवकूफ़,베와쿠프,바보,fool,adj,R5,N
 335,बेचना,베츠나,팔다,sell,verb,R5,Y
-336,आवाज,아와즈,목소리·소리,voice,noun,R5,N
-337,सुरक्षा,수락사,안전,safety,noun,R5,N
+336,आवाज़,아와즈,목소리·소리,voice,noun,R5,N
+337,सुरक्षा,수락샤,안전,safety,noun,R5,N
 338,उपयोग,우프요그,사용,use,noun,R5,N
 339,सेना,세나,군대,army,noun,R5,Y
 340,चोट,초트,다침·상처,injury,noun,R5,Y
 341,मौत,마우트,죽음,death,noun,R5,N
-342,हंसना,항스나,웃다,laugh,verb,R5,Y
+342,हँसना,한스나,웃다,laugh,verb,R5,Y
 343,दिखना,디크나,보이다,be seen,verb,R5,N
-344,लडाई,라라이,싸움,fight,noun,R5,Y
+344,लड़ाई,라라이,싸움,fight,noun,R5,Y
 345,वैसे,웨세,그렇게·그런데,anyway,adv,R5,N
 346,कंपनी,캄파니,회사,company,noun,R5,N
 347,राम,람,라마(신),Ram,noun,R5,N
-348,मजाक,마자크,농담,joke,noun,R5,N
-349,खरीदना,카리드나,사다,buy,verb,R5,Y
+348,मज़ाक,마자크,농담,joke,noun,R5,N
+349,ख़रीदना,카리드나,사다,buy,verb,R5,Y
 350,शब्द,샤브드,단어,word,noun,R5,N
 351,अमेरिका,아메리카,미국,America,noun,R5,N
 352,व्यक्ति,브약티,사람,person,noun,R5,Y
 353,रोना,로나,울다,cry,verb,R5,Y
 354,हाय,하이,아아·안녕,alas,interj,R5,N
-355,पांच,팡치,다섯,five,num,R5,Y
+355,पाँच,판치,다섯,five,num,R5,Y
 356,जारी,자리,계속되는,ongoing,adj,R5,N
-357,तरफ,타라프,쪽·방향,side,noun,R5,N
+357,तरफ़,타라프,쪽·방향,side,noun,R5,N
 358,चलाना,찰라나,운전하다·작동시키다,drive,verb,R5,Y
 359,स्थिति,스티티,상황,situation,noun,R5,N
-360,कसम,카삼,맹세,oath,noun,R5,N
+360,क़सम,카삼,맹세,oath,noun,R5,N
 361,तू,투,너(아주 친밀),you,pron,R5,N
 362,असली,아슬리,진짜의,real,adj,R5,N
 363,मौका,마우카,기회,chance,noun,R5,N
@@ -365,70 +364,67 @@ rank,word,reading,ko,en,pos,level,picturable
 366,परेशान,파레샨,걱정하는·곤란한,worried,adj,R5,Y
 367,पर्याप्त,파르야프트,충분한,enough,adj,R5,N
 368,अलविदा,알위다,안녕히(작별),goodbye,interj,R5,Y
-369,शांत,샹트,조용한·평온한,calm,adj,R5,Y
-370,कदम,카담,걸음,step,noun,R5,Y
+369,शांत,샨트,조용한·평온한,calm,adj,R5,Y
+370,क़दम,카담,걸음,step,noun,R5,Y
 371,मूर्ख,무르크,바보,fool,noun,R5,N
 372,मालिक,말리크,주인,owner,noun,R5,Y
 373,खेलना,켈나,놀다·경기하다,play,verb,R5,Y
 374,कमरा,카므라,방,room,noun,R5,Y
 375,इस्तेमाल,이스테말,사용,use,noun,R5,N
-376,नष्ट,나스트,파괴된,destroyed,adj,R5,N
+376,नष्ट,나시트,파괴된,destroyed,adj,R5,N
 377,स्वागत,스와가트,환영,welcome,noun,R5,N
 378,नौकरी,나우카리,일자리,job,noun,R5,N
-379,कमबख्त,캄바크트,빌어먹을,damned,adj,R5,N
 380,हवा,하와,바람·공기,wind,noun,R5,Y
-381,पड़ना,파르나,해야 하다,have to,verb,R5,N
 383,काटना,카트나,자르다,cut,verb,R5,Y
 384,डरना,다르나,무서워하다,fear,verb,R5,Y
-385,नफरत,나프라트,증오,hatred,noun,R5,N
+385,नफ़रत,나프라트,증오,hatred,noun,R5,N
 386,जय,자이,승리·만세,victory,interj,R5,N
 387,जेल,젤,감옥,jail,noun,R5,Y
-388,प्लीज,플리즈,제발·부탁해,please,interj,R5,N
+388,प्लीज़,플리즈,제발·부탁해,please,interj,R5,N
 389,अजीब,아집,이상한,strange,adj,R5,N
 390,जवाब,자와브,대답,answer,noun,R5,N
 391,आसान,아산,쉬운,easy,adj,R5,N
 392,खींचना,킨츠나,당기다,pull,verb,R5,Y
-393,क्षेत्र,크세트르,지역·분야,area,noun,R5,N
-394,करीब,카리브,가까이,near,adv,R5,N
+393,क्षेत्र,크셰트르,지역·분야,area,noun,R5,N
+394,क़रीब,카리브,가까이,near,adv,R5,N
 395,लिखना,리크나,쓰다,write,verb,R5,Y
-396,रक्षा,락사,보호,protection,noun,R5,N
+396,रक्षा,락샤,보호,protection,noun,R5,N
 397,परवाह,파르와흐,걱정·관심,care,noun,R5,N
 398,जलाना,잘라나,태우다·켜다,burn,verb,R5,Y
 399,कब,카브,언제,when,adv,R5,N
-400,मातृभाषा,마트리바사,모국어,mother tongue,noun,R5,N
-401,सडक,사라크,도로,road,noun,R5,Y
+400,मातृभाषा,마트리바샤,모국어,mother tongue,noun,R5,N
+401,सड़क,사라크,도로,road,noun,R5,Y
 402,वजह,와자흐,이유,reason,noun,R5,N
-403,वर्ष,와르스,해·년,year,noun,R5,N
-404,भाड,바르,화덕,furnace,noun,R5,N
-405,खिलाफ,킬라프,~에 반대하여,against,postp,R5,N
-406,शक्ति,사크티,힘,power,noun,R5,N
+403,वर्ष,와르시,해·년,year,noun,R5,N
+405,ख़िलाफ़,킬라프,~에 반대하여,against,postp,R5,N
+406,शक्ति,샥티,힘,power,noun,R5,N
 407,सामान,사만,짐·물건,luggage,noun,R5,Y
-408,जरूर,자루르,꼭·물론,surely,adv,R5,N
-409,खबर,카바르,소식,news,noun,R5,Y
+408,ज़रूर,자루르,꼭·물론,surely,adv,R5,N
+409,ख़बर,카바르,소식,news,noun,R5,Y
 410,हिस्सा,힛사,부분,part,noun,R5,N
 411,जल्द,잘드,곧·빨리,soon,adv,R5,N
 412,कॉल,콜,전화,phone call,noun,R5,Y
 414,हथियार,하티야르,무기,weapon,noun,R5,Y
 415,लाइन,라인,줄,line,noun,R5,Y
 416,पृथ्वी,프리트위,지구,Earth,noun,R5,Y
-417,निश्चित,니스치트,확실한,certain,adj,R5,N
+417,निश्चित,니시치트,확실한,certain,adj,R5,N
 418,पैर,페르,발·다리,foot,noun,R5,Y
 419,पल,팔,순간,moment,noun,R5,N
 420,अंतिम,안팀,마지막,last,adj,R5,N
 421,पैदा,페다,태어난,born,adj,R5,N
-422,खून,쿤,피,blood,noun,R5,Y
-423,नजर,나자르,시선·눈길,gaze,noun,R5,N
+422,ख़ून,쿤,피,blood,noun,R5,Y
+423,नज़र,나자르,시선·눈길,gaze,noun,R5,N
 424,पति,파티,남편,husband,noun,R5,Y
-425,पेड,페르,나무,tree,noun,R5,Y
+425,पेड़,페르,나무,tree,noun,R5,Y
 426,जंगल,장갈,숲·정글,forest,noun,R5,Y
 427,अस्पताल,아스파탈,병원,hospital,noun,R5,Y
-428,जिंदा,진다,살아 있는,alive,adj,R5,N
+428,ज़िंदा,진다,살아 있는,alive,adj,R5,N
 430,जी,지,네(존칭)·~님,yes (polite),particle,R5,N
 431,तुलना,툴나,비교,comparison,noun,R5,N
 432,साथी,사티,동료·동반자,companion,noun,R5,N
 433,नरक,나라크,지옥,hell,noun,R5,N
-434,बेशक,베사크,물론,of course,adv,R5,N
-435,तेज,테즈,빠른·날카로운,fast,adj,R5,Y
+434,बेशक,베샤크,물론,of course,adv,R5,N
+435,तेज़,테즈,빠른·날카로운,fast,adj,R5,Y
 436,यहीं,야힝,바로 여기,right here,adv,R5,N
 437,भरोसा,바로사,믿음,trust,noun,R5,N
 438,यात्रा,야트라,여행,travel,noun,R5,Y
@@ -437,40 +433,40 @@ rank,word,reading,ko,en,pos,level,picturable
 441,लौटना,라우트나,돌아오다,return,verb,R5,N
 442,नेता,네타,지도자·정치인,leader,noun,R5,Y
 443,महत्वपूर्ण,마하트와푸른,중요한,important,adj,R5,N
-444,मजा,마자,재미,fun,noun,R5,N
-445,कपडा,카프라,옷·천,clothes,noun,R5,Y
-446,टुकडा,투크라,조각,piece,noun,R5,Y
-447,हांक,항크,외침·몰기,call out,noun,R5,N
+444,मज़ा,마자,재미,fun,noun,R5,N
+445,कपड़ा,카프라,옷·천,clothes,noun,R5,Y
+446,टुकड़ा,투크라,조각,piece,noun,R5,Y
+447,हाँक,항크,외침·몰기,shout; driving (cattle),noun,R5,N
 448,साँस,산스,숨,breath,noun,R5,N
 449,पूछ,푸치,묻다(어간),ask,verb,R5,N
-451,शान्ति,산티,평화,peace,noun,R5,N
+451,शान्ति,샨티,평화,peace,noun,R5,N
 452,आधा,아다,절반,half,adj,R5,Y
 453,लगभग,라그바그,거의·약,about,adv,R5,N
 454,डॉक्टर,도크타르,의사,doctor,noun,R5,Y
-455,मांगना,망그나,청하다·요구하다,ask for,verb,R5,N
+455,माँगना,망그나,청하다·요구하다,ask for,verb,R5,N
 456,टूटना,투트나,깨지다,break,verb,R5,Y
-457,शामिल,사밀,포함된,included,adj,R5,N
+457,शामिल,샤밀,포함된,included,adj,R5,N
 458,टीम,팀,팀,team,noun,R5,Y
 459,समाप्त,사마프트,끝난,finished,adj,R5,N
 460,सरकार,사르카르,정부,government,noun,R5,N
 461,स्कूल,스쿨,학교,school,noun,R5,Y
 462,पार,파르,건너편,across,noun,R5,N
-464,बाकी,바키,나머지,rest,adj,R5,N
-465,उडाना,우라나,날리다·폭파하다,fly (a kite),verb,R5,Y
-466,हजार,하자르,천(1000),thousand,num,R5,N
+464,बाक़ी,바키,나머지,rest,adj,R5,N
+465,उड़ाना,우라나,날리다·폭파하다,fly (a kite),verb,R5,Y
+466,हज़ार,하자르,천(1000),thousand,num,R5,N
 467,हटना,하트나,비키다,move aside,verb,R5,N
 468,दस,다스,열,ten,num,R5,Y
 469,चोरी,초리,도둑질,theft,noun,R5,Y
 470,फेंकना,펭크나,던지다,throw,verb,R5,Y
 471,जानेमन,자네만,자기·여보,darling,noun,R5,N
-472,मिशन,미산,임무,mission,noun,R5,N
+472,मिशन,미샨,임무,mission,noun,R5,N
 473,इच्छा,잇차,소원,wish,noun,R5,N
-474,तेजी,테지,빠름,speed,noun,R5,N
+474,तेज़ी,테지,빠름,speed,noun,R5,N
 475,लाख,라크,10만,lakh,num,R5,N
 476,सीखना,시크나,배우다,learn,verb,R5,Y
 477,पालन,팔란,따름·준수,compliance,noun,R5,N
 478,गधा,가다,당나귀,donkey,noun,R5,Y
-479,शरीर,사리르,몸,body,noun,R5,Y
+479,शरीर,샤리르,몸,body,noun,R5,Y
 480,जान,잔,생명·자기야·알다,life·darling,noun,R5,N
 481,सप्ताह,사프타흐,주·일주일,week,noun,R5,N
 483,रंग,랑,색,color,noun,R5,Y
@@ -479,27 +475,27 @@ rank,word,reading,ko,en,pos,level,picturable
 486,भोजन,보잔,음식·식사,meal,noun,R5,Y
 487,स्वीकार,스위카르,받아들임,acceptance,noun,R5,N
 488,जीवित,지위트,살아 있는,alive,adj,R5,N
-489,आश्चर्य,아스차르야,놀람,surprise,noun,R5,Y
+489,आश्चर्य,아시차르야,놀람,surprise,noun,R5,Y
 490,प्रकार,프라카르,종류,type,noun,R5,N
 491,कार्यालय,카르얄라이,사무실,office,noun,R5,Y
-492,स्पष्ट,스파스트,분명한,clear,adj,R5,N
+492,स्पष्ट,스파시트,분명한,clear,adj,R5,N
 493,नंबर,남바르,번호,number,noun,R5,N
 494,मानव,마나우,인간,human,noun,R5,Y
 495,गाना,가나,노래·노래하다,song,noun,R5,Y
 496,विकल्प,위칼프,선택지,option,noun,R5,N
 497,बेकार,베카르,쓸모없는,useless,adj,R5,N
-498,दिमाग,디마그,머리·두뇌,brain,noun,R5,Y
+498,दिमाग़,디마그,머리·두뇌,brain,noun,R5,Y
 499,दुश्मन,두시만,적,enemy,noun,R5,N
-500,खतरा,카트라,위험,danger,noun,R5,N
+500,ख़तरा,카트라,위험,danger,noun,R5,N
 501,ग्रह,그라흐,행성,planet,noun,R5,Y
 502,गंदगी,간다기,더러움·쓰레기,dirt,noun,R5,Y
-503,राष्ट्रपति,라스트라파티,대통령,president,noun,R5,Y
-504,संदेश,산데스,메시지,message,noun,R5,N
-505,जरा,자라,좀·약간,a little,adv,R5,N
+503,राष्ट्रपति,라시트라파티,대통령,president,noun,R5,Y
+504,संदेश,산데시,메시지,message,noun,R5,N
+505,ज़रा,자라,좀·약간,a little,adv,R5,N
 507,संगीत,상기트,음악,music,noun,R5,Y
 509,राज्य,라지야,주(州)·왕국,state,noun,R5,N
 510,दर्द,다르드,아픔·통증,pain,noun,R5,Y
-511,खाली,칼리,빈,empty,adj,R5,Y
+511,ख़ाली,칼리,빈,empty,adj,R5,Y
 512,कॉलेज,콜레즈,대학,college,noun,R5,Y
 513,मृत,므리트,죽은,dead,adj,R5,N
 514,साहब,사하브,나리·선생님,sir,noun,R5,N
@@ -507,61 +503,61 @@ rank,word,reading,ko,en,pos,level,picturable
 516,खेद,케드,유감,regret,noun,R5,N
 517,क्लिक,클리크,클릭,click,noun,R5,N
 518,चुनना,춘나,고르다,choose,verb,R5,N
-519,मजबूत,마즈부트,튼튼한·강한,strong,adj,R5,Y
+519,मज़बूत,마즈부트,튼튼한·강한,strong,adj,R5,Y
 520,सूअर,수아르,돼지,pig,noun,R5,Y
-521,खिडकी,키르키,창문,window,noun,R5,Y
-522,श्रीमान,스리만,선생님·~씨,sir,noun,R5,N
+521,खिड़की,키르키,창문,window,noun,R5,Y
+522,श्रीमान,슈리만,선생님·~씨,sir,noun,R5,N
 523,उठना,우트나,일어나다,get up,verb,R5,Y
 524,रुको,루코,멈춰·기다려,stop,verb,R5,Y
-525,ढूंढना,둔드나,찾다,look for,verb,R5,Y
+525,ढूँढना,둔드나,찾다,look for,verb,R5,Y
 526,समुद्र,사무드르,바다,sea,noun,R5,Y
 527,मुक्त,무크트,자유로운,free,adj,R5,N
 528,आसपास,아스파스,주변,around,adv,R5,N
-529,उडान,우란,비행,flight,noun,R5,Y
-530,फैसला,페슬라,결정,decision,noun,R5,N
+529,उड़ान,우란,비행,flight,noun,R5,Y
+530,फ़ैसला,페슬라,결정,decision,noun,R5,N
 531,अनुमति,아누마티,허락,permission,noun,R5,N
 532,ड्रैगन,드레간,용,dragon,noun,R5,Y
 533,सामान्य,사만야,보통의,normal,adj,R5,N
-534,प्रेजीडेंट,프레지덴트,대통령,president,noun,R5,Y
+534,प्रेज़ीडेंट,프레지덴트,대통령,president,noun,R5,Y
 535,हम्म,함,음,hmm,interj,R5,N
 537,जादू,자두,마법,magic,noun,R5,Y
 538,प्रार्थना,프라르트나,기도,prayer,noun,R5,Y
-539,खराब,카라브,나쁜·고장 난,bad,adj,R5,N
+539,ख़राब,카라브,나쁜·고장 난,bad,adj,R5,N
 540,पीना,피나,마시다,drink,verb,R5,Y
 541,सैनिक,세니크,군인,soldier,noun,R5,Y
 542,लायक,라야크,~할 만한,worthy,adj,R5,N
-543,गाँव,강우,마을,village,noun,R5,Y
+543,गाँव,가웅,마을,village,noun,R5,Y
 544,आत्मा,아트마,영혼,soul,noun,R5,N
 545,भर,바르,채우다·가득,fill,verb,R5,Y
 546,तुरंत,투란트,즉시,immediately,adv,R5,N
-547,लक्ष्य,락스야,목표,goal,noun,R5,N
+547,लक्ष्य,락시야,목표,goal,noun,R5,N
 548,कोड,코드,코드,code,noun,R5,N
 549,बिजली,비즐리,전기·번개,electricity,noun,R5,Y
 550,दुकान,두칸,가게,shop,noun,R5,Y
 551,तय,타이,정해진,decided,adj,R5,N
 552,उत्तर,웃타르,대답·북쪽,answer,noun,R5,N
 554,रिपोर्ट,리포르트,보고서,report,noun,R5,N
-556,आवश्यकता,아와스야크타,필요,need,noun,R5,N
-557,गायब,가야브,사라진,missing,adj,R5,N
-559,जमीन,자민,땅,ground,noun,R5,Y
+556,आवश्यकता,아와시야크타,필요,need,noun,R5,N
+557,ग़ायब,가야브,사라진,missing,adj,R5,N
+559,ज़मीन,자민,땅,ground,noun,R5,Y
 560,गला,갈라,목·목구멍,throat,noun,R5,Y
 561,मुसीबत,무시바트,곤경,trouble,noun,R5,N
 562,वक्त,와크트,시간·때,time,noun,R5,N
 563,निर्णय,니르나이,결정,decision,noun,R5,N
-564,हालांकि,할랑키,비록 ~지만,although,conj,R5,N
-565,विशेष,위세스,특별한,special,adj,R5,N
-566,खर्च,카르치,비용·지출,expense,noun,R5,N
+564,हालाँकि,할랑키,비록 ~지만,although,conj,R5,N
+565,विशेष,위셰시,특별한,special,adj,R5,N
+566,ख़र्च,카르치,비용·지출,expense,noun,R5,N
 567,जीना,지나,살다,live,verb,R5,N
 568,देवता,데우타,신,god,noun,R5,Y
-569,कॉफी,코피,커피,coffee,noun,R5,Y
+569,कॉफ़ी,코피,커피,coffee,noun,R5,Y
 570,सेकंड,세칸드,초,second,noun,R5,N
 571,जानकारी,잔카리,정보,information,noun,R5,N
-572,हफ्ता,하프타,주·일주일,week,noun,R5,N
+572,हफ़्ता,하프타,주·일주일,week,noun,R5,N
 573,मुँह,뭉흐,입,mouth,noun,R5,Y
 574,दौरान,다우란,~동안,during,postp,R5,N
-575,गंदा,강다,더러운,dirty,adj,R5,Y
+575,गंदा,간다,더러운,dirty,adj,R5,Y
 576,चाय,차이,차(밀크티),tea,noun,R5,Y
-577,भविष्य,바위스야,미래,future,noun,R5,N
+577,भविष्य,바비시야,미래,future,noun,R5,N
 578,चाल,찰,걸음걸이·속임수,trick,noun,R5,N
 579,जिम,짐,체육관,gym,noun,R5,Y
 580,कठिन,카틴,어려운,difficult,adj,R5,N
@@ -569,20 +565,19 @@ rank,word,reading,ko,en,pos,level,picturable
 582,गर्म,가름,뜨거운·더운,hot,adj,R5,Y
 583,गंभीर,감비르,심각한,serious,adj,R5,N
 584,बैठक,베타크,회의,meeting,noun,R5,Y
-585,फर्क,파르크,차이,difference,noun,R5,N
+585,फ़र्क,파르크,차이,difference,noun,R5,N
 586,कुत्ता,쿳타,개,dog,noun,R5,Y
 587,कप्तान,카프탄,주장,captain,noun,R5,Y
-588,प्रवेश,프라웨스,입장·들어감,entry,noun,R5,N
+588,प्रवेश,프라웨시,입장·들어감,entry,noun,R5,N
 589,परमाणु,파르마누,원자,atom,noun,R5,N
 590,चाची,차치,숙모(친가),aunt,noun,R5,Y
 591,पूर्व,푸르우,이전의·동쪽,former,adj,R5,N
 592,बिलकुल,빌쿨,완전히·물론,absolutely,adv,R5,N
 593,अधिकार,아디카르,권리,right,noun,R5,N
-594,निशान,니산,표시·자국,mark,noun,R5,N
+594,निशान,니샨,표시·자국,mark,noun,R5,N
 595,बिस्तर,비스타르,침대,bed,noun,R5,Y
 596,हटाना,하타나,치우다,remove,verb,R5,Y
 597,मृत्यु,므리트유,죽음,death,noun,R5,N
-598,ख्याल,캴,생각·돌봄,thought,noun,R5,N
 599,सेवा,세와,봉사·서비스,service,noun,R5,N
 600,कल्पना,칼파나,상상,imagination,noun,R5,N
 601,अधिकारी,아디카리,관리·공무원,officer,noun,R5,Y
@@ -591,15 +586,15 @@ rank,word,reading,ko,en,pos,level,picturable
 604,संभव,삼바우,가능한,possible,adj,R5,N
 605,सिखाना,시카나,가르치다,teach,verb,R5,Y
 606,संपर्क,삼파르크,연락,contact,noun,R5,N
-607,जोर,조르,힘·세게,force,noun,R5,N
+607,ज़ोर,조르,힘·세게,force,noun,R5,N
 609,मैडम,메담,마담·여사님,madam,noun,R5,N
 610,नियंत्रण,니얀트란,통제,control,noun,R5,N
-611,सक्षम,사크삼,유능한,capable,adj,R5,N
+611,सक्षम,삭샴,유능한,capable,adj,R5,N
 612,सामना,삼나,직면,facing,noun,R5,N
-613,गिरफ्तार,기라프타르,체포된,arrested,adj,R5,Y
+613,गिरफ़्तार,기라프타르,체포된,arrested,adj,R5,Y
 614,ओम,옴,옴(성음),Om,interj,R5,N
 616,धीरे,디레,천천히,slowly,adv,R5,N
-617,जिंदगी,진다기,인생·삶,life,noun,R5,N
+617,ज़िंदगी,진다기,인생·삶,life,noun,R5,N
 618,बजना,바즈나,울리다,ring,verb,R5,Y
 619,पीठ,피트,등,back,noun,R5,Y
 620,निर्माण,니르만,건설,construction,noun,R5,Y
@@ -607,47 +602,45 @@ rank,word,reading,ko,en,pos,level,picturable
 622,गति,가티,속도,speed,noun,R5,N
 624,छह,체,여섯,six,num,R5,Y
 625,सौदा,사우다,거래,deal,noun,R5,N
-626,करोड,카로르,1000만,crore,num,R5,N
+626,करोड़,카로르,1000만,crore,num,R5,N
 627,ताकि,타키,~하도록,so that,conj,R5,N
 628,भाग्य,바그야,운·운명,fate,noun,R5,N
 629,व्यापार,뱌파르,무역·장사,trade,noun,R5,N
 630,सहमत,사흐마트,동의하는,agreed,adj,R5,N
-631,प्रकाश,프라카스,빛,light,noun,R5,Y
+631,प्रकाश,프라카시,빛,light,noun,R5,Y
 632,बजे,바제,~시,o'clock,noun,R5,Y
 633,जबकि,자브키,~인데도·반면,whereas,conj,R5,N
 634,शानदार,샨다르,훌륭한,splendid,adj,R5,N
-635,खूबसूरत,쿠브수라트,아름다운,beautiful,adj,R5,Y
+635,ख़ूबसूरत,쿠브수라트,아름다운,beautiful,adj,R5,Y
 636,अलावा,알라와,~외에,besides,postp,R5,N
 637,खुलना,쿨나,열리다,open,verb,R5,Y
 638,होटल,호탈,호텔,hotel,noun,R5,Y
 639,धोखा,도카,속임·배신,betrayal,noun,R5,N
 640,छिपना,치프나,숨다,hide,verb,R5,Y
-641,खास,카스,특별한,special,adj,R5,N
+641,ख़ास,카스,특별한,special,adj,R5,N
 642,बधाई,바다이,축하,congratulations,interj,R5,N
 643,सात,사트,일곱,seven,num,R5,Y
-644,हेलो,헬로,안녕,hello,interj,R5,Y
-645,सुनिश्चित,수니스치트,확실한,ensured,adj,R5,N
-646,प्रतीक्षा,프라틱사,기다림,waiting,noun,R5,N
+645,सुनिश्चित,수니시치트,확실한,ensured,adj,R5,N
+646,प्रतीक्षा,프라틱샤,기다림,waiting,noun,R5,N
 647,दवा,다와,약,medicine,noun,R5,Y
 648,रुपया,루파야,루피,rupee,noun,R5,Y
 649,भूमि,부미,땅,land,noun,R5,Y
-650,नुकसान,누크산,손해,loss,noun,R5,N
+650,नुक़सान,누크산,손해,loss,noun,R5,N
 651,टीवी,티비,텔레비전,TV,noun,R5,Y
 652,उच्च,웃츠,높은,high,adj,R5,N
 653,कार्ड,카르드,카드,card,noun,R5,Y
-654,नही,나히,아니다,no,particle,R5,N
 655,पीछा,피차,뒤쫓기,chase,noun,R5,Y
-656,भाग्यशाली,바그야살리,운 좋은,lucky,adj,R5,N
-657,बाजार,바자르,시장,market,noun,R5,Y
+656,भाग्यशाली,바그야샬리,운 좋은,lucky,adj,R5,N
+657,बाज़ार,바자르,시장,market,noun,R5,Y
 658,जानवर,잔와르,동물,animal,noun,R5,Y
-659,गडबड,가르바르,혼란·엉망,mess,noun,R5,N
+659,गड़बड़,가르바르,혼란·엉망,mess,noun,R5,N
 661,बारी,바리,차례,turn,noun,R5,N
 662,गर्व,가르우,자부심,pride,noun,R5,N
 664,छात्र,차트르,학생,student,noun,R5,Y
 665,छूना,추나,만지다,touch,verb,R5,Y
 666,परिवर्तन,파리와르탄,변화,change,noun,R5,N
 667,योद्धा,요다,전사,warrior,noun,R5,Y
-668,कमजोर,카므조르,약한,weak,adj,R5,Y
+668,कमज़ोर,카므조르,약한,weak,adj,R5,Y
 669,फँसना,판스나,걸리다·갇히다,get stuck,verb,R5,N
 670,पक्का,파카,확실한,sure,adj,R5,N
 671,रोक,로크,막음·금지,stop,noun,R5,N
@@ -656,7 +649,7 @@ rank,word,reading,ko,en,pos,level,picturable
 674,गहरा,가흐라,깊은,deep,adj,R5,N
 675,सावधान,사와단,조심·주의하는,careful,adj,R5,N
 676,प्रणाली,프라날리,체계,system,noun,R5,N
-677,खतरनाक,카타르낙,위험한,dangerous,adj,R5,N
+677,ख़तरनाक,카타르낙,위험한,dangerous,adj,R5,N
 678,माता,마타,어머니,mother,noun,R5,Y
 679,हिम्मत,힘마트,용기,courage,noun,R5,N
 680,दक्षिण,닥신,남쪽,south,noun,R5,N
@@ -667,19 +660,19 @@ rank,word,reading,ko,en,pos,level,picturable
 685,सूट,수트,정장,suit,noun,R5,Y
 686,सवारी,사와리,탈것·타기,ride,noun,R5,Y
 687,बैंक,벵크,은행,bank,noun,R5,Y
-688,कानून,카눈,법,law,noun,R5,N
+688,क़ानून,카눈,법,law,noun,R5,N
 689,समाज,사마즈,사회,society,noun,R5,N
 690,घूमना,굼나,돌아다니다·산책하다,go around,verb,R5,Y
-691,उडना,우르나,날다,fly,verb,R5,Y
+691,उड़ना,우르나,날다,fly,verb,R5,Y
 692,प्रति,프라티,~당·~에 대해,per,postp,R5,N
-693,पक्ष,팍스,편,side,noun,R5,N
+693,पक्ष,팍시,편,side,noun,R5,N
 694,भयानक,바야나크,무서운,terrible,adj,R5,N
 695,शिकार,시카르,사냥,hunting,noun,R5,Y
-696,तूफान,투판,폭풍,storm,noun,R5,Y
+696,तूफ़ान,투판,폭풍,storm,noun,R5,Y
 697,पत्र,파트르,편지,letter,noun,R5,Y
 698,खोज,코즈,찾기·발견,search,noun,R5,N
-699,अध्यक्ष,아드약스,의장,chairman,noun,R5,Y
-700,लेफ्टिनेंट,레프티넨트,중위,lieutenant,noun,R5,N
+699,अध्यक्ष,아드약시,의장,chairman,noun,R5,Y
+700,लेफ़्टिनेंट,레프티넨트,중위,lieutenant,noun,R5,N
 701,डॉ,도,박사(약칭),Dr.,noun,R5,N
 702,आनंद,아난드,기쁨·즐거움,joy,noun,R5,Y
 703,उतरना,우타르나,내리다,get off,verb,R5,Y
@@ -688,7 +681,6 @@ rank,word,reading,ko,en,pos,level,picturable
 706,राजनीति,라즈니티,정치,politics,noun,R5,N
 707,व्यस्त,브야스트,바쁜,busy,adj,R5,N
 708,विस्फोट,비스포트,폭발,explosion,noun,R5,Y
-709,लानत,라나트,저주·제기랄,damn,noun,R5,N
 711,समर्थन,사마르탄,지지,support,noun,R5,N
 712,लाल,랄,빨강,red,adj,R5,Y
 713,रक्त,락트,피,blood,noun,R5,Y
@@ -704,7 +696,7 @@ rank,word,reading,ko,en,pos,level,picturable
 724,वकील,와킬,변호사,lawyer,noun,R5,Y
 725,दल,달,무리·정당,group,noun,R5,N
 727,स्टेशन,스테샨,역,station,noun,R5,Y
-728,जरूरी,자루리,필요한,necessary,adj,R5,N
+728,ज़रूरी,자루리,필요한,necessary,adj,R5,N
 729,हँसी,한시,웃음,laughter,noun,R5,Y
 730,मछली,마츨리,물고기·생선,fish,noun,R5,Y
 731,इलाज,일라즈,치료,treatment,noun,R5,N
@@ -725,20 +717,19 @@ rank,word,reading,ko,en,pos,level,picturable
 746,भावना,바브나,감정,feeling,noun,R5,N
 747,इमारत,이마라트,건물,building,noun,R5,Y
 748,परेशानी,파레샤니,곤란·걱정,trouble,noun,R5,N
-749,हांफना,함프나,헐떡이다,pant,verb,R5,Y
+749,हाँफना,함프나,헐떡이다,pant,verb,R5,Y
 750,देवी,데비,여신,goddess,noun,R5,Y
-751,आखिरी,아키리,마지막,last,adj,R5,N
+751,आख़िरी,아키리,마지막,last,adj,R5,N
 752,साइकिल,사이킬,자전거,bicycle,noun,R5,Y
-753,कीमत,키마트,값,price,noun,R5,N
-754,शराब,사라브,술,alcohol,noun,R5,Y
+753,क़ीमत,키마트,값,price,noun,R5,N
+754,शराब,샤라브,술,alcohol,noun,R5,Y
 755,अपराध,아프라드,범죄,crime,noun,R5,N
-756,गाडी,가리,차·자동차,car,noun,R5,Y
+756,गाड़ी,가리,차·자동차,car,noun,R5,Y
 757,जनरल,자나랄,장군,general,noun,R5,Y
 758,सज्जन,사잔,신사,gentleman,noun,R5,Y
 759,संभावना,삼바브나,가능성,possibility,noun,R5,N
 760,समुद्री,사무드리,바다의,marine,adj,R5,N
-761,हडताल,하르탈,파업,strike,noun,R5,N
-762,लिये,리예,~를 위해,for,postp,R5,N
+761,हड़ताल,하르탈,파업,strike,noun,R5,N
 763,एजेंट,에젠트,요원,agent,noun,R5,N
 764,प्रयोग,프라요그,사용·실험,use,noun,R5,N
 765,दूरी,두리,거리,distance,noun,R5,N
@@ -752,34 +743,34 @@ rank,word,reading,ko,en,pos,level,picturable
 773,ऊर्जा,우르자,에너지,energy,noun,R5,N
 774,भारी,바리,무거운,heavy,adj,R5,Y
 775,संकेत,상케트,신호,signal,noun,R5,N
-776,खयाल,카얄,생각·돌봄,thought,noun,R5,N
-777,ताकत,타카트,힘,strength,noun,R5,Y
+776,ख़याल,카얄,생각·돌봄,thought,noun,R5,N
+777,ताक़त,타카트,힘,strength,noun,R5,Y
 778,बॉस,보스,상사,boss,noun,R5,Y
 779,मम्मी,맘미,엄마,mom,noun,R5,Y
 780,टायर,타야르,타이어,tyre,noun,R5,Y
 781,हराना,하라나,이기다·패배시키다,defeat,verb,R5,N
 782,अँधेरा,안데라,어둠,darkness,noun,R5,Y
-783,शुभ,수브,상서로운,auspicious,adj,R5,N
+783,शुभ,슈브,상서로운,auspicious,adj,R5,N
 784,कैमरा,케마라,카메라,camera,noun,R5,Y
 785,नियम,니얌,규칙,rule,noun,R5,N
 786,समूह,사무흐,무리·그룹,group,noun,R5,N
 787,दिलाना,딜라나,얻게 해주다,get for,verb,R5,N
-788,गरीब,가리브,가난한,poor,adj,R5,Y
-789,फिल्म,필름,영화,movie,noun,R5,Y
+788,ग़रीब,가리브,가난한,poor,adj,R5,Y
+789,फ़िल्म,필름,영화,movie,noun,R5,Y
 790,गुप्त,굽트,비밀의,secret,adj,R5,N
-791,बूढा,부라,늙은·노인(남),old,adj,R5,Y
+791,बूढ़ा,부라,늙은·노인(남),old,adj,R5,Y
 792,पे,페,~위에·~에,on,postp,R5,N
-793,अभिशाप,아비사프,저주,curse,noun,R5,N
+793,अभिशाप,아비샤프,저주,curse,noun,R5,N
 794,भीतर,비타르,안에,inside,postp,R5,N
-795,भीड,비르,군중,crowd,noun,R5,Y
-796,पहाड,파하르,산,mountain,noun,R5,Y
+795,भीड़,비르,군중,crowd,noun,R5,Y
+796,पहाड़,파하르,산,mountain,noun,R5,Y
 797,बम,밤,폭탄,bomb,noun,R5,Y
 798,चाकू,차쿠,칼,knife,noun,R5,Y
 799,सेट,세트,세트,set,noun,R5,N
 800,देखभाल,데크발,돌봄,care,noun,R5,N
 801,हवाई,하와이,항공의,air,adj,R5,N
 802,अमीर,아미르,부유한,rich,adj,R5,Y
-803,कब्जा,카브자,점령·차지,possession,noun,R5,N
+803,क़ब्ज़ा,카브자,점령·차지,possession,noun,R5,N
 804,प्रस्ताव,프라스타브,제안,proposal,noun,R5,N
 805,हिरण,히란,사슴,deer,noun,R5,Y
 806,मजबूर,마즈부르,어쩔 수 없는,forced,adj,R5,N
@@ -787,16 +778,16 @@ rank,word,reading,ko,en,pos,level,picturable
 808,विमान,비만,비행기,airplane,noun,R5,Y
 809,मित्र,미트르,친구,friend,noun,R5,Y
 810,राजकुमारी,라즈쿠마리,공주,princess,noun,R5,Y
-811,घोडा,고라,말,horse,noun,R5,Y
+811,घोड़ा,고라,말,horse,noun,R5,Y
 812,सीधा,시다,곧은·똑바른,straight,adj,R5,Y
 813,घंटी,간티,종·벨,bell,noun,R5,Y
 814,मस्तिष्क,마스티시크,뇌,brain,noun,R5,Y
 815,बिताना,비타나,(시간을) 보내다,spend time,verb,R5,N
-816,श्रीमती,스리마티,부인·여사,Mrs.,noun,R5,N
+816,श्रीमती,슈리마티,부인·여사,Mrs.,noun,R5,N
 817,इतिहास,이티하스,역사,history,noun,R5,N
 818,मिलाना,밀라나,섞다·합치다,mix,verb,R5,Y
 819,पासपोर्ट,파스포르트,여권,passport,noun,R5,Y
-820,दांत,당트,이·치아,tooth,noun,R5,Y
+820,दाँत,당트,이·치아,tooth,noun,R5,Y
 821,बदलाव,바들라브,변화,change,noun,R5,N
 822,सीमा,시마,경계·국경,border,noun,R5,N
 823,तलवार,탈와르,검,sword,noun,R5,Y
@@ -804,13 +795,13 @@ rank,word,reading,ko,en,pos,level,picturable
 827,मास्टर,마스타르,선생·기술자,master,noun,R5,Y
 828,प्रेम,프렘,사랑,love,noun,R5,N
 829,बच्ची,밧치,여자아이,little girl,noun,R5,Y
-830,पहचान,파흐찬,알아봄·정체,recognize,noun,R5,N
-831,मजेदार,마제다르,재미있는,fun,adj,R5,N
+830,पहचान,페흐찬,알아봄·정체,recognition; identity,noun,R5,N
+831,मज़ेदार,마제다르,재미있는,fun,adj,R5,N
 832,रिकॉर्ड,리코르드,기록,record,noun,R5,N
 833,कोना,코나,구석,corner,noun,R5,Y
 834,दौरा,다우라,방문·순회,tour,noun,R5,N
 835,अध्ययन,아디야얀,공부·연구,study,noun,R5,N
-836,शर्त,사르트,조건·내기,condition,noun,R5,N
+836,शर्त,샤르트,조건·내기,condition,noun,R5,N
 837,चोर,초르,도둑,thief,noun,R5,Y
 838,डैड,데드,아빠,dad,noun,R5,Y
 840,रूसी,루시,러시아의,Russian,adj,R5,N
@@ -818,26 +809,26 @@ rank,word,reading,ko,en,pos,level,picturable
 842,हिट,히트,히트·인기,hit,adj,R5,N
 843,सबूत,사부트,증거,evidence,noun,R5,N
 844,कूदना,쿠드나,뛰다·점프하다,jump,verb,R5,Y
-845,पहुंचाना,파훈차나,데려다주다·전달하다,deliver,verb,R5,N
-846,राक्षस,락사스,악마·괴물,demon,noun,R5,Y
-847,सजा,사자,벌,punishment,noun,R5,N
+845,पहुँचाना,파훈차나,데려다주다·전달하다,deliver,verb,R5,N
+846,राक्षस,락샤스,악마·괴물,demon,noun,R5,Y
+847,सज़ा,사자,벌,punishment,noun,R5,N
 848,असल,아살,실제,real,adj,R5,N
 849,असंभव,아삼바브,불가능한,impossible,adj,R5,N
 850,एहसास,에흐사스,느낌·깨달음,realization,noun,R5,N
 851,तकनीक,타크니크,기술,technique,noun,R5,N
 852,संख्या,상키야,숫자·수,number,noun,R5,N
-853,शो,소,쇼,show,noun,R5,N
+853,शो,쇼,쇼,show,noun,R5,N
 854,पश्चिम,파시침,서쪽,west,noun,R5,N
 855,वानर,와나르,원숭이·유인원,ape,noun,R5,Y
 857,समझाना,삼자나,설명하다,explain,verb,R5,N
-858,उंगली,웅글리,손가락,finger,noun,R5,Y
-859,हस्ताक्षर,하스탁사르,서명,signature,noun,R5,Y
-860,परीक्षण,파릭산,시험·검사,test,noun,R5,N
+858,उँगली,웅글리,손가락,finger,noun,R5,Y
+859,हस्ताक्षर,하스탁샤르,서명,signature,noun,R5,Y
+860,परीक्षण,파릭샨,시험·검사,test,noun,R5,N
 861,मौजूद,마우주드,있는·존재하는,present,adj,R5,N
 862,प्रयास,프라야스,노력,effort,noun,R5,N
-863,बर्फ,바르프,눈·얼음,snow,noun,R5,Y
+863,बर्फ़,바르프,눈·얼음,snow,noun,R5,Y
 864,हल,할,해결·쟁기,solution,noun,R5,N
-865,घडी,가리,시계,clock,noun,R5,Y
+865,घड़ी,가리,시계,clock,noun,R5,Y
 866,डाकू,다쿠,강도,bandit,noun,R5,Y
 867,तलाश,탈라시,찾기·수색,search,noun,R5,N
 868,व्यवहार,브야브하르,행동·태도,behavior,noun,R5,N
@@ -846,39 +837,39 @@ rank,word,reading,ko,en,pos,level,picturable
 871,बारिश,바리시,비,rain,noun,R5,Y
 872,परोपकारी,파로프카리,자선가,philanthropist,noun,R5,N
 873,गुस्सा,굿사,화·분노,anger,noun,R5,Y
-874,मातापिता,마타피타,부모,parents,noun,R5,Y
+874,माता-पिता,마타피타,부모,parents,noun,R5,Y
 875,बजाय,바자이,~대신에,instead of,postp,R5,N
 876,टिकट,티카트,표,ticket,noun,R5,Y
 877,कवर,카와르,덮개·커버,cover,noun,R5,N
 878,भागो,바고,도망쳐(명령),run away,verb,R5,Y
 879,प्रभावित,프라바비트,영향받은·감동한,impressed,adj,R5,N
 880,लटकना,라탁나,매달리다,hang,verb,R5,Y
-881,जुडना,주르나,연결되다,join,verb,R5,N
+881,जुड़ना,주르나,연결되다,join,verb,R5,N
 882,हासिल,하실,얻은,obtained,adj,R5,N
 883,हिलना,힐나,흔들리다·움직이다,shake,verb,R5,Y
 885,बैग,베그,가방,bag,noun,R5,Y
 886,धन,단,재산·돈,wealth,noun,R5,Y
 887,पपी,파피,강아지,puppy,noun,R5,Y
 888,अद्भुत,아드부트,놀라운,amazing,adj,R5,N
-889,मांग,망그,요구하다·요구,demand,verb,R5,N
+889,माँग,망그,요구하다·요구,demand,verb,R5,N
 890,चींटी,친티,개미,ant,noun,R5,Y
 891,खान,칸,광산,mine,noun,R5,Y
-892,गुरू,구루,스승,teacher,noun,R5,Y
+892,गुरु,구루,스승,teacher,noun,R5,Y
 893,रेडियो,레디요,라디오,radio,noun,R5,Y
 895,अपराधी,아프라디,범죄자,criminal,noun,R5,Y
 896,चुंबन,춤반,키스,kiss,noun,R5,Y
 897,आम,암,망고·보통의,mango,noun,R5,Y
-898,सफेद,사페드,하양,white,adj,R5,Y
-899,खूनी,쿠니,피 묻은·살인의,bloody,adj,R5,N
+898,सफ़ेद,사페드,하양,white,adj,R5,Y
+899,ख़ूनी,쿠니,피 묻은·살인의,bloody,adj,R5,N
 900,शिकायत,시카야트,불평,complaint,noun,R5,N
 901,संपत्ति,삼파티,재산,property,noun,R5,N
-902,प्रदर्शन,프라다르산,공연·시위,performance,noun,R5,N
+902,प्रदर्शन,프라다르샨,공연·시위,performance,noun,R5,N
 903,चेतावनी,체타브니,경고,warning,noun,R5,N
 904,बदमाश,바드마시,악당·건달,rascal,noun,R5,N
 905,उतारना,우타르나,내리다·벗다,take off,verb,R5,Y
 906,छेद,체드,구멍,hole,noun,R5,Y
 907,मालूम,말룸,알려진,known,adj,R5,N
-908,नशा,나사,취함·중독,intoxication,noun,R5,N
+908,नशा,나샤,취함·중독,intoxication,noun,R5,N
 909,वास्तविक,와스타비크,실제의,real,adj,R5,N
 910,शक,샤크,의심,doubt,noun,R5,N
 911,ज्ञान,기얀,지식,knowledge,noun,R5,N
@@ -900,64 +891,63 @@ rank,word,reading,ko,en,pos,level,picturable
 928,हार,하르,패배·목걸이,defeat,noun,R5,N
 929,थकना,타크나,지치다,get tired,verb,R5,Y
 930,मुद्दा,무다,문제·쟁점,issue,noun,R5,N
-931,शीर्ष,시르스,꼭대기,top,noun,R5,N
+931,शीर्ष,시르시,꼭대기,top,noun,R5,N
 932,कमी,카미,부족,shortage,noun,R5,N
 933,मूल्य,물리야,가격·가치,value,noun,R5,N
 934,केंद्र,켄드르,중심,center,noun,R5,N
 935,शुरुआत,슈루아트,시작,beginning,noun,R5,N
 936,भूख,부크,배고픔,hunger,noun,R5,Y
-937,शक्तिशाली,삭티살리,강력한,powerful,adj,R5,N
+937,शक्तिशाली,샥티샬리,강력한,powerful,adj,R5,N
 938,जागना,자그나,깨다·일어나다,wake up,verb,R5,Y
 939,उल्लंघन,울랑간,위반,violation,noun,R5,N
 940,धीमा,디마,느린,slow,adj,R5,Y
-941,अफसोस,아프소스,유감,regret,noun,R5,N
-942,लिफ्ट,리프트,엘리베이터,elevator,noun,R5,Y
+941,अफ़सोस,아프소스,유감,regret,noun,R5,N
+942,लिफ़्ट,리프트,엘리베이터,elevator,noun,R5,Y
 943,अवसर,아와사르,기회,opportunity,noun,R5,N
 944,मूल,물,원래의·근본,original,adj,R5,N
 945,गीत,기트,노래,song,noun,R5,N
-946,फसल,파살,농작물·수확,crop,noun,R5,Y
+946,फ़सल,파살,농작물·수확,crop,noun,R5,Y
 947,नाव,나브,배·보트,boat,noun,R5,Y
 948,सुनाना,수나나,들려주다,tell,verb,R5,N
 949,इधर,이다르,이쪽,here,adv,R5,N
 951,व,와,그리고,and,conj,R5,N
 952,उपहार,우프하르,선물,gift,noun,R5,Y
-953,अँडा,안다,달걀,egg,noun,R5,Y
+953,अंडा,안다,달걀,egg,noun,R5,Y
 954,संबंध,삼반드,관계,relation,noun,R5,N
 955,घटना,가트나,사건,incident,noun,R5,N
-956,ताजा,타자,신선한,fresh,adj,R5,Y
+956,ताज़ा,타자,신선한,fresh,adj,R5,Y
 957,किनारा,키나라,가장자리·해안,shore,noun,R5,Y
 958,पायलट,파일라트,조종사,pilot,noun,R5,Y
 959,अपमान,아프만,모욕,insult,noun,R5,N
 960,पुरस्कार,푸라스카르,상,award,noun,R5,Y
-962,जरुरत,자루라트,필요,need,noun,R5,N
 963,तंग,탕,좁은·꽉 끼는,tight,adj,R5,N
 964,सलाह,살라흐,조언,advice,noun,R5,N
-965,संघर्ष,상가르스,투쟁,struggle,noun,R5,N
+965,संघर्ष,상가르시,투쟁,struggle,noun,R5,N
 966,कॉपी,코피,공책·복사,notebook,noun,R5,Y
 967,कराहना,카라흐나,신음하다,groan,verb,R5,N
 968,हालत,할라트,상태,condition,noun,R5,N
 969,अलार्म,알라름,알람,alarm,noun,R5,Y
-971,विश्व,비스브,세계,world,noun,R5,N
+971,विश्व,비시브,세계,world,noun,R5,N
 972,नागरिक,나가리크,시민,citizen,noun,R5,N
 973,सराहना,사라흐나,칭찬,praise,noun,R5,N
-974,कारखाना,카르카나,공장,factory,noun,R5,Y
+974,कारख़ाना,카르카나,공장,factory,noun,R5,Y
 975,पैक,페크,포장,pack,noun,R5,N
 976,दुर्घटना,두르가트나,사고,accident,noun,R5,Y
-977,गुजरना,구자르나,지나가다,pass by,verb,R5,N
+977,गुज़रना,구자르나,지나가다,pass by,verb,R5,N
 978,बहना,바흐나,흐르다,flow,verb,R5,Y
 979,बॉक्स,보크스,상자,box,noun,R5,Y
 980,आठ,아트,여덟,eight,num,R5,Y
 981,वरना,와르나,그렇지 않으면,otherwise,conj,R5,N
 982,शेर,셰르,사자·호랑이,lion,noun,R5,Y
 983,तहत,타하트,~하에,under,postp,R5,N
-984,जाहिर,자히르,분명한,evident,adj,R5,N
+984,ज़ाहिर,자히르,분명한,evident,adj,R5,N
 985,दबाव,다바브,압력,pressure,noun,R5,N
 986,बोतल,보탈,병,bottle,noun,R5,Y
-988,मम्मीपापा,맘미파파,엄마 아빠,mom and dad,noun,R5,Y
+988,मम्मी-पापा,맘미파파,엄마 아빠,mom and dad,noun,R5,Y
 989,वर्ग,와르그,계층·부류,class,noun,R5,N
 990,नेतृत्व,네트리트브,지도력,leadership,noun,R5,N
 991,अमेरिकी,아메리키,미국의,American,adj,R5,N
-992,रोज,로즈,매일,every day,adv,R5,N
+992,रोज़,로즈,매일,every day,adv,R5,N
 993,नृत्य,느리티야,춤,dance,noun,R5,Y
 994,नीला,닐라,파랑,blue,adj,R5,Y
 995,घाव,가브,상처,wound,noun,R5,Y
@@ -978,28 +968,28 @@ rank,word,reading,ko,en,pos,level,picturable
 1012,शर्मिंदा,샤르밍다,부끄러운,ashamed,adj,R5,Y
 1013,विभाग,비바그,부서,department,noun,R5,N
 1014,किसान,키산,농부,farmer,noun,R5,Y
-1015,फाइल,파일,파일,file,noun,R5,Y
+1015,फ़ाइल,파일,파일,file,noun,R5,Y
 1016,सदस्य,사다시야,회원,member,noun,R5,N
 1017,एकदम,에크담,완전히·당장,totally,adv,R5,N
 1018,व्यक्तिगत,브약티가트,개인적인,personal,adj,R5,N
-1019,आखिर,아키르,결국,finally,adv,R5,N
-1020,क्षण,크산,순간,moment,noun,R5,N
-1021,पकड,파카르,잡다,catch,verb,R5,Y
+1019,आख़िर,아키르,결국,finally,adv,R5,N
+1020,क्षण,크샨,순간,moment,noun,R5,N
+1021,पकड़,파카르,붙잡음·쥐는 힘,grip,verb,R5,Y
 1022,भीख,비크,구걸,begging,noun,R5,Y
 1023,चालू,찰루,켜진·작동 중인,on,adj,R5,N
-1024,जिम्मेदारी,짐메다리,책임,responsibility,noun,R5,N
+1024,ज़िम्मेदारी,짐메다리,책임,responsibility,noun,R5,N
 1025,परिणाम,파리남,결과,result,noun,R5,N
 1026,दोपहर,도파하르,오후·한낮,afternoon,noun,R5,N
 1027,दृश्य,드리시야,장면·광경,scene,noun,R5,N
 1028,संयुक्त,상육트,연합한,united,adj,R5,N
-1029,विशाल,비살,거대한,huge,adj,R5,Y
+1029,विशाल,비샬,거대한,huge,adj,R5,Y
 1030,बहादुर,바하두르,용감한,brave,adj,R5,N
 1031,ढंग,당,방식,way,noun,R5,N
 1032,फूल,풀,꽃,flower,noun,R5,Y
 1033,आतंकवादी,아탕크와디,테러리스트,terrorist,noun,R5,N
-1034,नक्शा,나크사,지도,map,noun,R5,Y
+1034,नक़्शा,나크샤,지도,map,noun,R5,Y
 1035,उतना,우트나,그만큼,that much,adv,R5,N
-1036,क्यूं,큥,왜,why,adv,R5,N
+1036,क्यूँ,큥,왜,why,adv,R5,N
 1038,नींद,닌드,잠,sleep,noun,R5,Y
 1039,कान,칸,귀,ear,noun,R5,Y
 1040,प्रदान,프라단,수여·제공,provision,noun,R5,N
@@ -1007,36 +997,36 @@ rank,word,reading,ko,en,pos,level,picturable
 1042,पारित,파리트,통과된,passed,adj,R5,N
 1043,मेहनत,메흐나트,수고·노력,hard work,noun,R5,N
 1044,जवान,자완,젊은·청년,young,adj,R5,Y
-1045,नाराज,나라즈,화난·언짢은,angry,adj,R5,Y
+1045,नाराज़,나라즈,화난·언짢은,angry,adj,R5,Y
 1046,सर्दी,사르디,추위·겨울·감기,cold,noun,R5,Y
-1047,शिक्षा,식사,교육,education,noun,R5,N
+1047,शिक्षा,식샤,교육,education,noun,R5,N
 1049,विधायक,비다야크,주 의원,legislator,noun,R5,N
 1050,धक्का,다카,밀기,push,noun,R5,Y
 1051,कार्यक्रम,카리야크람,프로그램·행사,program,noun,R5,N
 1052,स्थानीय,스타니야,지역의,local,adj,R5,N
 1053,स्मृति,스므리티,기억,memory,noun,R5,N
-1054,शॉट,소트,발사·샷,shot,noun,R5,N
+1054,शॉट,쇼트,발사·샷,shot,noun,R5,N
 1055,जोखिम,조킴,위험,risk,noun,R5,N
 1056,बिक्री,비크리,판매,sale,noun,R5,N
-1057,आकार,아카르,크기·모양,size,noun,R5,N
+1057,आकार,아카르,크기·모양,size; shape,noun,R5,N
 1058,प्रमुख,프라무크,주요한,chief,adj,R5,N
 1059,सैन्य,센야,군사의,military,adj,R5,N
-1060,विषय,비사야,주제·과목,subject,noun,R5,N
-1061,कागज,카가즈,종이,paper,noun,R5,Y
+1060,विषय,비샤이,주제·과목,subject,noun,R5,N
+1061,काग़ज़,카가즈,종이,paper,noun,R5,Y
 1062,अंगूठी,앙구티,반지,ring,noun,R5,Y
 1063,कमांडर,카만다르,지휘관,commander,noun,R5,N
 1064,उचित,우치트,적절한,proper,adj,R5,N
-1065,जिला,질라,군·지구,district,noun,R5,N
-1066,चुडैल,추렐,마녀,witch,noun,R5,Y
+1065,ज़िला,질라,군·지구,district,noun,R5,N
+1066,चुड़ैल,추렐,마녀,witch,noun,R5,Y
 1067,इकट्ठा,이캇타,모인,gathered,adj,R5,N
-1068,दोष,도스,잘못·탓,fault,noun,R5,N
-1069,पीढी,피리,세대,generation,noun,R5,N
+1068,दोष,도시,잘못·탓,fault,noun,R5,N
+1069,पीढ़ी,피리,세대,generation,noun,R5,N
 1070,बजाना,바자나,연주하다·울리다,play music,verb,R5,Y
-1071,सुश्री,수스리,~씨(여성),Ms.,noun,R5,N
+1071,सुश्री,수슈리,~씨(여성),Ms.,noun,R5,N
 1072,उम्मीदवार,움미드와르,후보자,candidate,noun,R5,N
 1073,संदेह,산데흐,의심,doubt,noun,R5,N
 1074,वन,완,숲,forest,noun,R5,Y
-1075,फायदा,파이다,이익,benefit,noun,R5,N
+1075,फ़ायदा,파이다,이익,benefit,noun,R5,N
 1076,शैतान,셰탄,악마·장난꾸러기,devil,noun,R5,Y
 1077,धमकी,담키,협박,threat,noun,R5,N
 1078,बातचीत,바트치트,대화,conversation,noun,R5,Y
@@ -1045,7 +1035,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1081,पेट,페트,배,belly,noun,R5,Y
 1082,वोट,보트,투표,vote,noun,R5,Y
 1083,ऋण,린,빚,debt,noun,R5,N
-1084,अविश्वसनीय,아비스와스니야,믿을 수 없는,unbelievable,adj,R5,N
+1084,अविश्वसनीय,아비시와스니야,믿을 수 없는,unbelievable,adj,R5,N
 1085,दास,다스,노예·하인,slave,noun,R5,N
 1086,अधिकतम,아디카탐,최대의,maximum,adj,R5,N
 1087,फल,팔,과일,fruit,noun,R5,Y
@@ -1061,7 +1051,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1100,आशीर्वाद,아시르와드,축복,blessing,noun,R5,N
 1101,कर,카르,하다(어간),do,verb,R5,N
 1102,अनुरोध,아누로드,요청,request,noun,R5,N
-1103,चढना,차르나,오르다,climb,verb,R5,Y
+1103,चढ़ना,차르나,오르다,climb,verb,R5,Y
 1104,ट्रैक,트레크,트랙·선로,track,noun,R5,Y
 1105,रहस्य,라하스야,비밀·신비,mystery,noun,R5,N
 1106,लाभ,라브,이익,profit,noun,R5,N
@@ -1076,7 +1066,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1116,मना,마나,금지·거절,refusal,noun,R5,N
 1117,दम,담,숨·기력,breath,noun,R5,N
 1118,भूखा,부카,배고픈,hungry,adj,R5,Y
-1120,बांधना,반드나,묶다,tie,verb,R5,Y
+1120,बाँधना,반드나,묶다,tie,verb,R5,Y
 1121,डूबना,두브나,가라앉다·빠지다,sink,verb,R5,Y
 1122,पीटना,피트나,때리다,beat,verb,R5,Y
 1123,चर्चा,차르차,논의,discussion,noun,R5,N
@@ -1092,7 +1082,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1136,मौसम,마우삼,날씨·계절,weather,noun,R5,Y
 1137,मिसाइल,미사일,미사일,missile,noun,R5,Y
 1138,पैंट,펭트,바지,pants,noun,R5,Y
-1140,दफन,다판,매장·묻기,burial,noun,R5,N
+1140,दफ़न,다판,매장·묻기,burial,noun,R5,N
 1141,दर्ज,다르즈,기록된,recorded,adj,R5,N
 1142,अदालत,아달라트,법원,court,noun,R5,Y
 1143,सूरज,수라즈,해,sun,noun,R5,Y
@@ -1105,7 +1095,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1151,कमाना,카마나,벌다,earn,verb,R5,N
 1152,चाबी,차비,열쇠,key,noun,R5,Y
 1153,सच्चा,사차,진실한(남),true,adj,R5,N
-1154,बढाना,바라나,늘리다·키우다,increase,verb,R5,N
+1154,बढ़ाना,바라나,늘리다·키우다,increase,verb,R5,N
 1155,मिट्टी,밋티,흙,soil,noun,R5,Y
 1156,गर्मी,가르미,더위·여름,heat,noun,R5,Y
 1157,जनाब,자납,선생님(존칭),sir,noun,R5,N
@@ -1116,7 +1106,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1162,फटना,파트나,터지다·찢어지다,burst,verb,R5,Y
 1163,अनुसार,아누사르,~에 따라,according to,postp,R5,N
 1164,छिपाना,치파나,숨기다,hide,verb,R5,Y
-1165,क्षमता,크샤마타,능력,ability,noun,R5,N
+1165,क्षमता,크샴타,능력,ability,noun,R5,N
 1166,सहायता,사하야타,도움,help,noun,R5,N
 1167,कर्मचारी,카르마차리,직원,employee,noun,R5,Y
 1168,परमेश्वर,파르메시와르,하느님,God,noun,R5,N
@@ -1125,14 +1115,14 @@ rank,word,reading,ko,en,pos,level,picturable
 1171,अस्तित्व,아스티트우,존재,existence,noun,R5,N
 1172,निर्भर,니르바르,의존하는,dependent,adj,R5,N
 1173,पेश,페시,제출된·내놓은,presented,adj,R5,N
-1174,शुद्ध,숫드,순수한,pure,adj,R5,N
+1174,शुद्ध,슛드,순수한,pure,adj,R5,N
 1175,तैयारी,테야리,준비,preparation,noun,R5,N
 1176,जनजाति,잔자티,부족,tribe,noun,R5,N
-1177,फोटो,포토,사진,photo,noun,R5,Y
-1178,मंजिल,만질,목적지·층,destination,noun,R5,N
+1177,फ़ोटो,포토,사진,photo,noun,R5,Y
+1178,मंज़िल,만질,목적지·층,destination,noun,R5,N
 1179,टॉवर,토와르,탑,tower,noun,R5,Y
-1180,मोड,모르,모퉁이·전환점,turn,noun,R5,Y
-1181,शून्य,순야,영·0,zero,num,R5,Y
+1180,मोड़,모르,모퉁이·전환점,turn,noun,R5,Y
+1181,शून्य,슌야,영·0,zero,num,R5,Y
 1182,ध्वनि,드와니,소리,sound,noun,R5,N
 1183,चालक,찰라크,운전사,driver,noun,R5,Y
 1184,संयोग,산요그,우연,coincidence,noun,R5,N
@@ -1142,7 +1132,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1188,सितारा,시타라,별,star,noun,R5,Y
 1189,पुस्तक,푸스타크,책,book,noun,R5,Y
 1190,भारतीय,바라티야,인도의,Indian,adj,R5,N
-1191,लकडी,라카리,나무·목재,wood,noun,R5,Y
+1191,लकड़ी,라카리,나무·목재,wood,noun,R5,Y
 1192,कैम्प,켐프,캠프,camp,noun,R5,Y
 1193,पूर्ण,푸른,완전한,complete,adj,R5,N
 1194,बिंदु,빈두,점,dot,noun,R5,Y
@@ -1158,13 +1148,13 @@ rank,word,reading,ko,en,pos,level,picturable
 1206,प्रतिक्रिया,프라티크리야,반응,reaction,noun,R5,N
 1207,खुला,쿨라,열린,open,adj,R5,Y
 1208,दावा,다와,주장,claim,noun,R5,N
-1209,सीढी,시리,계단·사다리,stairs,noun,R5,Y
-1210,पीडित,피리트,고통받는·피해자,victim,adj,R5,N
+1209,सीढ़ी,시리,계단·사다리,stairs,noun,R5,Y
+1210,पीड़ित,피리트,고통받는·피해자,victim,adj,R5,N
 1211,पसंदीदा,파산디다,가장 좋아하는,favorite,adj,R5,N
 1212,साझा,사자,공유의,shared,adj,R5,N
-1213,वजन,와잔,무게,weight,noun,R5,N
-1214,प्रशिक्षण,프라시크산,훈련,training,noun,R5,N
-1215,माँस,만스,고기,meat,noun,R5,Y
+1213,वज़न,와잔,무게,weight,noun,R5,N
+1214,प्रशिक्षण,프라식샨,훈련,training,noun,R5,N
+1215,मांस,만스,고기,meat,noun,R5,Y
 1216,दुखी,두키,슬픈,sad,adj,R5,Y
 1217,आवश्यक,아와시야크,필요한,necessary,adj,R5,N
 1218,प्रकृति,프라크리티,자연,nature,noun,R5,Y
@@ -1172,7 +1162,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1220,हत्यारा,하티야라,살인자,killer,noun,R5,N
 1221,बेहतरीन,베흐타린,최고의,finest,adj,R5,N
 1222,अक्सर,아크사르,자주,often,adv,R5,N
-1223,नकली,나클리,가짜의,fake,adj,R5,N
+1223,नक़ली,나클리,가짜의,fake,adj,R5,N
 1225,शनिवार,샤니와르,토요일,Saturday,noun,R5,N
 1226,पुस्तकालय,푸스타칼라야,도서관,library,noun,R5,Y
 1227,यूनियन,유니얀,노조,union,noun,R5,N
@@ -1184,23 +1174,23 @@ rank,word,reading,ko,en,pos,level,picturable
 1233,आत्मसमर्पण,아트마사마르판,항복,surrender,noun,R5,Y
 1234,महिमा,마히마,영광,glory,noun,R5,N
 1235,सवार,사와르,탄·기수,rider,adj,R5,Y
-1236,फुट,푸트,피트,foot (unit),noun,R5,N
+1236,फ़ुट,푸트,피트,foot (unit),noun,R5,N
 1237,अतिरिक्त,아티리크트,추가의,extra,adj,R5,N
-1238,प्रतिशत,프라티사트,퍼센트,percent,noun,R5,N
+1238,प्रतिशत,프라티샤트,퍼센트,percent,noun,R5,N
 1240,के,케,~의(복수·사격),of,postp,R5,N
-1241,कानूनी,카누니,법적인,legal,adj,R5,N
+1241,क़ानूनी,카누니,법적인,legal,adj,R5,N
 1242,तथ्य,타티야,사실,fact,noun,R5,N
 1243,उल्लेख,울레크,언급,mention,noun,R5,N
-1244,भाषण,바산,연설,speech,noun,R5,Y
-1245,ज्यादातर,자다타르,대부분,mostly,adv,R5,N
-1246,मेज,메즈,탁자,table,noun,R5,Y
+1244,भाषण,바샨,연설,speech,noun,R5,Y
+1245,ज़्यादातर,자다타르,대부분,mostly,adv,R5,N
+1246,मेज़,메즈,탁자,table,noun,R5,Y
 1247,बटुआ,바투아,지갑,wallet,noun,R5,Y
 1248,ईमानदारी,이만다리,정직,honesty,noun,R5,N
 1249,दर,다르,비율·요금,rate,noun,R5,N
 1250,आरोप,아로프,혐의·비난,accusation,noun,R5,N
 1251,अभियान,아비얀,캠페인·작전,campaign,noun,R5,N
 1252,पागलपन,파갈판,광기,madness,noun,R5,N
-1253,आखिरकार,아키르카르,마침내,finally,adv,R5,N
+1253,आख़िरकार,아키르카르,마침내,finally,adv,R5,N
 1254,मुक्का,묵카,주먹질,punch,noun,R5,Y
 1255,खोखला,코클라,속이 빈,hollow,adj,R5,N
 1256,घुसना,구스나,들어가다,enter,verb,R5,Y
@@ -1221,14 +1211,14 @@ rank,word,reading,ko,en,pos,level,picturable
 1272,पार्क,파르크,공원,park,noun,R5,Y
 1273,सफलता,사팔타,성공,success,noun,R5,N
 1274,लाइसेंस,라이센스,면허,license,noun,R5,Y
-1275,जोडना,조르나,더하다·잇다,add,verb,R5,N
+1275,जोड़ना,조르나,더하다·잇다,add,verb,R5,N
 1276,ट्रेन,트렌,기차,train,noun,R5,Y
 1277,स्वतन्त्रता,스와탄트르타,자유,freedom,noun,R5,N
 1278,सौंपना,사움프나,넘겨주다,hand over,verb,R5,Y
 1279,प्रभाव,프라바우,영향,influence,noun,R5,N
 1280,दोहराना,도흐라나,반복하다,repeat,verb,R5,N
 1281,सम्मेलन,삼멜란,회의,conference,noun,R5,Y
-1282,पहचानना,파흐찬나,알아보다,recognize,verb,R5,N
+1282,पहचानना,페흐찬나,알아보다,recognize,verb,R5,N
 1283,परियोजना,파리요즈나,프로젝트,project,noun,R5,N
 1284,भालू,발루,곰,bear,noun,R5,Y
 1285,समुदाय,사무다이,공동체,community,noun,R5,N
@@ -1251,38 +1241,37 @@ rank,word,reading,ko,en,pos,level,picturable
 1304,प्रतियोगिता,프라티요기타,대회,competition,noun,R5,Y
 1305,नियुक्ति,니욱티,임명,appointment,noun,R5,N
 1306,धरती,다르티,땅·지구,earth,noun,R5,Y
-1307,कडी,카리,엄격한·단단한,strict,adj,R5,N
+1307,कड़ी,카리,엄격한·단단한,strict,adj,R5,N
 1308,गिनती,긴티,셈·숫자 세기,counting,noun,R5,N
 1309,दोषी,도시,유죄인,guilty,adj,R5,N
 1310,देरी,데리,지연,delay,noun,R5,N
 1311,वस्तु,와스투,물건,object,noun,R5,N
 1312,कार्यकर्ता,카르야카르타,활동가,activist,noun,R5,N
 1313,न्याय,냐이,정의,justice,noun,R5,N
-1314,डिजाइन,디자인,디자인,design,noun,R5,N
+1314,डिज़ाइन,디자인,디자인,design,noun,R5,N
 1315,नियंत्रित,니얀트리트,통제된,controlled,adj,R5,N
-1316,सुअर,수아르,돼지,pig,noun,R5,Y
 1317,साम्राज्य,삼라지야,제국,empire,noun,R5,N
 1318,शोर,쇼르,소음,noise,noun,R5,Y
-1319,मुडना,무르나,돌다·꺾다,turn,verb,R5,Y
-1320,खजाना,카자나,보물,treasure,noun,R5,Y
+1319,मुड़ना,무르나,돌다·꺾다,turn,verb,R5,Y
+1320,ख़ज़ाना,카자나,보물,treasure,noun,R5,Y
 1321,मेंहदी,멘흐디,헤나,henna,noun,R5,Y
 1322,पर्यावरण,파르야와란,환경,environment,noun,R5,N
 1324,ठंड,탄드,추위,cold,noun,R5,Y
 1325,बिल्ली,빌리,고양이,cat,noun,R5,Y
 1326,अंतरिक्ष,안타리크시,우주,space,noun,R5,Y
-1327,ऑफिस,오피스,사무실,office,noun,R5,Y
+1327,ऑफ़िस,오피스,사무실,office,noun,R5,Y
 1328,जर्मन,자르만,독일의,German,adj,R5,N
-1329,यकीनन,야키난,확실히,surely,adv,R5,N
+1329,यक़ीनन,야키난,확실히,surely,adv,R5,N
 1330,सफल,사팔,성공한,successful,adj,R5,N
 1332,मरम्मत,마람마트,수리,repair,noun,R5,Y
 1333,द्वीप,드윕,섬,island,noun,R5,Y
 1334,बावजूद,바우주드,~에도 불구하고,despite,postp,R5,N
-1335,बगल,바갈,옆·겨드랑이,side,noun,R5,N
+1335,बग़ल,바갈,옆·겨드랑이,side,noun,R5,N
 1336,संस्कृति,산스크리티,문화,culture,noun,R5,N
 1337,गैस,게스,가스,gas,noun,R5,N
 1338,अन्यथा,안야타,그렇지 않으면,otherwise,conj,R5,N
 1339,कराह,카라흐,신음,groan,noun,R5,N
-1340,जिम्मेदार,짐메다르,책임 있는,responsible,adj,R5,N
+1340,ज़िम्मेदार,짐메다르,책임 있는,responsible,adj,R5,N
 1341,उपकरण,우프카란,장비·도구,equipment,noun,R5,Y
 1342,भाषा,바샤,언어,language,noun,R5,N
 1343,चुकाना,추카나,갚다,repay,verb,R5,N
@@ -1300,7 +1289,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1355,दौर,다우르,시기,period,noun,R5,N
 1356,मिठाई,미타이,단 과자,sweets,noun,R5,Y
 1357,पवित्र,파위트르,신성한,holy,adj,R5,N
-1358,किस्मत,키스마트,운명·운,fate,noun,R5,N
+1358,क़िस्मत,키스마트,운명·운,fate,noun,R5,N
 1359,रोशनी,로시니,빛,light,noun,R5,Y
 1360,योग्य,요기야,자격 있는,qualified,adj,R5,N
 1361,फैलना,펠나,퍼지다,spread,verb,R5,N
@@ -1316,15 +1305,15 @@ rank,word,reading,ko,en,pos,level,picturable
 1371,पिल्ला,필라,강아지,puppy,noun,R5,Y
 1372,पेशकश,페시카시,제안,offer,noun,R5,N
 1373,पंच,판치,펀치·심판,punch,noun,R5,Y
-1374,मार्शल,마르살,원수(계급),marshal,noun,R5,N
+1374,मार्शल,마르샬,원수(계급),marshal,noun,R5,N
 1375,बसना,바스나,정착하다,settle,verb,R5,N
 1377,नकारात्मक,나카라트마크,부정적인,negative,adj,R5,N
 1378,चित्र,치트르,그림,picture,noun,R5,Y
-1379,सबक,사바크,교훈,lesson,noun,R5,N
+1379,सबक़,사바크,교훈,lesson,noun,R5,N
 1380,प्रक्रिया,프라크리야,과정,process,noun,R5,N
-1381,महंगा,마항가,비싼,expensive,adj,R5,N
+1381,महँगा,마항가,비싼,expensive,adj,R5,N
 1382,एहसान,에흐산,은혜,favor,noun,R5,N
-1383,दस्तावेज,다스타웨즈,문서,document,noun,R5,Y
+1383,दस्तावेज़,다스타웨즈,문서,document,noun,R5,Y
 1384,जाति,자티,카스트·종족,caste,noun,R5,N
 1385,छाया,차야,그림자,shadow,noun,R5,Y
 1386,बाईं,바잉,왼쪽의,left,adj,R5,N
@@ -1334,20 +1323,19 @@ rank,word,reading,ko,en,pos,level,picturable
 1390,मई,마이,5월,May,noun,R5,N
 1391,रोटी,로티,로티(납작빵),flatbread,noun,R5,Y
 1392,परे,파레,~너머,beyond,postp,R5,N
-1393,पडोसी,파로시,이웃,neighbor,noun,R5,Y
+1393,पड़ोसी,파로시,이웃,neighbor,noun,R5,Y
 1394,दृष्टि,드리시티,시력·시야,sight,noun,R5,N
 1395,हिंसा,힌사,폭력,violence,noun,R5,N
 1396,त्वचा,트와차,피부,skin,noun,R5,Y
-1397,बेडा,베라,함대,fleet,noun,R5,Y
+1397,बेड़ा,베라,함대,fleet,noun,R5,Y
 1398,निधन,니단,별세,death,noun,R5,N
-1399,खूब,쿠브,많이·잘,plenty,adv,R5,N
+1399,ख़ूब,쿠브,많이·잘,plenty,adv,R5,N
 1400,बाथरूम,바트룸,욕실,bathroom,noun,R5,Y
 1401,गोवा,고와,고아(지명),Goa,noun,R5,N
 1402,साहस,사하스,용기,courage,noun,R5,N
 1403,बिल,빌,계산서,bill,noun,R5,Y
 1405,काई,카이,이끼,moss,noun,R5,Y
-1406,मां,망,엄마,mother,noun,R5,Y
-1407,भेडिया,베리야,늑대,wolf,noun,R5,Y
+1407,भेड़िया,베리야,늑대,wolf,noun,R5,Y
 1408,मिलियन,밀리얀,백만,million,num,R5,N
 1409,तेल,텔,기름,oil,noun,R5,Y
 1410,उदाहरण,우다하란,예·보기,example,noun,R5,N
@@ -1356,7 +1344,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1413,जमा,자마,모인·예금된,deposited,adj,R5,N
 1414,टोपी,토피,모자,hat,noun,R5,Y
 1415,बीमा,비마,보험,insurance,noun,R5,N
-1416,नाश्ता,나스타,아침 식사,breakfast,noun,R5,Y
+1416,नाश्ता,나슈타,아침 식사,breakfast,noun,R5,Y
 1417,कुल,쿨,전체의,total,det,R5,N
 1418,कर्तव्य,카르타위야,의무,duty,noun,R5,N
 1419,पूजा,푸자,예배,worship,noun,R5,Y
@@ -1368,7 +1356,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1425,स्वर्ग,스와르그,천국,heaven,noun,R5,N
 1426,लेन,렌,차선·골목,lane,noun,R5,Y
 1427,स्थापित,스타피트,설립된,established,adj,R5,N
-1428,मंजूरी,만주리,승인,approval,noun,R5,N
+1428,मंज़ूरी,만주리,승인,approval,noun,R5,N
 1429,बेल्ट,벨트,벨트,belt,noun,R5,Y
 1430,घायल,가얄,다친,injured,adj,R5,Y
 1431,कोरिया,코리야,한국,Korea,noun,R5,N
@@ -1382,35 +1370,31 @@ rank,word,reading,ko,en,pos,level,picturable
 1439,चचेरा,차체라,사촌의,cousin,adj,R5,N
 1440,विज्ञान,위기얀,과학,science,noun,R5,N
 1441,समझदार,사마즈다르,현명한,wise,adj,R5,N
-1443,सब्जी,사브지,채소,vegetable,noun,R5,Y
-1444,पहुचना,파후치나,도착하다,arrive,verb,R5,Y
+1443,सब्ज़ी,사브지,채소,vegetable,noun,R5,Y
 1445,हॉर्न,호른,경적,horn,noun,R5,Y
-1446,रूकना,루크나,멈추다,stop,verb,R5,Y
-1447,आँटी,안티,아주머니,aunt,noun,R5,Y
+1447,आंटी,안티,아주머니,aunt,noun,R5,Y
 1448,सिपाही,시파히,병사·순경,soldier,noun,R5,Y
 1449,क्लब,클라브,클럽,club,noun,R5,N
 1450,जंगली,장글리,야생의,wild,adj,R5,N
-1451,शुरु,수루,시작,start,noun,R5,N
-1452,प्रोफेसर,프로페사르,교수,professor,noun,R5,Y
-1453,दौड,다우르,달리다,run,verb,R5,Y
+1452,प्रोफ़ेसर,프로페사르,교수,professor,noun,R5,Y
+1453,दौड़,다우르,달리기·경주,run; race,verb,R5,Y
 1454,ड्रोन,드론,드론,drone,noun,R5,Y
-1455,पिज्जा,핏자,피자,pizza,noun,R5,Y
+1455,पिज़्ज़ा,핏자,피자,pizza,noun,R5,Y
 1456,पंख,팡크,날개·깃털,wing,noun,R5,Y
 1457,दीदी,디디,누나·언니,older sister,noun,R5,Y
 1459,दुल्हन,둘한,신부,bride,noun,R5,Y
 1460,बदबू,바드부,악취,stink,noun,R5,N
 1461,सचमुच,사치무치,정말로,really,adv,R5,N
-1462,हां,항,네·응,yes,interj,R5,N
 1463,ड्रॉप,드로프,방울·떨어뜨림,drop,noun,R5,N
 1464,ओ,오,오!,oh,interj,R5,N
 1465,छी,치,으엑,yuck,interj,R5,N
 1466,आमंत्रित,아만트리트,초대된,invited,adj,R5,N
 1467,शूटिंग,슈팅,촬영,shooting,noun,R5,Y
 1468,मायने,마이네,의미,meaning,noun,R5,N
-1469,कांच,칸치,유리,glass,noun,R5,Y
+1469,काँच,칸치,유리,glass,noun,R5,Y
 1470,स्थिर,스티르,안정된,stable,adj,R5,N
 1471,हैरान,헤란,놀란,surprised,adj,R5,Y
-1472,पेशाब,페사브,소변,urine,noun,R5,N
+1472,पेशाब,페샤브,소변,urine,noun,R5,N
 1473,चेक,체크,수표,cheque,noun,R5,Y
 1474,सरकारी,사르카리,정부의,governmental,adj,R5,N
 1475,प्रसिद्ध,프라싯드,유명한,famous,adj,R5,N
@@ -1420,24 +1404,24 @@ rank,word,reading,ko,en,pos,level,picturable
 1479,बाइक,바이크,오토바이·자전거,bike,noun,R5,Y
 1480,सूखा,수카,마른·가뭄,dry,adj,R5,Y
 1481,विस्तार,위스타르,확장,expansion,noun,R5,N
-1482,गुरुत्वाकर्षण,구루트와카르산,중력,gravity,noun,R5,N
+1482,गुरुत्वाकर्षण,구루트와카르샨,중력,gravity,noun,R5,N
 1483,सच्चाई,삿차이,진실,truth,noun,R5,N
 1484,हड्डी,핫디,뼈,bone,noun,R5,Y
 1485,पद,파드,직위,post,noun,R5,N
 1486,वैसा,웨사,그런,such,adj,R5,N
 1487,प्रतिभा,프라티바,재능,talent,noun,R5,N
-1488,पहाडी,파하리,언덕,hill,noun,R5,Y
+1488,पहाड़ी,파하리,언덕,hill,noun,R5,Y
 1489,स्वाद,스와드,맛,taste,noun,R5,N
 1490,कर्नल,카르날,대령,colonel,noun,R5,Y
-1491,प्रयोगशाला,프라요그살라,실험실,laboratory,noun,R5,Y
+1491,प्रयोगशाला,프라요그샬라,실험실,laboratory,noun,R5,Y
 1492,पिंजरा,핀즈라,새장·우리,cage,noun,R5,Y
 1493,विश्वविद्यालय,위시와위디얄라야,대학교,university,noun,R5,Y
 1494,समारोह,사마로흐,의식·행사,ceremony,noun,R5,Y
-1495,कब्र,카브르,무덤,grave,noun,R5,Y
+1495,क़ब्र,카브르,무덤,grave,noun,R5,Y
 1496,चूहा,추하,쥐,mouse,noun,R5,Y
 1497,अल्लाह,알라흐,알라,Allah,noun,R5,N
 1498,मीडिया,미디야,미디어,media,noun,R5,N
-1501,राज,라즈,통치·비밀,rule,noun,R5,N
+1501,राज,라즈,통치·지배,rule,noun,R5,N
 1502,वचन,와찬,약속·말씀,promise,noun,R5,N
 1503,अधिकांश,아디칸시,대부분,most,adj,R5,N
 1505,चिकित्सक,치키트사크,의사,doctor,noun,R5,Y
@@ -1452,9 +1436,9 @@ rank,word,reading,ko,en,pos,level,picturable
 1515,विजेता,비제타,우승자,winner,noun,R5,Y
 1516,केक,케크,케이크,cake,noun,R5,Y
 1517,सीख,시크,교훈·배움,lesson,noun,R5,N
-1518,घोषणा,고시나,발표·선언,announcement,noun,R5,N
+1518,घोषणा,고샤나,발표·선언,announcement,noun,R5,N
 1519,प्राचीन,프라친,고대의,ancient,adj,R5,N
-1520,मुकाबला,무카블라,대결·경쟁,contest,noun,R5,N
+1520,मुक़ाबला,무카블라,대결·경쟁,contest,noun,R5,N
 1521,कमान,카만,지휘·활,command,noun,R5,N
 1523,आसमान,아스만,하늘,sky,noun,R5,Y
 1524,बहस,바하스,논쟁,argument,noun,R5,Y
@@ -1474,19 +1458,19 @@ rank,word,reading,ko,en,pos,level,picturable
 1539,सरल,사랄,쉬운·단순한,simple,adj,R5,N
 1540,घातक,가타크,치명적인,deadly,adj,R5,N
 1541,नाटक,나타크,연극·연기,play,noun,R5,Y
-1542,मुफ्त,무프트,공짜의,free,adj,R5,N
+1542,मुफ़्त,무프트,공짜의,free,adj,R5,N
 1543,यात्री,야트리,승객·여행자,passenger,noun,R5,Y
 1544,जीव,지우,생물,creature,noun,R5,Y
-1545,प्रश्न,프라슨,질문,question,noun,R5,N
+1545,प्रश्न,프라슌,질문,question,noun,R5,N
 1546,असफल,아사팔,실패한,failed,adj,R5,N
 1547,जून,준,6월,June,noun,R5,N
 1548,अभाव,아바우,부족,lack,noun,R5,N
 1552,नौ,나우,아홉,nine,num,R5,Y
-1553,तलाक,탈라크,이혼,divorce,noun,R5,N
+1553,तलाक़,탈라크,이혼,divorce,noun,R5,N
 1554,दिलचस्प,딜차스프,재미있는,interesting,adj,R5,N
 1555,द्वार,드와르,문,door,noun,R5,Y
 1556,पुताई,푸타이,칠하기,whitewashing,noun,R5,Y
-1557,तैरना,타이르나,헤엄치다,swim,verb,R5,Y
+1557,तैरना,테르나,헤엄치다,swim,verb,R5,Y
 1558,मैच,메치,경기,match,noun,R5,Y
 1559,अंतर्गत,안타르가트,~에 속하는,under,postp,R5,N
 1560,सुधार,수다르,개선,improvement,noun,R5,N
@@ -1507,13 +1491,12 @@ rank,word,reading,ko,en,pos,level,picturable
 1575,दैनिक,대니크,매일의,daily,adj,R5,N
 1576,साधन,사단,수단,means,noun,R5,N
 1577,निगरानी,니그라니,감시,surveillance,noun,R5,N
-1578,गिरफ्तारी,기르프타리,체포,arrest,noun,R5,N
+1578,गिरफ़्तारी,기르프타리,체포,arrest,noun,R5,N
 1579,रेगिस्तान,레기스탄,사막,desert,noun,R5,N
 1581,मोर्चा,모르차,전선,front,noun,R5,N
 1582,ईमानदार,이만다르,정직한,honest,adj,R5,N
 1583,सबकुछ,삽쿠치,모든 것,everything,pron,R5,N
 1584,चावल,차왈,쌀,rice,noun,R5,N
-1586,गांव,가온,마을,village,noun,R5,N
 1587,पर्वत,파르와트,산,mountain,noun,R5,N
 1588,मुसलमान,무살만,무슬림,Muslim,noun,R5,N
 1589,मुस्लिम,무슬림,무슬림의,Muslim,adj,R5,N
@@ -1525,7 +1508,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1595,नोट,노트,지폐·메모,note,noun,R5,N
 1596,नाक,나크,코,nose,noun,R5,N
 1597,सूचित,수치트,알려진,informed,adj,R5,N
-1598,लांच,란치,출시,launch,noun,R5,N
+1598,लॉन्च,론치,출시,launch,noun,R5,N
 1599,बोझ,보즈,짐,burden,noun,R5,N
 1600,बोर्ड,보르드,판·위원회,board,noun,R5,N
 1601,अतीत,아티트,과거,past,noun,R5,N
@@ -1534,13 +1517,11 @@ rank,word,reading,ko,en,pos,level,picturable
 1605,पेय,페이,음료,drink,noun,R5,N
 1606,सिद्धान्त,싯단트,원리,principle,noun,R5,N
 1607,कक्ष,카크슈,방,chamber,noun,R5,N
-1608,अन्दर,안다르,안에,inside,adv,R5,N
 1611,अस्पष्ट,아스파슈트,불분명한,unclear,adj,R5,N
 1612,मक्खी,마키,파리,fly,noun,R5,N
 1613,इरादा,이라다,의도,intention,noun,R5,N
 1614,सींग,싱그,뿔,horn,noun,R5,N
-1615,फिट,피트,맞는·건강한,fit,adj,R5,N
-1616,चाहिये,차히예,~해야 한다,should,verb,R5,N
+1615,फ़िट,피트,맞는·건강한,fit,adj,R5,N
 1617,बचत,바차트,저축,saving,noun,R5,N
 1618,सिस्टम,시스템,시스템,system,noun,R5,N
 1619,गंभीरता,감비르타,심각함,seriousness,noun,R5,N
@@ -1551,7 +1532,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1624,संगठन,상가탄,조직,organization,noun,R5,N
 1625,चूसना,추스나,빨다,to suck,verb,R5,N
 1626,लागू,라구,적용되는,applicable,adj,R5,N
-1627,सफाई,사파이,청소,cleaning,noun,R5,N
+1627,सफ़ाई,사파이,청소,cleaning,noun,R5,N
 1628,अभिनय,아비나이,연기,acting,noun,R5,N
 1630,दूध,두드,우유,milk,n,R5,Y
 1631,सुविधा,수위다,편의,facility,noun,R5,N
@@ -1559,24 +1540,24 @@ rank,word,reading,ko,en,pos,level,picturable
 1633,हरा,하라,초록색의,green,adj,R5,N
 1634,पाप,팝,죄,sin,noun,R5,N
 1635,खिलाना,킬라나,먹여 주다,to feed,v,R5,Y
-1636,जोडी,조리,한 쌍,pair,noun,R5,N
+1636,जोड़ी,조리,한 쌍,pair,noun,R5,N
 1637,हिसाब,히사브,계산,account,noun,R5,N
 1638,निर्दोष,니르도슈,무죄의,innocent,adj,R5,N
-1639,आजाद,아자드,자유로운,free,adj,R5,N
-1641,दफा,다파,번·회,time,noun,R5,N
+1639,आज़ाद,아자드,자유로운,free,adj,R5,N
+1641,दफ़ा,다파,번·회,time,noun,R5,N
 1642,पशु,파슈,짐승,animal,noun,R5,N
-1643,कागजात,카그자트,서류,documents,noun,R5,N
+1643,काग़ज़ात,카그자트,서류,documents,noun,R5,N
 1644,पौधा,포다,식물,plant,noun,R5,N
 1645,मीठा,미타,달콤한,sweet,adj,R5,N
 1646,दलाल,달랄,중개인,broker,noun,R5,N
 1647,ऑनलाइन,온라인,온라인,online,adj,R5,N
-1648,फ्लाइट,플라이트,항공편,flight,noun,R5,N
+1648,फ़्लाइट,플라이트,항공편,flight,noun,R5,N
 1649,प्रधान,프라단,우두머리,chief,noun,R5,N
 1650,बाघ,바그,호랑이,tiger,noun,R5,N
 1651,शासन,샤산,통치,rule,noun,R5,N
 1652,अवैध,아왜드,불법의,illegal,adj,R5,N
 1653,सौभाग्य,소바갸,행운,good fortune,noun,R5,N
-1654,फ्लैट,플래트,아파트,flat,noun,R5,N
+1654,फ़्लैट,플래트,아파트,flat,noun,R5,N
 1655,अनुसंधान,아누산단,연구,research,noun,R5,N
 1656,शर्ट,셔트,셔츠,shirt,noun,R5,N
 1657,हास्यास्पद,하스야스파드,우스꽝스러운,ridiculous,adj,R5,N
@@ -1597,7 +1578,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1672,रोमांटिक,로만티크,낭만적인,romantic,adj,R5,N
 1673,लहर,라하르,파도,wave,noun,R5,N
 1674,बुद्धिमान,붓디만,똑똑한,wise,adj,R5,N
-1675,बूंद,분드,방울,drop,noun,R5,N
+1675,बूँद,분드,방울,drop,noun,R5,N
 1676,रस्सी,라시,밧줄,rope,noun,R5,N
 1677,भूल,불,실수,mistake,noun,R5,N
 1678,सीक्रेट,시크레트,비밀,secret,noun,R5,N
@@ -1608,17 +1589,16 @@ rank,word,reading,ko,en,pos,level,picturable
 1684,अटकना,아타크나,걸리다,to get stuck,verb,R5,N
 1685,पिटाई,피타이,구타,beating,noun,R5,N
 1686,पेंटिंग,펜팅,그림,painting,noun,R5,N
-1687,सिफारिश,시파리슈,추천,recommendation,noun,R5,N
+1687,सिफ़ारिश,시파리슈,추천,recommendation,noun,R5,N
 1688,जुनून,주눈,열정,passion,noun,R5,N
-1689,झगडा,자그라,싸움,fight,noun,R5,N
+1689,झगड़ा,자그라,싸움,fight,noun,R5,N
 1690,माल,말,물건,goods,noun,R5,N
 1691,मीटिंग,미팅,회의,meeting,noun,R5,N
 1692,चमक,차마크,빛남,shine,noun,R5,N
 1693,हिलाना,힐라나,흔들다,to shake,verb,R5,N
 1694,चुनौती,추노티,도전,challenge,noun,R5,N
-1695,खतम,카탐,끝난,finished,adj,R5,N
 1698,एयरपोर्ट,에야르포르트,공항,airport,noun,R5,N
-1699,मजदूर,마즈두르,노동자,laborer,noun,R5,N
+1699,मज़दूर,마즈두르,노동자,laborer,noun,R5,N
 1700,लैवेंडर,래웬다르,라벤더,lavender,noun,R5,N
 1702,रस,라스,즙,juice,noun,R5,N
 1703,आलू,알루,감자,potato,noun,R5,N
@@ -1641,20 +1621,20 @@ rank,word,reading,ko,en,pos,level,picturable
 1722,टन,탄,톤,ton,noun,R5,N
 1723,तत्काल,타트칼,즉시,immediately,adv,R5,N
 1724,राय,라이,의견,opinion,noun,R5,N
-1725,पढाना,파라나,가르치다,to teach,verb,R5,N
+1725,पढ़ाना,파라나,가르치다,to teach,verb,R5,N
 1726,हंस,한스,백조,swan,noun,R5,N
 1727,जादुई,자두이,마법의,magical,adj,R5,N
 1728,पोशाक,포샤크,옷,costume,noun,R5,N
 1729,बराबर,바라바르,같은·동등한,equal,adj,R5,N
-1730,ऊंचा,운차,높은,high,adj,R5,N
+1730,ऊँचा,운차,높은,high,adj,R5,N
 1731,चयन,차얀,선택,selection,noun,R5,N
-1732,नकल,나칼,모방,copy,noun,R5,N
+1732,नक़ल,나칼,모방,copy,noun,R5,N
 1733,आंदोलन,안돌란,운동·시위,movement,noun,R5,N
 1734,बैकअप,배크아프,백업,backup,noun,R5,N
 1735,जगाना,자가나,깨우다,to wake,verb,R5,N
 1736,बिखरना,비카르나,흩어지다,to scatter,verb,R5,N
 1737,बीतना,비트나,(시간이) 지나다,to pass,verb,R5,N
-1738,दांव,당우,내기,bet,noun,R5,N
+1738,दाँव,다웅,내기,bet,noun,R5,N
 1739,सर्विस,사르위스,서비스,service,noun,R5,N
 1740,बंकर,방카르,벙커,bunker,noun,R5,N
 1741,झंडा,잔다,깃발,flag,noun,R5,N
@@ -1662,14 +1642,14 @@ rank,word,reading,ko,en,pos,level,picturable
 1743,दंगा,당가,폭동,riot,noun,R5,N
 1744,चीखना,치크나,비명 지르다,to scream,verb,R5,N
 1745,पतला,파틀라,얇은,thin,adj,R5,N
-1746,तहखाना,타흐카나,지하실,basement,noun,R5,N
+1746,तहख़ाना,타흐카나,지하실,basement,noun,R5,N
 1747,सिगरेट,시그레트,담배,cigarette,noun,R5,N
 1748,घूरना,구르나,노려보다,to stare,verb,R5,N
 1749,माला,말라,화환,garland,noun,R5,N
 1750,सिंहासन,싱하산,왕좌,throne,noun,R5,N
 1752,खनिक,카니크,광부,miner,noun,R5,N
 1756,प्रथम,프라탐,첫째의,first,adj,R5,N
-1757,फार्म,파름,농장·양식,farm,noun,R5,N
+1757,फ़ार्म,파름,농장·양식,farm,noun,R5,N
 1758,सर्वश्रेष्ठ,사르와슈레슈트,최고의,best,adj,R5,N
 1759,क्रूर,크루르,잔인한,cruel,adj,R5,N
 1760,निवास,니와스,거주,residence,noun,R5,N
@@ -1678,7 +1658,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1763,समान,사만,같은,same,adj,R5,N
 1764,गली,갈리,골목,alley,noun,R5,N
 1765,चैनल,채날,채널,channel,noun,R5,N
-1766,फ्रेंच,프렌치,프랑스의,French,adj,R5,N
+1766,फ़्रेंच,프렌치,프랑스의,French,adj,R5,N
 1767,पोस्टर,포스타르,포스터,poster,noun,R5,N
 1768,लेट,레트,늦은,late,adj,R5,N
 1769,इसीलिए,이실리에,그래서,that is why,adv,R5,N
@@ -1704,7 +1684,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1789,वापसी,와프시,귀환,return,noun,R5,N
 1790,सिक्का,식카,동전,coin,noun,R5,N
 1791,आक्रमण,아크라만,공격,attack,noun,R5,N
-1792,फुटबॉल,푸트볼,축구,football,noun,R5,N
+1792,फ़ुटबॉल,푸트볼,축구,football,noun,R5,N
 1793,प्रजाति,프라자티,종,species,noun,R5,N
 1794,डरावना,다라우나,무서운,scary,adj,R5,N
 1795,चमत्कार,차마트카르,기적,miracle,noun,R5,N
@@ -1712,22 +1692,21 @@ rank,word,reading,ko,en,pos,level,picturable
 1797,स्तन,스탄,가슴,breast,noun,R5,N
 1798,सत्ता,사타,권력,power,noun,R5,N
 1799,प्रधानमंत्री,프라단만트리,총리,prime minister,noun,R5,N
-1800,बाड,바르,울타리,fence,noun,R5,N
+1800,बाड़,바르,울타리,fence,noun,R5,N
 1801,कप,카프,컵,cup,noun,R5,N
 1802,मानो,마노,마치,as if,adv,R5,N
 1803,ठहरना,타하르나,머물다,to stay,verb,R5,N
-1804,डाटा,다타,데이터,data,noun,R5,N
-1805,तारीख,타리크,날짜,date,noun,R5,N
+1805,तारीख़,타리크,날짜,date,noun,R5,N
 1806,कार्बन,카르반,탄소,carbon,noun,R5,N
-1808,खांसी,칸시,기침,cough,noun,R5,N
+1808,खाँसी,칸시,기침,cough,noun,R5,N
 1809,मुख्यमंत्री,무키야만트리,주 총리,chief minister,noun,R5,N
 1810,घुमाना,구마나,돌리다,to turn,verb,R5,N
-1811,पढाई,파라이,공부,study,noun,R5,N
+1811,पढ़ाई,파라이,공부,study,noun,R5,N
 1812,उद्योग,우됴그,산업,industry,noun,R5,N
 1813,धत,다트,쳇,shoo,intj,R5,N
 1814,मिथक,미타크,신화,myth,noun,R5,N
 1815,चुपचाप,추프차프,조용히,quietly,adv,R5,N
-1817,बांटना,반트나,나누다,to share,verb,R5,N
+1817,बाँटना,반트나,나누다,to share,verb,R5,N
 1818,कामयाब,캄야브,성공한,successful,adj,R5,N
 1819,बीस,비스,20,twenty,num,R5,N
 1820,बाहरी,바하리,바깥의,outer,adj,R5,N
@@ -1736,13 +1715,13 @@ rank,word,reading,ko,en,pos,level,picturable
 1824,उदास,우다스,슬픈,sad,adj,R5,N
 1825,क्रॉस,크로스,십자가,cross,noun,R5,N
 1826,मालकिन,말킨,여주인,mistress,noun,R5,N
-1827,अखबार,아크바르,신문,newspaper,noun,R5,N
+1827,अख़बार,아크바르,신문,newspaper,noun,R5,N
 1828,नवजात,나우자트,신생아,newborn,noun,R5,N
 1829,इनहेलर,인헬라르,흡입기,inhaler,noun,R5,N
 1830,हेलिकॉप्टर,헬리콥타르,헬리콥터,helicopter,noun,R5,N
 1831,लागत,라가트,비용,cost,noun,R5,N
 1832,प्रतिबंध,프라티반드,금지,ban,noun,R5,N
-1833,चीफ,치프,우두머리,chief,noun,R5,N
+1833,चीफ़,치프,우두머리,chief,noun,R5,N
 1834,विशेषज्ञ,위셰샤그야,전문가,expert,noun,R5,N
 1835,बोली,볼리,말씨·입찰,dialect,noun,R5,N
 1837,प्रस्तुत,프라스투트,제시된,presented,adj,R5,N
@@ -1756,7 +1735,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1847,रात्रि,라트리,밤(격식),night (formal),n,R5,N
 1850,उत्साहित,우트사히트,신난,excited,adj,R5,N
 1851,स्थल,스탈,장소,site,noun,R5,N
-1852,बाएं,바엔,왼쪽,left,adv,R5,Y
+1852,बाएँ,바엔,왼쪽,left,adv,R5,Y
 1853,ब्रेक,브레크,브레이크,break,noun,R5,N
 1854,परिवहन,파리와한,운송,transport,noun,R5,N
 1855,चुपके,추프케,몰래,stealthily,adv,R5,N
@@ -1768,7 +1747,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1861,साइन,사인,서명,sign,noun,R5,N
 1862,पंक्ति,판크티,줄,line,noun,R5,N
 1864,सह,사흐,공동,co-,noun,R5,N
-1865,मुकदमा,무카드마,소송,lawsuit,noun,R5,N
+1865,मुक़दमा,무카드마,소송,lawsuit,noun,R5,N
 1866,स्नान,스난,목욕,bath,noun,R5,N
 1867,अनुकूल,아누쿨,알맞은,favorable,adj,R5,N
 1868,अज्ञात,아그야트,알려지지 않은,unknown,adj,R5,N
@@ -1776,10 +1755,10 @@ rank,word,reading,ko,en,pos,level,picturable
 1870,रवाना,라와나,떠나는,departed,adj,R5,N
 1871,समलैंगिक,사말랭기크,동성애의,homosexual,adj,R5,N
 1872,प्रभावी,프라바위,효과적인,effective,adj,R5,N
-1873,कैदी,캐디,죄수,prisoner,noun,R5,N
+1873,क़ैदी,캐디,죄수,prisoner,noun,R5,N
 1874,भय,바이,두려움,fear,noun,R5,N
 1875,ब्रह्मांड,브라흐만드,우주,universe,noun,R5,N
-1876,दाढी,다리,턱수염,beard,noun,R5,N
+1876,दाढ़ी,다리,턱수염,beard,noun,R5,N
 1877,भयभीत,바이비트,겁먹은,frightened,adj,R5,N
 1878,दरार,다라르,틈,crack,noun,R5,N
 1879,रविवार,라위와르,일요일,Sunday,noun,R5,N
@@ -1791,50 +1770,48 @@ rank,word,reading,ko,en,pos,level,picturable
 1885,आत्महत्या,아트마하티야,자살,suicide,noun,R5,N
 1886,पीला,필라,노란,yellow,adj,R5,N
 1887,शहद,샤하드,꿀,honey,noun,R5,N
-1888,खारिज,카리즈,기각된,dismissed,adj,R5,N
+1888,ख़ारिज,카리즈,기각된,dismissed,adj,R5,N
 1889,खेती,케티,농사,farming,noun,R5,N
 1890,महानगर,마하나가르,대도시,metropolis,noun,R5,N
 1891,हॉल,홀,홀,hall,noun,R5,N
-1893,अंग्रेजी,앙그레지,영어,English,noun,R5,N
+1893,अंग्रेज़ी,앙그레지,영어,English,noun,R5,N
 1894,कटना,카트나,잘리다,to be cut,verb,R5,N
 1895,मध्य,마디야,가운데,middle,noun,R5,N
 1896,आयाम,아얌,차원,dimension,noun,R5,N
-1897,खातिर,카티르,~를 위해,for the sake of,postp,R5,N
+1897,ख़ातिर,카티르,~를 위해,for the sake of,postp,R5,N
 1898,कनेक्शन,카넥샨,연결,connection,noun,R5,N
 1899,नमूना,나무나,견본,sample,noun,R5,N
-1900,ताकतवर,타카트와르,강한,powerful,adj,R5,N
+1900,ताक़तवर,타카트와르,강한,powerful,adj,R5,N
 1901,नाग,나그,코브라,cobra,noun,R5,N
-1902,अमरीकी,아마리키,미국의,American,adj,R5,N
-1903,आखरी,아크리,마지막의,last,adj,R5,N
 1904,खाल,칼,가죽,skin,noun,R5,N
-1905,सैकडा,새크라,백,hundred,num,R5,N
+1905,सैकड़ा,새크라,백,hundred,num,R5,N
 1907,शपथ,샤파트,맹세,oath,noun,R5,N
 1908,राजनीतिक,라즈니티크,정치의,political,adj,R5,N
-1909,कैद,캐드,감금,imprisonment,noun,R5,N
+1909,क़ैद,캐드,감금,imprisonment,noun,R5,N
 1910,दूल्हा,둘하,신랑,groom,noun,R5,N
-1911,साडी,사리,사리,sari,noun,R5,N
+1911,साड़ी,사리,사리,sari,noun,R5,N
 1912,भाभी,바비,형수,sister-in-law,noun,R5,N
 1913,सायरन,사이란,사이렌,siren,noun,R5,N
 1915,धंधा,단다,장사,trade,noun,R5,N
 1916,कच्चा,카차,날것의,raw,adj,R5,N
-1917,बिजनेस,비즈네스,사업,business,noun,R5,N
+1917,बिज़नेस,비즈네스,사업,business,noun,R5,N
 1919,पेट्रोल,페트롤,휘발유,petrol,noun,R5,N
 1920,विज्ञापन,위그야판,광고,advertisement,noun,R5,N
 1921,व्यापारी,위야파리,상인,merchant,noun,R5,N
-1923,फर्म,파름,회사,firm,noun,R5,N
-1924,रोजी,로지,생계,livelihood,noun,R5,N
+1923,फ़र्म,파름,회사,firm,noun,R5,N
+1924,रोज़ी,로지,생계,livelihood,noun,R5,N
 1925,सटीक,사티크,정확한,accurate,adj,R5,N
 1926,रन,란,득점,run,noun,R5,N
 1927,मार्च,마르치,3월,March,noun,R5,N
 1928,पैकेज,패케지,소포,package,noun,R5,N
-1929,कभीकभी,카비카비,가끔,sometimes,adv,R5,N
+1929,कभी-कभी,카비카비,가끔,sometimes,adv,R5,N
 1930,बिल्डिंग,빌딩,건물,building,noun,R5,N
-1932,नकद,나카드,현금,cash,noun,R5,N
+1932,नक़द,나카드,현금,cash,noun,R5,N
 1933,नर्स,나르스,간호사,nurse,noun,R5,N
 1934,स्वादिष्ट,스와디슈트,맛있는,delicious,adj,R5,N
 1935,तीस,티스,30,thirty,num,R5,N
 1936,एकजुट,에크주트,단결한,united,adj,R5,N
-1937,खुशबू,쿠슈부,향기,fragrance,noun,R5,N
+1937,ख़ुशबू,쿠슈부,향기,fragrance,noun,R5,N
 1938,धूम्रपान,둠라판,흡연,smoking,noun,R5,N
 1939,जटिल,자틸,복잡한,complex,adj,R5,N
 1940,बुराई,부라이,악,evil,noun,R5,N
@@ -1844,7 +1821,7 @@ rank,word,reading,ko,en,pos,level,picturable
 1944,सूचना,수츠나,정보·공지,information,noun,R5,N
 1945,खिलौना,킬로나,장난감,toy,noun,R5,N
 1946,वेतन,웨탄,월급,salary,noun,R5,N
-1947,वफादार,와파다르,충성스러운,loyal,adj,R5,N
+1947,वफ़ादार,와파다르,충성스러운,loyal,adj,R5,N
 1948,उपचार,우파차르,치료,treatment,noun,R5,N
 1949,यौन,욘,성적인,sexual,adj,R5,N
 1950,हद,하드,한계,limit,noun,R5,N
@@ -1879,12 +1856,12 @@ rank,word,reading,ko,en,pos,level,picturable
 1979,पारंपरिक,파람파리크,전통적인,traditional,adj,R5,N
 1980,प्रतिभाशाली,프라티바샬리,재능 있는,talented,adj,R5,N
 1981,निभाना,니바나,지키다·해내다,to fulfill,verb,R5,N
-1982,कीडा,키라,벌레,insect,noun,R5,N
-1983,सोफा,소파,소파,sofa,noun,R5,N
+1982,कीड़ा,키라,벌레,insect,noun,R5,N
+1983,सोफ़ा,소파,소파,sofa,noun,R5,N
 1984,उत्तम,우탐,훌륭한,excellent,adj,R5,N
 1986,ब्लू,블루,파란,blue,adj,R5,N
-1987,बगीचा,바기차,정원,garden,noun,R5,N
-1988,दौडना,도르나,달리다,to run,verb,R5,N
+1987,बग़ीचा,바기차,정원,garden,noun,R5,N
+1988,दौड़ना,도르나,달리다,to run,verb,R5,N
 1989,अपहरण,아파하란,납치,kidnapping,noun,R5,N
 1990,पृष्ठ,프리슈트,쪽,page,noun,R5,N
 1991,वैन,왠,승합차,van,noun,R5,N

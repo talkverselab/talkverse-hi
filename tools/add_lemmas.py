@@ -47,7 +47,7 @@ def norm(s):
 def main():
     md = sys.argv[1]
     nlp = stanza.Pipeline('hi', processors='tokenize,pos,lemma', tokenize_no_ssplit=True, verbose=False, model_dir=md, use_gpu=False)
-    words = {r['word']: r for r in csv.DictReader(open(WORDS, encoding='utf-8'))}
+    words = {norm(r['word']): r for r in csv.DictReader(open(WORDS, encoding='utf-8'))}
     miss = collections.Counter()
     for path in DIALOGUES:
         data = json.loads(path.read_text(encoding='utf-8'))

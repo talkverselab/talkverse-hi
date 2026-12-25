@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Constant, Expression, FunctionCallExpression, OrderingTerm;
 import 'package:flutter/material.dart' hide Text;
 import '../core/tr_text.dart';
 
@@ -7,6 +8,7 @@ import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/db/app_database.dart';
 import '../embed.dart' show appDb;
+import '../services/devanagari.dart';
 import '../services/dialogue_service.dart';
 import '../services/ko_reading.dart';
 
@@ -14,10 +16,33 @@ import '../services/ko_reading.dart';
 Future<Map<String, WordRow>> wordsByLemmas(Iterable<String> bases) async {
   final keys = bases.toSet().where((b) => b.isNotEmpty).toList();
   if (keys.isEmpty) return const {};
-  final rows = await (appDb.select(appDb.words)..where((w) => w.word.isIn(keys))).get();
+  final norm = {for (final k in keys) k: wordKey(k)};
+  final rows = await wordsByKeys(appDb, norm.values.toSet());
+  return {for (final e in norm.entries) if (rows[e.value] != null) e.key: rows[e.value]!};
+}
+
+/// 철자만 다른 같은 낱말(단어장에는 한 가지만 둔다, 12-26) — 옛 표기를 눌러도 단어장 낱말이 열리게.
+const _variants = {
+  'मै': 'मैं', 'नही': 'नहीं', 'लिये': 'लिए', 'चाहिये': 'चाहिए', 'जरुरत': 'जरूरत', 'शुरु': 'शुरू', 'रूकना': 'रुकना', 'पहुचना': 'पहुंचना',
+  'अन्दर': 'अंदर', 'खतम': 'खत्म', 'आखरी': 'आखिरी', 'अमरीकी': 'अमेरिकी', 'ख्याल': 'खयाल', 'सुअर': 'सूअर', 'हेलो': 'हैलो', 'डाटा': 'डेटा', 'गुरू': 'गुरु',
+};
+
+/// 단어장에서 찾을 때 쓰는 꼴 — 누크타(़)를 떼고 ँ→ं 로 맞춘 글자.
+String wordKey(String word) {
+  final n = Devanagari.normalize(word);
+  return _variants[n] ?? n;
+}
+
+/// [wordKey] 꼴로 단어장 찾기. 단어장은 바른 철자(लड़की)로 적혀 있으므로 표 쪽도 같은 꼴로 바꿔 견준다. 겹치면 순위가 앞선 것.
+Future<Map<String, WordRow>> wordsByKeys(AppDatabase db, Set<String> keys) async {
+  Expression<String> replace(Expression<String> e, String a, String b) => FunctionCallExpression('replace', [e, Constant(a), Constant(b)]);
+  final rows = await (db.select(db.words)
+        ..where((w) => replace(replace(w.word, '\u093C', ''), '\u0901', '\u0902').isIn(keys))
+        ..orderBy([(w) => OrderingTerm.asc(w.rank)]))
+      .get();
   final out = <String, WordRow>{};
-  for (final r in rows..sort((a, b) => a.rank.compareTo(b.rank))) {
-    out.putIfAbsent(r.word, () => r);
+  for (final r in rows) {
+    out.putIfAbsent(Devanagari.normalize(r.word), () => r);
   }
   return out;
 }
