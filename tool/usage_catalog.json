@@ -159,12 +159,27 @@
   {
    "page": "ep/tv_01",
    "tier": "free",
-   "title": "숫자 외우기 · 번호 좀 알려 줘"
+   "title": "숫자 외우기 · 번호 대신 받은 초대"
   },
   {
    "page": "ep/tv_02",
    "tier": "free",
-   "title": "시간 읽기 · 6시 15분 전에 만나"
+   "title": "시간 읽기 · 2시 반은 ढाई"
+  },
+  {
+   "page": "ep/tv_06",
+   "tier": "free",
+   "title": "가족 호칭 · 그냥 엉클이라고 해"
+  },
+  {
+   "page": "ep/tv_07",
+   "tier": "free",
+   "title": "आप · तुम · तू · 실수로 나온 「तू」"
+  },
+  {
+   "page": "ep/tv_08",
+   "tier": "free",
+   "title": "성 · 차이는 여자, 계산서는 남자"
   },
   {
    "page": "ep/r1_life_a1",
@@ -189,12 +204,17 @@
   {
    "page": "ep/tv_03",
    "tier": "free",
-   "title": "요일 · 내일이라더니"
+   "title": "요일 · 감자가 쉬는 날"
   },
   {
    "page": "ep/tv_05",
    "tier": "free",
-   "title": "큰 숫자 · 월세 2만 5천 루피"
+   "title": "큰 숫자 · 2천 달만 모으면"
+  },
+  {
+   "page": "ep/tv_09",
+   "tier": "free",
+   "title": "시제 1 · 어제도 कल, 내일도 कल"
   },
   {
    "page": "ep/r1_love_a1",
@@ -217,6 +237,11 @@
    "title": "발 사진까지"
   },
   {
+   "page": "ep/tv_10",
+   "tier": "free",
+   "title": "시제 2 · 잘레비를 열 번 먹은 이유"
+  },
+  {
    "page": "ep/r1_survival_s1",
    "tier": "free",
    "title": "역은 길 건너였다"
@@ -234,7 +259,7 @@
   {
    "page": "ep/tv_04",
    "tier": "free",
-   "title": "돈 · 망고 1킬로에 얼마예요"
+   "title": "돈 · 반값에 샀는데"
   },
   {
    "page": "ep/r1_travel_a5",

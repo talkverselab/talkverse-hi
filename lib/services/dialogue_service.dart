@@ -332,8 +332,8 @@ String _speakerLabel(String hi) {
   return r == null ? hi : tr(r);
 }
 
-const _speakerKo = {'प्रिया': '프리야', 'अनन्या': '아난야', 'रोहन': '로한', 'अर्जुन': '아르준'};
-const _speakerEn = {'प्रिया': 'Priya', 'अनन्या': 'Ananya', 'रोहन': 'Rohan', 'अर्जुन': 'Arjun'};
+const _speakerKo = {'प्रिया': '프리야', 'अनन्या': '아난야', 'रोहन': '로한', 'अर्जुन': '아르준', 'गुड़िया': '구리야'};
+const _speakerEn = {'प्रिया': 'Priya', 'अनन्या': 'Ananya', 'रोहन': 'Rohan', 'अर्जुन': 'Arjun', 'गुड़िया': 'Gudiya'};
 
 /// 역할 이름 → 한국어(이 한국어가 화면 문구 번역의 열쇠). tr() 로 감싸 문구 뽑기 도구가 잡게 한다.
 String? _roleKo(String hi) => switch (hi) {
