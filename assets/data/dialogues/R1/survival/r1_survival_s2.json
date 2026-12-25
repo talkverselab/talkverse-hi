@@ -9,7 +9,13 @@
  "where": "길가 짜이 노점",
  "speakers": {
   "A": "{name}",
-  "C": "चाय वाला"
+  "C": "Gopal"
+ },
+ "speaker_names": {
+  "C": {
+   "ko": "고팔",
+   "hi": "गोपाल"
+  }
  },
  "genders": {
   "C": "m"

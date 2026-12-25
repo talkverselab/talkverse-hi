@@ -9,7 +9,13 @@
  "where": "비 오는 시장 골목",
  "speakers": {
   "A": "{name}",
-  "C": "आंटी"
+  "C": "Meena"
+ },
+ "speaker_names": {
+  "C": {
+   "ko": "미나",
+   "hi": "मीना"
+  }
  },
  "genders": {
   "C": "f"

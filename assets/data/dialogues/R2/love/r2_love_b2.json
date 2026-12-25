@@ -10,7 +10,13 @@
  "speakers": {
   "A": "{name}",
   "B": "अनन्या",
-  "C": "मम्मी"
+  "C": "Kavita"
+ },
+ "speaker_names": {
+  "C": {
+   "ko": "카비타",
+   "hi": "कविता"
+  }
  },
  "speakers_f": {
   "B": "अर्जुन"

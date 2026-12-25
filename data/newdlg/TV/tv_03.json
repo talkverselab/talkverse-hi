@@ -9,7 +9,13 @@
  "where": "하숙집 부엌",
  "speakers": {
   "A": "{name}",
-  "B": "आंटी"
+  "B": "Kamla"
+ },
+ "speaker_names": {
+  "B": {
+   "ko": "캄라",
+   "hi": "कमला"
+  }
  },
  "genders": {
   "B": "f"

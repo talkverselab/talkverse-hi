@@ -10,7 +10,13 @@
  "speakers": {
   "A": "{name}",
   "B": "रोहन",
-  "C": "गुड़िया"
+  "C": "Gudiya"
+ },
+ "speaker_names": {
+  "C": {
+   "ko": "구리야",
+   "hi": "गुड़िया"
+  }
  },
  "genders": {
   "B": "m",

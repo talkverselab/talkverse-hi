@@ -9,7 +9,13 @@
  "where": "세 놓은 집 안",
  "speakers": {
   "A": "{name}",
-  "B": "ब्रोकर"
+  "B": "Manoj"
+ },
+ "speaker_names": {
+  "B": {
+   "ko": "마노지",
+   "hi": "मनोज"
+  }
  },
  "genders": {
   "B": "m"

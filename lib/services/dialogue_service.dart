@@ -95,6 +95,9 @@ class Dialogue {
   final String emoji;
   final String scene;
   final Map<String, String> speakers;
+
+  /// 조연 이름의 화면 언어별 표기 `{화자: {ko, hi}}`(원고 `speaker_names`, 12-25). 없는 언어는 `speakers` 의 로마자.
+  final Map<String, Map<String, String>> speakerNames;
   final Map<String, String> genders;
   final List<String> expressions;
   final List<DialogueTurn> turns;
@@ -120,6 +123,7 @@ class Dialogue {
     this.art,
     this.free,
     this.series = '',
+    this.speakerNames = const {},
   });
 
   /// 새 회화 파일 한 편. 학습자 여성판이면 `speakers_f`(사랑 편 상대 = 아르준)로 바꾸고 그 화자의 성별도 뒤집는다.
@@ -146,6 +150,9 @@ class Dialogue {
       art: j['art'] as String?,
       free: j['free'] as bool?,
       series: j['series'] as String? ?? '',
+      speakerNames: {
+        for (final e in ((j['speaker_names'] as Map?) ?? const {}).entries) '${e.key}': (e.value as Map).map((k, v) => MapEntry('$k', '$v')),
+      },
     );
   }
 
@@ -168,6 +175,8 @@ class Dialogue {
   String speakerName(String sp) {
     final raw = speakers[sp] ?? sp;
     if (raw.contains('{name}')) return LearnerPrefs.name.value.isNotEmpty ? LearnerPrefs.name.value : _me();
+    final own = speakerNames[sp]?[UiLang.code];
+    if (own != null) return own;
     return _speakerLabel(raw.replaceAll(RegExp(r'[{}]'), ''));
   }
 
@@ -332,8 +341,8 @@ String _speakerLabel(String hi) {
   return r == null ? hi : tr(r);
 }
 
-const _speakerKo = {'प्रिया': '프리야', 'अनन्या': '아난야', 'रोहन': '로한', 'अर्जुन': '아르준', 'गुड़िया': '구리야'};
-const _speakerEn = {'प्रिया': 'Priya', 'अनन्या': 'Ananya', 'रोहन': 'Rohan', 'अर्जुन': 'Arjun', 'गुड़िया': 'Gudiya'};
+const _speakerKo = {'प्रिया': '프리야', 'अनन्या': '아난야', 'रोहन': '로한', 'अर्जुन': '아르준'};
+const _speakerEn = {'प्रिया': 'Priya', 'अनन्या': 'Ananya', 'रोहन': 'Rohan', 'अर्जुन': 'Arjun'};
 
 /// 역할 이름 → 한국어(이 한국어가 화면 문구 번역의 열쇠). tr() 로 감싸 문구 뽑기 도구가 잡게 한다.
 String? _roleKo(String hi) => switch (hi) {

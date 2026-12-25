@@ -28,6 +28,18 @@ void main() {
     expect(d.turns[k].tl, ts[k]['tl']); // tl_f 없는 턴은 기본판 그대로
   });
 
+  test('조연 이름표 — 역할이 아니라 이름, 화면에서 읽을 수 있는 글자', () {
+    expect(Dialogue.fromJson(j).speakerNames['C'], {'ko': '카비타', 'hi': 'कविता'});
+    const fixed = {'{name}', 'प्रिया', 'अनन्या', 'रोहन', 'अर्जुन', 'बिल्ली'};
+    for (final f in Directory('assets/data/dialogues').listSync(recursive: true).whereType<File>().where((f) => RegExp(r'/R[0-4]/.*\.json$').hasMatch(f.path))) {
+      final d = Dialogue.fromJson(json.decode(f.readAsStringSync()) as Map<String, dynamic>);
+      for (final e in d.speakers.entries.where((e) => !fixed.contains(e.value))) {
+        expect(e.value, matches(RegExp(r'^[A-Z][a-z]+$')), reason: '${d.id} ${e.key}');
+        expect(d.speakerNames[e.key]?.keys, containsAll(['ko', 'hi']), reason: d.id);
+      }
+    }
+  });
+
   test('편 순서 키', () {
     expect(Dialogue.fromJson(j).orderKey, '201');
   });

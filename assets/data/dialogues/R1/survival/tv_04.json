@@ -9,7 +9,13 @@
  "where": "시장 길가 옷 노점",
  "speakers": {
   "A": "{name}",
-  "B": "दुकानदार"
+  "B": "Raju"
+ },
+ "speaker_names": {
+  "B": {
+   "ko": "라주",
+   "hi": "राजू"
+  }
  },
  "genders": {
   "B": "m"
