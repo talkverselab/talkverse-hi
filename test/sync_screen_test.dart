@@ -55,7 +55,7 @@ void main() {
   testWidgets('누르기 전에는 한 장도 받지 않고 개수·크기를 보인다', (t) async {
     await open(t);
     expect(fetched, isEmpty);
-    expect(find.text('그림 40장 · 약 2MB'), findsOneWidget);
+    expect(find.text('그림 40장 · 약 1MB'), findsOneWidget);
     expect(find.text('지금 받기'), findsOneWidget);
     expect(find.text('나중에'), findsOneWidget);
   });
@@ -107,5 +107,67 @@ void main() {
     expect(fetched.toSet().length, 40);
     expect(fetched.length, 40);
     expect(find.text('그림을 모두 받았어요'), findsOneWidget);
+  });
+
+  testWidgets('받기·멈춤을 빨리 번갈아 눌러도 마지막에 누른 대로 된다', (t) async {
+    final first = gate = Completer<void>();
+    expect(await t.runAsync(() => ContentSync.instance.init()), isTrue);
+    final sync = ContentSync.instance;
+    final running = <bool>[];
+    sync.progress.addListener(() => running.add(sync.progress.value.running));
+
+    // 끝이 멈춤 → 받고 있던 6장 말고는 받지 않는다
+    for (var i = 0; i < 4; i++) {
+      sync.download().ignore();
+      await t.pump();
+      sync.cancel();
+      expect(sync.progress.value.running, isFalse, reason: '멈추면 바로 멈춘 것으로 보인다');
+    }
+    first.complete();
+    gate = null;
+    await settle(t);
+    expect(fetched.length, 6);
+    expect(sync.progress.value.running, isFalse);
+    expect(sync.remaining.$1, 34);
+
+    // 끝이 받기 → 끝까지 받고, 앞 받기가 늦게 끝나도 받는 중 표시가 꺼지지 않는다
+    final hold = gate = Completer<void>();
+    sync.download().ignore();
+    await settle(t);
+    sync.cancel();
+    var ended = false;
+    sync.download().whenComplete(() => ended = true).ignore();
+    running.clear();
+    expect(sync.progress.value.running, isTrue);
+    hold.complete();
+    gate = null;
+    await settle(t);
+    expect(ended, isTrue);
+    expect(running.where((r) => !r).length, 1, reason: '「멈춤」 표시는 다 받은 마지막 한 번만');
+    expect(fetched.length, 40);
+    expect(sync.progress.value.phase, 'done');
+  });
+
+  testWidgets('못 받은 뒤 「다시 받기」 → 받는 동안에는 「받지 못했어요」가 뜨지 않고, 다 받으면 홈으로', (t) async {
+    var fail = true;
+    Completer<void>? hold;
+    ContentSync.instance = ContentSync.forTest(
+        get: (u) async => u.contains('/scene/') ? json.encode({'items': <Object>[]}) : json.encode({'items': [for (var i = 0; i < 8; i++) {'key_512': 'w/$i.webp?v=a'}]}),
+        fetchFile: (key) async {
+          await hold?.future;
+          return !(fail && key == 'w/3.webp');
+        });
+    await open(t);
+    await t.tap(find.text('지금 받기'));
+    await settle(t);
+    expect(find.text('그림 1장을 받지 못했어요.'), findsOneWidget);
+    fail = false;
+    hold = Completer<void>();
+    await t.tap(find.text('다시 받기'));
+    await settle(t);
+    expect(find.textContaining('받지 못했어요'), findsNothing);
+    hold.complete();
+    await settle(t);
+    expect(find.text('HOME'), findsOneWidget);
   });
 }

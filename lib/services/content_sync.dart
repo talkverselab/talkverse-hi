@@ -52,7 +52,8 @@ class ContentSync {
   String _base = 'https://auth.talkverse.uk/art';
   String? _wantedVersion;
   bool _large = false;
-  bool _cancel = false;
+  int _stops = 0; // 멈춘 횟수 — 받기는 시작할 때의 수를 기억하고, 달라지면 그만둔다
+  int _wantRun = -1; // 마지막으로 시작한 받기의 _stops. 지금 수와 같으면 받는 중
   Map<String, Map<int, String>> sceneIndex = {}; // 편id → {컷 → 키(?v 포함)} — ArtService 가 네트워크 전에 본다
   String get base => _base;
 
@@ -141,31 +142,33 @@ class ContentSync {
   Future<void>? _running;
   Future<void> download() {
     final before = _running;
-    if (before != null && !_cancel) return before;
-    _cancel = false;
-    // 멈추는 중이면 받고 있던 몇 장이 끝난 뒤 이어 받는다
+    if (before != null && _wantRun == _stops) return before;
+    final at = _wantRun = _stops;
+    if (before != null) progress.value = SyncProgress('download', progress.value.done, _wanted.length, true);
+    // 멈춘 앞 받기가 아직 정리 중이면 받고 있던 몇 장이 끝난 뒤 이어 받는다
     late final Future<void> run;
-    run = (before == null ? _download() : before.then((_) => _download())).whenComplete(() {
+    run = (before == null ? _download(at) : before.then((_) => _download(at))).whenComplete(() {
       if (identical(_running, run)) _running = null;
     });
     return _running = run;
   }
 
-  Future<void> _download() async {
+  Future<void> _download(int at) async {
+    if (at != _stops) return; // 기다리는 사이에 멈췄다
     final todo = _wanted.entries.where((e) => _index[e.key] != e.value).toList();
     var done = _wanted.length - todo.length;
     progress.value = SyncProgress('download', done, _wanted.length, true);
     final q = List.of(todo);
     var since = 0;
     Future<void> worker() async {
-      while (q.isNotEmpty && !_cancel) {
+      while (q.isNotEmpty && at == _stops) {
         final e = q.removeAt(0);
         if (await (_testFetch?.call(e.key) ?? _fetchFile(e.key, e.value))) {
           _index[e.key] = e.value;
           since++;
         }
         done++;
-        progress.value = SyncProgress('download', done, _wanted.length, true);
+        if (at == _stops) progress.value = SyncProgress('download', done, _wanted.length, true);
         if (since >= 20) {
           since = 0;
           await _saveIndex();
@@ -178,11 +181,14 @@ class ContentSync {
     if (left == 0 && _wantedVersion != null) {
       (await Prefs.getInstance()).setString(_prefVersion, _wantedVersion!);
     }
+    if (at != _stops && _wantRun == _stops) return; // 멈춘 뒤 새 받기가 기다린다 — 그 표시를 건드리지 않는다
     progress.value = SyncProgress(left == 0 ? 'done' : 'download', _wanted.length - left, _wanted.length, false);
   }
 
   void cancel() {
-    if (_running != null) _cancel = true;
+    if (_running == null || _wantRun != _stops) return;
+    _stops++;
+    progress.value = SyncProgress('download', _wanted.length - remaining.$1, _wanted.length, false); // 바로 멈춘 것으로 보인다
   }
 
   /// 「나중에」 — 받고 있었으면 멈추고, 이 그림 버전은 다시 묻지 않는다.
@@ -257,11 +263,12 @@ class ContentSync {
   }
 
   /// 아직 받지 않은 그림 수·대략 크기(MB) — 묻는 화면·설정 안내용.
+  /// 장당 KB 는 서버 파일을 모두 재서 맞춘 평균(12-25: 장면 컷 폰 57·태블릿 183, 단어 그림 17.3 → 폰 23MB·태블릿 32MB).
   (int, int) get remaining {
     final keys = [for (final e in _wanted.entries) if (_index[e.key] != e.value) e.key];
     final n = keys.length;
     final cuts = keys.where((k) => k.startsWith('scene/')).length;
-    final mb = ((cuts * (_large ? 120 : 44) + (n - cuts) * 27) / 1024).ceil();
+    final mb = ((cuts * (_large ? 183 : 57) + (n - cuts) * 17.3) / 1024).ceil();
     return (n, mb);
   }
 }
