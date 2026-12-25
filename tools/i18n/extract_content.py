@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'assets/data'
 HAN = re.compile('[가-힣]')
 VI = re.compile('[\u0900-\u097F]')
-SKIP = {'rd', 'rd_n', 'rd_f', 'read', 'reading', '_meta', 'lemmas', 'lemmas_f', 'x', 'south', 'north'}
+SKIP = {'speaker_names', 'rd', 'rd_n', 'rd_f', 'read', 'reading', '_meta', 'lemmas', 'lemmas_f', 'x', 'south', 'north'}
 CTX = ('es', 'tl', 'tx', 'hi', 'word', 'text', 'tl_f', 'es_f', 'phrase', 'q', 'a', 'w', 'lemma')
 AREAS = ['sentences', 'grammar', 'vocab', 'freq', 'dialogues']
 

@@ -1,5 +1,12 @@
 # HANDOFF — talkverse-hi (힌디어유니버스) · 2026-12-14 토크버스 필수 회화 5편·빌드 58
 
+## 12-25 문화 점검 — 회화 8편 고침 rev 33, 낱말 5개 숨김, 그림 숨김 (빌드 없음)
+- 목록 `~/talkverse/READY/culture/hi.md`(상 3·중 23·하 42). 사용자 결정(고르는 창): r3_life_b1 남녀판 모두 고치기 · 거친 낱말 5개 숨기기 · 중은 대사만 고치고 그림은 hi 에서 빼기 · 남녀 동거 설정 12편은 그대로.
+- 고친 편: r3_life_b1 r1_culture_a1 r3_love_b2 r1_love_b1 r1_love_a2(여성판) r3_work_b2 r3_study_b2 r2_friends_b1(여성판 한국어). 제미나이 검수(`data/review/gemini/culture_*_20261225.txt`)·20개 언어 번역(c13) 끝. 다시 녹음할 17줄 `READY/rerecord/hi.tsv`(지금 앱은 회화를 기기 음성으로 읽어 어긋남 없음).
+- 낱말 그림 16개·r0_love_c2 장면은 uk 가 hi 목록에서 숨김. राम·बदसूरत 새 그림은 uk 가 모아 그림.
+- 다음 빌드에 들어갈 것: 낱말 숨김(DB 6) · 조연 이름 한글 표기 · 안드로이드 구독 바꾸기(`test/purchase_replace_test.dart`, 스토어 실구매 확인 남음).
+- 되돌릴 사본: `~/talkverse/READY/backup_hi_script_rev32_20261225/`.
+
 ## 12-25 조연 이름 — 33편, rev 32 (빌드 없음)
 - 역할로만 적힌 조연에게 힌디어권 흔한 이름(`tools/name_extras.py` 의 표가 정본). `speakers` = 로마자(깔린 앱도 바로 보임), 새 칸 `speaker_names` = 한글·데바나가리(다음 빌드부터 한국어 화면은 한글). 대사·성별·음성은 그대로. 고양이(r0_life_a5)는 역할 이름 그대로.
 - 되돌릴 사본: `~/talkverse/READY/backup_hi_script_rev31_20261225/`.
