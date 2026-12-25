@@ -1,5 +1,12 @@
 # HANDOFF — talkverse-hi (힌디어유니버스) · 2026-12-14 토크버스 필수 회화 5편·빌드 58
 
+## 12-25 17:05 안드로이드 빌드 59 — Zealot 올림(커밋 e5ddd48), world 계정에서 재개함
+- 설치 https://apps.talkverse.uk/Bt9EU/1534 · 서명은 `tools/zealot_push.sh` 가 SHA-1 확인 뒤 올림. 폰에서 켜 본 것은 아님.
+- **다음 = 아이폰(TestFlight) 같은 커밋**: 안드로이드가 전 언어 끝난 뒤 uk 가 알리면 시작, `build_turn.sh hi …` 로 줄 서기. 그 전에는 하지 않음.
+- 번호 주의: CI(release.yml) 실행 번호는 58 에서 멈춤 — 다음 CI 빌드도 59 가 되어 겹친다. CI 로 빌드하려면 번호를 먼저 맞출 것.
+- 남은 확인: 안드로이드 구독 바꾸기 실구매. 「힌디어 필수 회화」 아티팩트는 12-25 debug 계정에서 열리지 않음(새로 만들지 사용자 답 없음).
+- 곧 지원이 끝난다는 빌드 경고: Gradle 9.3.1→9.5.0, AGP 9.1.1→9.3.1, Kotlin 2.4.10→2.4.20 이상. 지금 빌드에는 문제 없음.
+
 ## 12-25 문화 점검 — 회화 8편 고침 rev 33, 낱말 5개 숨김, 그림 숨김 (빌드 없음)
 - 목록 `~/talkverse/READY/culture/hi.md`(상 3·중 23·하 42). 사용자 결정(고르는 창): r3_life_b1 남녀판 모두 고치기 · 거친 낱말 5개 숨기기 · 중은 대사만 고치고 그림은 hi 에서 빼기 · 남녀 동거 설정 12편은 그대로.
 - 고친 편: r3_life_b1 r1_culture_a1 r3_love_b2 r1_love_b1 r1_love_a2(여성판) r3_work_b2 r3_study_b2 r2_friends_b1(여성판 한국어). 제미나이 검수(`data/review/gemini/culture_*_20261225.txt`)·20개 언어 번역(c13) 끝. 다시 녹음할 17줄 `READY/rerecord/hi.tsv`(지금 앱은 회화를 기기 음성으로 읽어 어긋남 없음).
