@@ -67,7 +67,13 @@ class _SentenceFlashcardScreenState extends State<SentenceFlashcardScreen> {
     if (widget.episodeId != null) {
       q.where((t) => t.episodeId.equals(widget.episodeId!));
     }
-    q.orderBy([(t) => OrderingTerm(expression: t.id)]);
+    // 턴 id 순이 아니라 단계·편·번호 순 — 업데이트로 중간에 끼운 문장은 id 가 뒤 번호다(ep2 < ep10 이 되게 길이 먼저).
+    q.orderBy([
+      (t) => OrderingTerm(expression: t.level),
+      (t) => OrderingTerm(expression: t.episodeId.length),
+      (t) => OrderingTerm(expression: t.episodeId),
+      (t) => OrderingTerm(expression: t.num),
+    ]);
     final turns = await q.get();
 
     final progress = await appDb.select(appDb.userProgress).get();

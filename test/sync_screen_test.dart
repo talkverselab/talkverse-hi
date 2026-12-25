@@ -39,8 +39,9 @@ void main() {
     ContentSync.instance = make();
   });
 
-  Future<void> settle(WidgetTester t) async {
-    for (var i = 0; i < 20; i++) {
+  /// [until] 을 주면 그렇게 될 때까지 더 기다린다(최대 약 10초) — 다른 빌드가 도는 느린 기계에서도 같은 결과가 나오게.
+  Future<void> settle(WidgetTester t, [bool Function()? until]) async {
+    for (var i = 0; i < 20 || (until != null && i < 320 && !until()); i++) {
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
       await t.pump(const Duration(milliseconds: 200));
     }
@@ -63,7 +64,7 @@ void main() {
   testWidgets('「나중에」 → 받지 않고 앱을 열고, 같은 버전은 다시 묻지 않는다', (t) async {
     await open(t);
     await t.tap(find.text('나중에'));
-    await settle(t);
+    await settle(t, () => find.text('HOME').evaluate().isNotEmpty);
     expect(find.text('HOME'), findsOneWidget);
     expect(fetched, isEmpty);
     ContentSync.instance = make();
@@ -74,7 +75,7 @@ void main() {
   testWidgets('「지금 받기」 → 다 받고 홈으로', (t) async {
     await open(t);
     await t.tap(find.text('지금 받기'));
-    await settle(t);
+    await settle(t, () => find.text('HOME').evaluate().isNotEmpty);
     expect(fetched.length, 40);
     expect(find.text('HOME'), findsOneWidget);
   });
@@ -83,10 +84,10 @@ void main() {
     gate = Completer<void>();
     await open(t);
     await t.tap(find.text('지금 받기'));
-    await settle(t);
+    await settle(t, () => fetched.length == 6);
     expect(fetched.length, 6);
     await t.tap(find.text('그만 받고 앱 열기'));
-    await settle(t);
+    await settle(t, () => find.text('HOME').evaluate().isNotEmpty);
     expect(find.text('HOME'), findsOneWidget);
     final again = ContentSync.instance.download(); // 아직 6장이 받는 중
     ContentSync.instance.later().ignore(); // 다시 멈춤
@@ -94,16 +95,16 @@ void main() {
     gate = null;
     var ended = false;
     again.whenComplete(() => ended = true).ignore();
-    await settle(t);
+    await settle(t, () => ended);
     expect(ended, isTrue);
     expect(fetched.length, 6, reason: '멈춘 뒤에는 새로 받지 않는다');
 
     t.view.physicalSize = const Size(1000, 6000);
     addTearDown(t.view.reset);
     await t.pumpWidget(MaterialApp(key: UniqueKey(), home: const ProfileScreen()));
-    await settle(t);
+    await settle(t, () => find.text('그림 내려받기').evaluate().isNotEmpty);
     await t.tap(find.text('그림 내려받기'));
-    await settle(t);
+    await settle(t, () => find.text('그림을 모두 받았어요').evaluate().isNotEmpty);
     expect(fetched.toSet().length, 40);
     expect(fetched.length, 40);
     expect(find.text('그림을 모두 받았어요'), findsOneWidget);
@@ -125,7 +126,7 @@ void main() {
     }
     first.complete();
     gate = null;
-    await settle(t);
+    await settle(t, () => !sync.progress.value.running && sync.remaining.$1 == 34);
     expect(fetched.length, 6);
     expect(sync.progress.value.running, isFalse);
     expect(sync.remaining.$1, 34);
@@ -141,7 +142,7 @@ void main() {
     expect(sync.progress.value.running, isTrue);
     hold.complete();
     gate = null;
-    await settle(t);
+    await settle(t, () => ended);
     expect(ended, isTrue);
     expect(running.where((r) => !r).length, 1, reason: '「멈춤」 표시는 다 받은 마지막 한 번만');
     expect(fetched.length, 40);
@@ -159,7 +160,7 @@ void main() {
         });
     await open(t);
     await t.tap(find.text('지금 받기'));
-    await settle(t);
+    await settle(t, () => find.text('그림 1장을 받지 못했어요.').evaluate().isNotEmpty);
     expect(find.text('그림 1장을 받지 못했어요.'), findsOneWidget);
     fail = false;
     hold = Completer<void>();
@@ -167,7 +168,7 @@ void main() {
     await settle(t);
     expect(find.textContaining('받지 못했어요'), findsNothing);
     hold.complete();
-    await settle(t);
+    await settle(t, () => find.text('HOME').evaluate().isNotEmpty);
     expect(find.text('HOME'), findsOneWidget);
   });
 }
