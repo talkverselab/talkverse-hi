@@ -25,16 +25,24 @@ class ArtService {
   final Map<String, Map<int, String>> _scene = {}; // 편id → {컷번호 → URL}
   final Map<String, Future<void>> _sceneLoading = {};
 
-  /// 장면 컷(A·B 한 쌍당 1장, 턴 → 컷 (num+1)÷2). 학습자가 여자면 `<편id>_f` 컷을 먼저(일본어앱 2026-11-04).
-  Future<String?> sceneCut(String episodeId, int turnNum, {bool large = false}) async {
-    final n = (turnNum + 1) ~/ 2;
-    if (LearnerPrefs.gender.value == 'female') {
-      final f = await _sceneCuts('${episodeId}_f', large: large);
-      if (f[n] != null) return f[n];
+  /// 줄 번호(1부터) → 컷 번호. 그림은 대화를 컷 수만큼 고르게 나눠 그린 것이라 줄도 고르게 나눈다.
+  /// 두 줄에 한 컷씩 넘기면 9줄이 넘는 편에서 그림이 대사보다 앞서간다(12-26, 전 앱 공통 규칙).
+  static int cutNo(int turnNum, int total, int cuts) => ((turnNum - 1) * cuts ~/ total + 1).clamp(1, cuts);
+
+  /// 장면 컷 URL. 없으면 null. [total] = 그 편의 전체 줄 수. 학습자가 여자면 `<편id>_f` 컷을 먼저(컷 수도 여자판으로 센다).
+  /// 빠진 컷은 가장 가까운 컷.
+  Future<String?> sceneCut(String episodeId, int turnNum, {required int total, bool large = false}) async {
+    String? pick(Map<int, String> cuts) {
+      if (cuts.isEmpty || total < 1) return null;
+      final n = cutNo(turnNum, total, cuts.keys.reduce((a, b) => a > b ? a : b));
+      return cuts[n] ?? cuts[cuts.keys.reduce((a, b) => (a - n).abs() <= (b - n).abs() ? a : b)];
     }
-    final cuts = await _sceneCuts(episodeId, large: large);
-    if (cuts.isEmpty) return null;
-    return cuts[n] ?? cuts[cuts.keys.reduce((a, b) => (a - n).abs() <= (b - n).abs() ? a : b)];
+
+    if (LearnerPrefs.gender.value == 'female') {
+      final f = pick(await _sceneCuts('${episodeId}_f', large: large));
+      if (f != null) return f;
+    }
+    return pick(await _sceneCuts(episodeId, large: large));
   }
 
   Future<Map<int, String>> _sceneCuts(String episodeId, {bool large = false}) async {
