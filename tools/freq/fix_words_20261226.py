@@ -17,6 +17,8 @@ CSV = Path(__file__).resolve().parents[2] / 'assets/data/freq/hi_words.csv'
 RUDE = [379, 404, 709]  # कमबख्त(빌어먹을) · भाड(भाड़ में जाओ) · लानत(제기랄)
 # 쓰임이 드문 말(हाँकना 의 어간) — 447위 낱말로 맞지 않음
 RARE = [447]
+# 낱말이 아닌 망설이는 소리(हम्म 「음」) — 회화에도 나오지 않음
+SOUND = [535]
 # 같은 낱말이 철자만 달리 겹친 것 → 남기는 낱말의 순위
 DUP = {247: 3, 381: 273, 598: 776, 644: 271, 654: 8, 762: 17, 962: 87, 1316: 520, 1406: 112, 1444: 213, 1446: 141,
        1451: 150, 1462: 40, 1586: 543, 1608: 177, 1616: 60, 1695: 228, 1804: 1196, 1902: 991, 1903: 751, 449: 184}  # 449 पूछ = पूछना 의 어간
@@ -77,7 +79,7 @@ def main():
     by = {int(r['rank']): r for r in rows}
     if by[84]['word'] != 'छोडना': sys.exit('이미 고친 표')
     log, used = [], set()
-    drop = {k: '' for k in RUDE + RARE} | {k: by[v] for k, v in DUP.items()}
+    drop = {k: '' for k in RUDE + RARE + SOUND} | {k: by[v] for k, v in DUP.items()}
     spell = {plain(w): w for w in SPELL}
     assert len(spell) == len(SPELL), [w for w in SPELL if spell[plain(w)] != w]
     n = dict(spell=0, read=0, mean=0)
