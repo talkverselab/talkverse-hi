@@ -33,7 +33,7 @@ void main() {
   test('단어장: 2,000위 안 + 회화 단어, 구간 경계', () async {
     final rows = await appDb.select(appDb.words).get();
     final top = rows.where((w) => w.rank <= kWordCap).toList();
-    expect(top.length, 1871); // 12-26 겹친 낱말 21·거친 말 3·드문 말 1·망설이는 소리 1 뺌
+    expect(top.length, 1867); // 12-26 겹친 낱말 22·거친 말 3·성·자살 3·드문 말 1·망설이는 소리 1 뺌
     expect(rows.length - top.length, 7);
     for (final w in top) {
       final want = w.rank <= 28 ? 'R1' : w.rank <= 39 ? 'R2' : w.rank <= 84 ? 'R3' : w.rank <= 226 ? 'R4' : 'R5';

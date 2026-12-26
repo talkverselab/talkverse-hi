@@ -31,14 +31,19 @@ void main() {
     expect(await find('चाहिये'), 'चाहिए');
     expect(await find('है'), 'है');
     expect(await find('पूछ'), 'पूछना');
+    expect(await find('हँस'), 'हँसना'); // 웃다의 어간
+    expect(await find('हंस'), 'हंस'); // 백조
+    expect(await find('बिलकुल'), 'बिल्कुल');
+    expect(await find('सुन्दर'), 'सुंदर');
+    expect(await find('वक्त'), 'वक़्त');
   });
 
   test('겹친 낱말이 없고 거친 말이 없다', () async {
     final words = [for (final w in await db.select(db.words).get()) w.word];
-    expect(words.length, 1878);
+    expect(words.length, 1874);
     final keys = words.map(wordKey).toList();
     expect(keys.toSet().length, keys.length);
-    for (final w in ['भाड', 'कमबख्त', 'लानत', 'हम्म']) {
+    for (final w in ['भाड', 'कमबख्त', 'लानत', 'हम्म', 'सेक्स', 'यौन', 'आत्महत्या']) {
       expect(keys, isNot(contains(w)));
     }
   });

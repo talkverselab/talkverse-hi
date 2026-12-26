@@ -631,7 +631,7 @@ class _TapWordsState extends State<TapWords> {
 
   static final _word = RegExp(r'^[\p{L}\p{M}\p{N}]+$', unicode: true);
   bool _tappable(String p) => _word.hasMatch(p) && Devanagari.isDevanagari(p);
-  String _key(String p) => _base[p] ?? Devanagari.normalize(p);
+  String _key(String p) => _base[p] ?? p; // 맞춤은 wordsByLemmas 가 한다
 
   @override
   void initState() {
